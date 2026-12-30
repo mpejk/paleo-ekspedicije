@@ -74,3 +74,10 @@ Mogu se dodati i `zadaci`, `istrazivanja`, `teme` i `mjesta`. Najlakše je kopir
 ```
 node alati/provjeri.mjs
 ```
+
+## Brzi izazovi
+
+- Tvrdnje za igru „Munja” i parovi za „Tko je stariji?” i „Tko je dulji?” su u `site/js/izazovi-podaci.js`.
+- Pitanja za „Bijeg pred T. rexom” dolaze iz `site/js/pitanja.js`. Neka pitanje stane u jednu rečenicu, a objašnjenje u jednu do dvije.
+- Glazba nastaje na uređaju, bez datoteka: teme su u `site/js/glazba.js`.
+- Nasumični robot koji traži zastoje: `node testovi/majmun.cjs istra 390x700 45`.

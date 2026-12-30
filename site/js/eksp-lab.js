@@ -5,7 +5,7 @@ import {stupanj} from './rast.js';
 import {slazi,opseg} from './slagalica.js';
 import {FOSILI} from './podaci.js';
 const KOPAJ=[['trex-kostur','bedrenaD',1.25],['trex-kostur','stopaloD',1.1],['trex-kostur','rukaD',1.05],['kosti','zub_megalodon',.62],['kosti','zub_trex',.95],['kosti','kraljezak_titanoboa',.62],['stijene','amonit',.72],['stijene','trilobit',.85],['stijene','jezinac',.6],['stijene','nerinea',.8]];
-const prazno=naslov=>async w=>{w.prikaz.atmosfera({sunDir:[-.4,.6,.4],sunI:3,hemiSky:'#cfe4f0',hemiGround:'#8a7450',hemiI:.9,fog:'#c9c0a8',fogD:.01,sky:{top:'#5f9fc0',mid:'#a9cfd6',hor:'#e6e0c4',clouds:.2}});return{naslov,tlo:'pijesak',tick(){},pocetak:()=>w._posao()};};
+const prazno=naslov=>async w=>{w.prikaz.atmosfera({sunDir:[-.4,.6,.4],sunI:3,hemiSky:'#cfe4f0',hemiGround:'#8a7450',hemiI:.9,fog:'#c9c0a8',fogD:.01,sky:{top:'#5f9fc0',mid:'#a9cfd6',hor:'#e6e0c4',clouds:.2}});return{naslov,glazba:'muzej',tlo:'pijesak',tick(){},pocetak:()=>w._posao()};};
 const posao={
   async trag(w){const{pokreni}=await import('./eksp-trag.js');w.prikaz.atmosfera({exposure:.54,sunDir:[-.78,.34,.35],sunI:2.7,sunCol:'#ffeccc',hemiSky:'#cfe4f0',hemiGround:'#9a8458',hemiI:.42,fog:'#b9a882',fogD:.004,sky:{top:'#5f9fc0',mid:'#a9cfd6',hor:'#e6e0c4',clouds:.2}});await pokreni(w);},
   async iskop(w){const Z=w.app.st.koraci('lab');let i=window.__kopaj??(Math.random()*KOPAJ.length|0);if(i===Z.zadnji)i=(i+1)%KOPAJ.length;Z.zadnji=i;w.app.st.spremi();const[f,id,L]=KOPAJ[i],D=await dijelovi(f),g=polegni(D[id].geometry,(Math.random()-.5)*.9);g.computeBoundingBox();const s=g.boundingBox.getSize(new THREE.Vector3()),k=Math.min(L/Math.max(s.x,s.z),.30/s.y);g.scale(k,k,k);
