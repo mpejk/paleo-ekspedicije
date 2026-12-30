@@ -82,3 +82,12 @@ node alati/provjeri.mjs
 - Glazba nastaje na uređaju, bez datoteka: teme su u `site/js/glazba.js`.
 - Nasumični robot koji traži zastoje: `node testovi/majmun.cjs istra 390x700 45`.
 - Isti robot kao u Safariju na iPhoneu (igra ide ispod sata i adrese, gumbi ostaju u vidljivom dijelu): `IPHONE=1 node testovi/majmun.cjs istra 390x844 45`. Novi elementi sučelja zato koriste `var(--gore)` i `var(--dolje)` umjesto `env(safe-area-inset-…)`.
+
+## Igrači i spremište dnevnika
+
+Svako dijete upiše ime i odabere životinju. Isto ime i ista životinja otvaraju isti dnevnik na svakom uređaju.
+
+- Adrese spremišta su u `site/data/spremiste.json`. Stranica se sama spoji s prvom koja se javi. Dok se nijedna ne javlja, igra radi, a dnevnici ostaju na uređaju.
+- Spremište je Cloudflare Worker u mapi `spremiste`. Postavlja se samo pri svakoj promjeni grane `main`.
+- Stanje veze i gumb **Provjeri** nalaze se na stranici „Za roditelje”.
+- Probe: `testovi/spoj.cjs` (četvero djece), `testovi/rub.cjs` (prekidi i istodobno igranje), `testovi/zivo.cjs` (objavljena stranica), `testovi/webkit.cjs` (pogon Safarija).
