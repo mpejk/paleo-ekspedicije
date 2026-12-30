@@ -8,7 +8,9 @@
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["Dnevnik"] },
     // početak ispočetka: novo, prazno spremište
-    { "tag": "v2", "new_sqlite_classes": ["Dnevnik2"] }
+    { "tag": "v2", "new_sqlite_classes": ["Dnevnik2"] },
+    // svi stari dnevnici trajno obrisani
+    { "tag": "v3", "deleted_classes": ["Dnevnik"] }
   ],
   "vars": { "STRANICE": "https://mpejk.github.io" },
   "observability": { "enabled": false }
