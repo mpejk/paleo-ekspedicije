@@ -3,3 +3,7 @@ __pycache__/
 *.png.*.png
 node_modules/
 .wrangler/
+
+# slike koje testovi ostave kad im se ne zada mapa
+/undefined/
+/[0-9]*x[0-9]*/
