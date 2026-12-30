@@ -6,11 +6,14 @@ import {slike} from './stanje.js';
 import {RAZINE} from './podaci.js';
 import {idi} from './app.js';
 const sazmi=d=>{const b=Object.values(d.vjestine||{}).reduce((a,x)=>a+x,0);let i=0;RAZINE.forEach((r,j)=>{if(b>=r[2])i=j;});const n=d.nalazi?.length||0,sl=RAZINE[i+1];return{lab:d.lab||'',raz:RAZINE[i][0],dio:sl?Math.round((b-RAZINE[i][2])/(sl[2]-RAZINE[i][2])*100):100,n:`${n} ${oblik(n,'nalaz','nalaza','nalaza')}`};};
+/* ekipna zbirka: različiti nalazi sve djece na ovom uređaju */
+const zajedno=()=>{const L=igraci.svi.map(x=>igraci.stanje(x).nalazi||[]).filter(x=>x.length),n=new Set(L.flat().map(x=>x.id)).size;return L.length>1&&h('p.igr-z',h('b',n),h('span',`${oblik(n,'različit nalaz','različita nalaza','različitih nalaza')} u zajedničkoj zbirci`));};
 export const lice=z=>h('span.lice',h('img',{src:`img/lice/${z}.webp`,alt:'',width:92,height:92}));
 const naCistu=()=>{location.hash='#pocetna';location.reload();};
 export function igraciStr(p,app){if(p==='novi'||p==='moj')return novi(app,p==='moj');const el=h('div.tko-igra');
   let zad='';const crtaj=()=>{const bez=igraci.bezImena,akt=igraci.akt,sad=JSON.stringify([oblak.radi,igraci.svi.map(x=>[x.id,sazmi(igraci.stanje(x))])]);if(sad===zad)return;zad=sad;el.replaceChildren(h('h1','Tko igra?'),h('div.igr-m',igraci.svi.map(x=>{const s=sazmi(igraci.stanje(x));return h('button.igr'+(x===akt?'.sad':''),{type:'button',onclick:()=>{zvuk.start();zvuk.klik();const isti=x===akt;igraci.odaberi(x.id);isti?idi('#pocetna'):naCistu();}},lice(x.ziv),h('b',x.ime),h('small',s.lab?s.raz:'Novi istraživač'),s.lab&&h('span.igr-r',{'aria-hidden':'true'},h('i',{style:`width:${Math.max(6,s.dio)}%`})),s.lab&&h('small',s.n));}),
       bez&&h('a.igr.bez',{href:'#igraci-moj'},lice('trex'),h('b',bez.lab),h('small','Čiji je ovaj dnevnik?')),h('a.igr.novi',{href:'#igraci-novi'},h('span.lice.plus','+'),h('b','Novi igrač'))),
+    zajedno(),
     akt&&h('p.igr-st',ikona(oblak.radi?'putovnica':'torba'),oblak.radi?'Isto ime i ista životinja otvaraju tvoj dnevnik na svakom uređaju.':'Svatko ima svoj dnevnik na ovom uređaju.'),
     akt&&h('button.igr-x',{type:'button',onclick:()=>makni(akt)},`Makni igrača ${akt.ime} s ovog uređaja`));};
   const makni=async x=>{const n=await dijalog(`Maknuti igrača ${x.ime}?`,oblak.radi?'Dnevnik ostaje spremljen. Vratit će ga isto ime i ista životinja.':'Njegov dnevnik postoji samo na ovom uređaju i nestat će. Prije toga ga možeš spremiti u datoteku na stranici „Za roditelje”.',['Makni','Zadrži']);if(n!==0)return;if(oblak.radi&&x===igraci.akt&&!await oblak.uskladi()){if(await dijalog('Nema veze','Zadnje promjene još nisu spremljene na mrežu. Pričekaj vezu pa pokušaj ponovno.',['Makni svejedno','Čekam'])!==0)return;}await slike.ocisti(x.k==='paleo-ekspedicije-1'?'':x.id+'|');igraci.makni(x.id);location.hash='#igraci';location.reload();};
