@@ -1,12 +1,14 @@
 // Svi zvukovi nastaju u pregledniku (WebAudio), bez datoteka.
 import {izvodjac} from './glazba.js';
+/* ukupna glasnoća, iza kompresora: samo ovdje se sve zajedno stišava ili pojačava */
+const GLASNO=.55;
 let C=null,master,mg,amb=null,upaljen=true,svira=true,zeljena=null,gl=null,sat=0,nap=0;
 const sesija=()=>{try{if(navigator.audioSession)navigator.audioSession.type=upaljen?'playback':'auto';}catch{}};/* na iPhoneu zvuk radi i kad je zvono stišano */
 const kucaj=()=>{if(!C||C.state!=='running'||!gl)return;gl.zakazi(C.currentTime+2.6);const pr=window.speechSynthesis?.speaking?.12:.50;mg.gain.setTargetAtTime(pr,C.currentTime,.35);};
 if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{if(!C)return;if(document.hidden)C.suspend?.();else C.resume?.();});
 export const zvuk={
   get on(){return upaljen;},get glazbaOn(){return svira;},get stanje(){return{c:C?.state,tema:gl?.tema||null,zeljena,nap};},
-  start(){if(C){if(C.state!=='running')C.resume?.()?.catch?.(()=>{});if(zeljena&&!gl)this.glazba(zeljena);return;}sesija();try{C=new(window.AudioContext||window.webkitAudioContext)();}catch{return;}master=C.createGain();master.gain.value=upaljen?.8:0;const k=C.createDynamicsCompressor();master.connect(k);k.connect(C.destination);mg=C.createGain();mg.gain.value=.5;mg.connect(master);if(zeljena)this.glazba(zeljena);},
+  start(){if(C){if(C.state!=='running')C.resume?.()?.catch?.(()=>{});if(zeljena&&!gl)this.glazba(zeljena);return;}sesija();try{C=new(window.AudioContext||window.webkitAudioContext)();}catch{return;}master=C.createGain();master.gain.value=upaljen?.8:0;const k=C.createDynamicsCompressor();const iz=C.createGain();iz.gain.value=GLASNO;master.connect(k);k.connect(iz);iz.connect(C.destination);mg=C.createGain();mg.gain.value=.5;mg.connect(master);if(zeljena)this.glazba(zeljena);},
   set(v){upaljen=v;sesija();if(master)master.gain.linearRampToValueAtTime(v?.8:0,C.currentTime+.2);if(!v)speechSynthesis?.cancel?.();},
   /** tema svijeta (vidi glazba.js) ili null. Stara se stiša, nova uđe */
   glazba(t){zeljena=t||null;if(!C)return;const s=svira&&upaljen?zeljena:null;if((gl?.tema||null)===s)return;gl?.kraj(s?2.4:1.6);gl=null;nap=0;if(!s){clearInterval(sat);sat=0;return;}gl=izvodjac(C,mg,s,{sjeme:Math.floor(Math.random()*4)});gl.pusti(C.currentTime+.05,1,3.5);kucaj();if(!sat)sat=setInterval(kucaj,600);},
@@ -38,5 +40,5 @@ export const zvuk={
     if(zivo){const go=()=>{if(!amb||amb.g!==g)return;if(v.galebi&&Math.random()<.28)this.galeb(.022*v.galebi);else if(v.daleko&&Math.random()<.16)this.dubok(.10*v.daleko,44+Math.random()*30);else if(v.zabe&&Math.random()<.5)for(let i=0;i<3;i++)this.ton(210+Math.random()*60,i*.13,.09,.03,'square');else if(v.ptice){const f=1700+Math.random()*1800;for(let i=0;i<2+Math.random()*4;i++)this.ton(f*(1+Math.random()*.2),i*.11,.09,.02,'sine',f*.8);}amb.t=setTimeout(go,1800+Math.random()*5200);};N.t=1;amb={g,N};amb.t=setTimeout(go,2000);}else amb={g,N};if(N.d)amb.t2=setTimeout(N.d,900);},
   tiho(){if(!amb)return;const a=amb;amb=null;clearTimeout(a.t);clearTimeout(a.t2);try{a.g.gain.linearRampToValueAtTime(0,C.currentTime+.6);}catch{}setTimeout(()=>a.N.forEach(n=>{try{n.stop();}catch{}}),800);},
   /** čitanje naglas; hrvatski ili engleski glas ako ga uređaj ima */
-  reci(t,lang='hr-HR'){try{const S=window.speechSynthesis;if(!S)return false;S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=lang.startsWith('en')?.85:.96;const vs=S.getVoices(),g=vs.find(v=>v.lang.replace('_','-').startsWith(lang))||vs.find(v=>v.lang.slice(0,2)===lang.slice(0,2));if(g)u.voice=g;S.speak(u);return true;}catch{return false;}}
+  reci(t,lang='hr-HR'){try{const S=window.speechSynthesis;if(!S)return false;S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=lang.startsWith('en')?.85:.96;u.volume=.8;const vs=S.getVoices(),g=vs.find(v=>v.lang.replace('_','-').startsWith(lang))||vs.find(v=>v.lang.slice(0,2)===lang.slice(0,2));if(g)u.voice=g;S.speak(u);return true;}catch{return false;}}
 };

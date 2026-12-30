@@ -1,6 +1,8 @@
 // node duo.cjs <izlaz> <stanje,stanje…>: svako stanje otvori jednom, pa usred njega preklapaj iPhone Duo kroz sve oblike. Gumbi i tekst moraju ostati u sigurnom dijelu zaslona.
 const {chromium}=require('playwright'),fs=require('fs');const D=process.argv[2];fs.mkdirSync(D,{recursive:true});let l=0;
 const OBLICI=[['van-app-u',466,678,{top:20,right:84,bottom:34,left:20}],['van-app-p',678,466,{top:20,right:84,bottom:24,left:20}],['unu-app-u',669,951,{top:84,right:20,bottom:95,left:20}],['unu-app-p',951,669,{top:24,right:84,bottom:24,left:20}],['van-saf-u',382,618,{}],['van-saf-p',594,406,{}],['unu-saf-u',669,902,{}],['unu-saf-p',951,620,{}]];
+/* OBLIK=iphone: obični iPhonei s Islandom, aplikacija s početnog zaslona */
+if(process.env.OBLIK==='iphone')OBLICI.splice(0,99,['max-u',440,956,{top:62,right:0,bottom:34,left:0}],['pro-u',393,852,{top:59,right:0,bottom:34,left:0}],['max-p',956,440,{top:0,right:62,bottom:21,left:62}]);
 const K=(id,z)=>({v:1,lab:'Baza 66',zvuk:false,kvaliteta:.4,pas:{ime:'Rex'},koraci:{[id]:z},nalazi:['otisak_teropod','zub_megalodon','trex'].map((id,i)=>({id,kad:Date.now()-i*1e6,br:i+1}))});
 const STANJA={
 svijet:['#teren-istra',K('istra',{uvod:1}),async p=>{await p.evaluate(()=>{w.obavijest('Novi nalaz','Pogledaj ga u dnevniku.','torba');});}],
@@ -16,6 +18,7 @@ slag:['#teren-alat-slagalica',K('hellcreek',{}),async p=>{await p.waitForSelecto
 iskop:['#teren-alat-iskop',K('hellcreek',{}),async p=>{await p.waitForSelector('.iskop-p');}],
 muzej:['#teren-muzej',K('istra',{uvod:1}),async()=>{}],
 kviz:['#kviz-dnevni',K('istra',{}),async()=>{}],pocetna:['#pocetna',K('istra',{}),async()=>{}],izgled:['#izgled',K('istra',{}),async()=>{}],igraci:['#igraci',K('istra',{}),async()=>{}],putovnica:['#putovnica',K('istra',{}),async()=>{}],iskra:['#iskra',K('istra',{}),async()=>{}],atlas:['#atlas-trex',K('istra',{}),async()=>{}],
+prviput:['',null,async p=>{await p.waitForSelector('.prizor');await p.waitForTimeout(900);await p.evaluate(()=>[...document.querySelectorAll('.prizor button')].pop().click());await p.waitForSelector('.dolazak .lik canvas',{timeout:30000});await p.waitForTimeout(2500);}],
 naslovna:['',null,async p=>{await p.waitForSelector('.prizor');}]};
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 for(const s of process.argv[3].split(',')){const[r,Z,f]=STANJA[s];const c=await b.newContext({viewport:{width:466,height:678},hasTouch:true,isMobile:true});await c.route(/workers\.dev/,q=>q.abort());const p=await c.newPage();p.on('pageerror',e=>{l++;console.log(s,'ERR',e.message.slice(0,300));});const cdp=await c.newCDPSession(p);
