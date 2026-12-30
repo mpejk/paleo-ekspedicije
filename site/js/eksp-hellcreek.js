@@ -1,18 +1,19 @@
 // Ekspedicija 2: Hell Creek, Montana. Od komadića kosti do živog T. rexa.
-import {THREE,Teren,Voda,U,rng,noise2,fbm2,lerp,smooth,clamp,dijelovi,plantMat,stoneMat,skinMat,damp,angDiff} from './jezgra.js';
+import {THREE,Teren,Voda,U,rng,noise2,fbm2,lerp,smooth,clamp,dijelovi,plantMat,stoneMat,skinMat,damp,angDiff,obris} from './jezgra.js';
 import {stvori,Lutanje} from './bica.js';
 import {SvjeziTragovi} from './trag.js';
 import {fotografiraj} from './foto.js';
 import {iskopavaj,polegni} from './iskop.js';
 import {slazi,opseg} from './slagalica.js';
-import {racun,kamp,sjaj,uStvarnost} from './eksp-zajednicko.js';
+import {racun,kamp,sjaj,uStvarnost,pojas} from './eksp-zajednicko.js';
 import {el,ikona} from './svijet.js';
 import {zvuk} from './zvuk.js';
 import {sPsom} from './pas.js';
 const LED={x:9.5,z:-3.5,y:2.5};
+const RUB=obris(0,2,63,.09,4),RUBP=obris(4,-6,61,.07,8);
 function visina(x,z){let h=.35+fbm2(x*.03,z*.03,4,5)*1.3;const zub=(cx,cz,r,H,s)=>{const a=Math.atan2(z-cz,x-cx),e=Math.hypot(x-cx,(z-cz)*1.1),g=1+.16*noise2(a*5.5+s,e*.12,s)+.09*noise2(a*13,e*.2,s+4);const k=smooth(r*g,r*.22*g,e);return H*Math.pow(k,1.25)*(1+.05*Math.sin(k*26));};
   h+=zub(19,-13,16,12,3)+zub(-20,-26,17,13,7)+zub(2,-44,20,16,12)+zub(42,8,18,14,19)+zub(-46,2,19,15,23)+zub(-30,38,20,14,29)+zub(16,44,22,15,31)+zub(46,-34,20,17,37)+zub(-54,-44,22,19,41);
-  const e=Math.hypot(x-LED.x,z-LED.z);h=lerp(LED.y,h,smooth(2.6,5.2,e));{const e=Math.hypot(x+17,z-9);h=lerp(.6,h,smooth(6,10,e));}{const e=Math.hypot(x+6,z-15);h=lerp(.5,h,smooth(3,6,e));}return h;}
+  const e=Math.hypot(x-LED.x,z-LED.z);h=lerp(LED.y,h,smooth(2.6,5.2,e));{const e=Math.hypot(x+17,z-9);h=lerp(.6,h,smooth(6,10,e));}{const e=Math.hypot(x+6,z-15);h=lerp(.5,h,smooth(3,6,e));}{const e=RUB.d(x,z)+noise2(x*.16,z*.16,6)*1.3;if(e>-.5){const W=9+5*fbm2(x*.05,z*.05,3,12);h=Math.max(h,h*.4+W*Math.pow(smooth(-.5,9,e),.62)*(1+.05*Math.sin(e*5)));}}return h;}
 export default{id:'hellcreek',naslov:'Kralj Hell Creeka',
   async pocni(w){await w.scena(danas,{naslov:'Hell Creek, Montana, danas',put:'hellcreek'});},
   async proslost(w){await w.scena(proslost,{naslov:'Hell Creek prije 66 milijuna godina'});}};
@@ -45,19 +46,21 @@ async function danas(w){
   function korak(){if(Z.kom<3)w.zadatak(Z.kom?'Slijedi komadiće kosti uzbrdo':'Pretraži tlo podno brda',kom[Z.kom]);else if(!Z.iskop)w.zadatak('Popni se do kosti u stijeni',tQ);else if(!Z.kostur)w.zadatak('Vrati se u kamp do stola',tS);else if(!Z.masa)w.zadatak('Izračunaj koliko je T. rex težio',tO);else w.zadatak(Z.foto?'Sve je istraženo. Slobodno šeći ili se vrati k T. rexu.':'Uđi u vremeplov',tV);}
   kom.forEach((k,i)=>k.g.visible=i>=Z.kom);zvuk.ambijent({vjetar:1,cvrcci:.35,ptice:.3});
   const pas=await sPsom(w,{skup:'hellcreek',dom:[-15,9.6],mjesta:[[-24,18],[8,18],[-4,-10]]});
-  return{cudno:{id:'hellcreek-d',uvod:()=>!!Z.uvod,slob:(x,z)=>Math.hypot(x-LED.x,z-LED.z)>5&&Math.hypot(x+17,z-9)>8&&Math.hypot(x+6,z-15)>5},glazba:'hellcreek',naslov:'Hell Creek, danas',tlo:'pijesak',sredina:[0,2],tick:dt=>{kp.tick(dt);pas.tick(dt);const s=U.uTime.value;kom.forEach((k,i)=>k.g.scale.setScalar(Z.kom===i?.3+.5*Math.max(0,Math.sin(s*2.2+i))**6:0));},pocetak:async()=>{w.R=52;korak();if(!Z.uvod){await w.govor([{t:'Ovo je Hell Creek u Montani. Brda su od mulja starog 66 milijuna godina.'},{t:'Kiša svake godine otkrije nove kosti. Potraži komadiće na tlu!',gumb:'Tražim'}]);st.korak('hellcreek','uvod');}}};
+  return{cudno:{id:'hellcreek-d',uvod:()=>!!Z.uvod,slob:(x,z)=>Math.hypot(x-LED.x,z-LED.z)>5&&Math.hypot(x+17,z-9)>8&&Math.hypot(x+6,z-15)>5},glazba:'hellcreek',naslov:'Hell Creek, danas',tlo:'pijesak',sredina:[0,2],rub:RUB,tick:dt=>{kp.tick(dt);pas.tick(dt);const s=U.uTime.value;kom.forEach((k,i)=>k.g.scale.setScalar(Z.kom===i?.3+.5*Math.max(0,Math.sin(s*2.2+i))**6:0));},pocetak:async()=>{korak();if(!Z.uvod){await w.govor([{t:'Ovo je Hell Creek u Montani. Brda su od mulja starog 66 milijuna godina.'},{t:'Kiša svake godine otkrije nove kosti. Potraži komadiće na tlu!',gumb:'Tražim'}]);st.korak('hellcreek','uvod');}}};
 }
 /* ------------------------------------------------------------------ */
 const rijeka=(x)=>22+7*Math.sin(x*.05)+3*Math.sin(x*.013+1);
-const hP=(x,z)=>{let h=.9+fbm2(x*.03,z*.03,4,5)*.9+fbm2(x*.12,z*.12,2,8)*.10;const d=Math.abs(z-rijeka(x));h=lerp(-1.1,h,smooth(4,13,d));const e=Math.hypot(x+10,z-6);return lerp(1.0,h,smooth(4,8,e));};
+const hP=(x,z)=>{let h=.9+fbm2(x*.03,z*.03,4,5)*.9+fbm2(x*.12,z*.12,2,8)*.10;const d=Math.abs(z-rijeka(x));h=lerp(-1.9,h,smooth(3,13,d));const e=Math.hypot(x+10,z-6);return lerp(1.0,h,smooth(4,8,e));};
 async function proslost(w){
   const p=w.prikaz;p.atmosfera({sunDir:[-.46,.40,-.55],sunI:3.5,sunCol:'#ffdfae',hemiSky:'#b3d3dc',hemiGround:'#7f8458',hemiI:.95,fog:'#bfd0c0',fogD:.0100,fogSun:'#ffe2a0',exposure:.98,sky:{top:'#3f86ae',mid:'#9ec8cc',hor:'#e6e4c4',clouds:.7,cloudCol:'#fff4dc'}});const S=p.scene,st=w.app.st,Z=st.koraci('hellcreek');
   const t=w.teren=new Teren({size:200,seg:180,h:hP,wet:.08,detail:.8,color:(x,z,h,ny,c)=>{const n=fbm2(x*.07,z*.07,4,3);c.set('#6e6a45').lerp(new THREE.Color('#4e6a35'),smooth(-.1,.4,n+h*.12));c.lerp(new THREE.Color('#8a7a58'),smooth(.45,.05,h));if(h<0)c.set('#6b6146');return .05;}});S.add(t.mesh);
   w.voda=new Voda({teren:t,y:0,shallow:'#8a9a6a',deep:'#2f5a50',murk:.9,sky:'#86b4c2',amp:.4,foam:.25});S.add(w.voda.mesh);w.voda.u.uFogC.value.set('#bfd0c0');w.voda.u.uFogD.value=.0100;
   const r=rng(41),B=await dijelovi('bilje'),pm=plantMat({amp:.13});const cist=[[-10,6,7],[10,-19,11],[12,4,8],[-22,-18,9],[30,4,10]];const sij=(n,f)=>{const o=[];let q=0;while(o.length<n&&q++<n*18){const x=(r()-.5)*170,z=(r()-.5)*170,h=t.y(x,z),free=cist.some(([a,b,R])=>Math.hypot(x-a,z-b)<R),e=f(x,z,h,free);if(e)o.push({x,z,y:h-.05,ry:r()*6.28,s:1,...e});}return o;};
-  const dr=[];const add=(k,n,f,far)=>{const a=sij(n,f);p.polje(B[k].geometry,pm,a,{far});for(const q of a)dr.push([q.x,q.z,.55*q.s]);};
+  const dr=[],DEBLO={cempres:.95,stablo:1.25,palma:.42},add=(k,n,f,far)=>{const a=sij(n,f);p.polje(B[k].geometry,pm,a,{far});for(const q of a)dr.push([q.x,q.z,DEBLO[k]*q.s]);};
   add('cempres',64,(x,z,h,fr)=>!fr&&h>.5&&Math.abs(z-rijeka(x))>9&&{s:.8+r()*.7},150);add('stablo',36,(x,z,h,fr)=>!fr&&h>.6&&{s:.8+r()*.5},120);add('palma',34,(x,z,h,fr)=>!fr&&h>.35&&{s:.7+r()*.6},110);dr.forEach(d=>w.prepreka(...d));
   const grm=sij(46,(x,z,h,fr)=>h>.4&&Math.hypot(x+10,z-6)>7&&{s:1.5+r()*.9});p.polje(B.paprat.geometry,pm,grm,{far:80});p.polje(B.paprat.geometry,pm,sij(620,(x,z,h)=>h>.35&&{s:.55+r()*.8}),{far:46,cast:false});p.polje(B.velelist.geometry,pm,sij(110,(x,z,h,fr)=>!fr&&h>.4&&{s:.7+r()*.7}),{far:60});p.polje(B.cikas.geometry,pm,sij(24,(x,z,h,fr)=>!fr&&h>.6&&{s:.8+r()*.5}),{far:80});
+  // rub: neprohodna močvarna šuma
+  const ko=(x,z,h)=>h>.05;pojas(w,RUBP,r,[[B.cempres.geometry,pm,74,{od:1.2,do:12,s:[.85,1.35],uvjet:ko,far:130}],[B.palma.geometry,pm,70,{od:1,do:9,s:[.7,1.2],uvjet:ko,far:110}],[B.paprat.geometry,pm,230,{od:.1,do:4,s:[1.9,2.9],uvjet:ko,far:90}],[B.velelist.geometry,pm,190,{od:.2,do:4.5,s:[1.3,2.1],uvjet:ko,far:85}],[B.cikas.geometry,pm,60,{od:.3,do:2.6,s:[1,1.6],uvjet:ko,far:95}]]);
   const slob=(x,z,m=2.6)=>t.y(x,z)>.15&&!dr.some(d=>Math.hypot(d[0]-x,d[1]-z)<m);
   const rex=await stvori('trex',{teren:t});rex.pos.set(28,0,-9);rex.yaw=Math.PI;S.add(rex.obj);const tr=new SvjeziTragovi(S,t,{L:.8,n:60});rex.naKorak=(q,s,y)=>{tr.dodaj(q,y);const d=Math.hypot(q.x-w.igrac.pos.x,q.z-w.igrac.pos.z);if(d<34)zvuk.tutanj(.5*(1-d/34));tres=Math.max(tres,.05*(1-d/30));};let tres=0;
   const ed=[],tc=[];for(const[x,z,s]of[[8,-16,1],[14,-21,.9],[4,-22,.55]]){const q=await stvori('edmontosaurus',{scale:s,teren:t});q.pos.set(x,0,z);q.yaw=r()*6;S.add(q.obj);ed.push(q);}for(const[x,z,s]of[[-22,-17,1],[-27,-21,.8]]){const q=await stvori('triceratops',{scale:s,teren:t});q.pos.set(x,0,z);q.yaw=r()*6;S.add(q.obj);tc.push(q);}
@@ -74,7 +77,7 @@ async function proslost(w){
   const kor=()=>{const o=Object.keys(ime).filter(k=>!F[k]);w.zadatak(o.length?`Fotografiraj: ${o.map(k=>ime[k]).join(', ')}`:'Vrati se kroz vremeplov',o.length?null:tV);};
   async function spas(){w.zamrzni(true);const bl=w.q('.bljesak');bl.style.background='#fff4dc';bl.classList.add('pun');zvuk.portal();await w.cekaj(.7);const P=w.igrac;P.pos.set(sig.x,t.y(sig.x,sig.z),sig.z);P.v=0;w.kam.skok(P.pos);poz=0;stanje='mir';rex.pos.set(28,0,-20);rex.jawT=0;rex.v=0;ci=0;bl.classList.remove('pun');w.zamrzni(false);await w.govor([zadnji===1?'Uh, na sigurnom! Vjetar mu je donio tvoj miris. Obiđi ga tako da vjetar puše od njega prema tebi.':'Uh, na sigurnom! Vidio te. Hodaj polako i drži se visoke paprati.']);}
   zvuk.ambijent({vjetar:.5,kukci:.8,ptice:.7,zabe:.5,daleko:1});
-  return{cudno:{id:'hellcreek-p',uvod:()=>!!Z.uvodP,smije:()=>stanje==='mir'&&poz<.15,mirno:v=>{mirno=v;hud.hidden=v;if(v){stanje='mir';poz=0;rex.jawT=0;}},paprat:B.paprat.geometry,pm,zvuk:{vjetar:.5,kukci:.8,ptice:.7,zabe:.5,daleko:1}},zivotinje:{rex,ed,tc},grm,glazba:'hellcreek_p',naslov:'Hell Creek, prije 66 milijuna godina',tlo:'blato',sredina:[4,-6],dispose:()=>{fb.remove();hud.remove();},
+  return{cudno:{id:'hellcreek-p',uvod:()=>!!Z.uvodP,smije:()=>stanje==='mir'&&poz<.15,mirno:v=>{mirno=v;hud.hidden=v;if(v){stanje='mir';poz=0;rex.jawT=0;}},paprat:B.paprat.geometry,pm,zvuk:{vjetar:.5,kukci:.8,ptice:.7,zabe:.5,daleko:1}},zivotinje:{rex,ed,tc},grm,glazba:'hellcreek_p',naslov:'Hell Creek, prije 66 milijuna godina',tlo:'blato',sredina:[4,-6],rub:RUBP,dispose:()=>{fb.remove();hud.remove();},
     tick:dt=>{kp.tick(dt);const P=w.igrac,dx=P.pos.x-rex.pos.x,dz=P.pos.z-rex.pos.z,d=Math.hypot(dx,dz);
       skriven=grm.some(g=>Math.hypot(g.x-P.pos.x,g.z-P.pos.z)<1.5*g.s);const kut=Math.abs(angDiff(rex.yaw,Math.atan2(-dz,dx)));const niz=(-dx*vx-dz*vz)/(d||1);/* 1 = T. rex je niz vjetar od igrača */const miris=smooth(.45,.85,niz)*smooth(46,14,d)*.16;const vid=smooth(1.25,.55,kut)*smooth(30,9,d)*(P.v>3?.55:P.v>.4?.26:.12)*(skriven?.15:1);const blizu=smooth(8,4,d)*.4;if(!w.zauzet||w.ui.classList.contains('foto')){const u=miris+vid+blizu;poz=clamp(poz+(u>.02?u:-.10)*dt,0,1);if(u>.02)zadnji=miris>vid?1:2;}if(mirno)poz=0;
       if(stanje==='mir'){const c=pute[ci];rex.skreni(c,dt,1.1,.4);rex.v=damp(rex.v,poz>.55||mirno?0:1.9,1.2,dt);if(Math.hypot(c.x-rex.pos.x,c.z-rex.pos.z)<4)ci=(ci+1)%pute.length;rex.gledaj(poz>.3?{x:P.pos.x,y:P.pos.y+1,z:P.pos.z}:null);if(poz>=1){stanje='rika';tS=1.9;rex.jawT=1;zvuk.dubok(1,46);}}
@@ -83,5 +86,5 @@ async function proslost(w){
       rex.tick(dt);lu.forEach((l,i)=>{const q=l.z,a=q.pos.x-rex.pos.x,b=q.pos.z-rex.pos.z,e=Math.hypot(a,b);if(e<11){l.c=new THREE.Vector3(q.pos.x+a/e*12,0,q.pos.z+b/e*12);l.p=0;l.vb=3.4;l.str=2;if('grazeT'in q)q.grazeT=0;}else if(l.str>0){l.str-=dt;if(l.str<=0)l.vb=1.0*q.s;}l.tick(dt);});[...ed,...tc].forEach(q=>q.tick(dt));tres=damp(tres,0,4,dt);if(tres>.002&&!w.slob){const c=p.cam.position,s=U.uTime.value*60;c.x+=Math.sin(s)*tres;c.y+=Math.cos(s*1.3)*tres;}
       const kv=w.kam.yaw;hs.style.transform=`rotate(${((kv-vj)*180/Math.PI).toFixed(0)}deg)`;hi.style.width=poz*100+'%';hi.style.background=poz>.6?'var(--zastava)':'';hb.textContent=poz>.95?'Bježi!':poz>.6?'T. rex te je osjetio!':poz>.2?'T. rex je nešto primijetio':skriven?'Skrivaš se u paprati':'T. rex te ne primjećuje';hud.classList.toggle('opasno',poz>.6);zvuk.napetost(mirno?0:poz>.95?1:poz>.6?.75:poz>.2?.3:0);
       for(let i=0;i<np;i++){const q=pr[i];q.x+=vx*dt*2.1;q.z+=vz*dt*2.1;q.y+=Math.sin(U.uTime.value*1.3+q.f)*dt*.2;if(q.x>12)q.x-=24;if(q.x<-12)q.x+=24;if(q.z>12)q.z-=24;if(q.z<-12)q.z+=24;O.position.set(P.pos.x+q.x,P.pos.y+.4+q.y,P.pos.z+q.z);O.rotation.set(q.f+U.uTime.value,q.f*2+U.uTime.value*1.7,0);O.updateMatrix();pg.setMatrixAt(i,O.matrix);}pg.instanceMatrix.needsUpdate=true;},
-    pocetak:async()=>{w.R=48;kor();if(!Z.uvodP){await w.govor([{t:'Hell Creek prije 66 milijuna godina: topla zelena nizina. Snimi T. rexa, Triceratopsa i Edmontosaura.'},{t:'T. rex ima sjajan njuh. Strelica gore pokazuje vjetar. Ne daj da ponese tvoj miris k njemu!',en:'sense of smell = njuh'},{t:'Hodaj polako i skrivaj se u paprati. Ako te primijeti, vremeplov te izvlači.',gumb:'Krećem tiho'}]);st.korak('hellcreek','uvodP');}}};
+    pocetak:async()=>{kor();if(!Z.uvodP){await w.govor([{t:'Hell Creek prije 66 milijuna godina: topla zelena nizina. Snimi T. rexa, Triceratopsa i Edmontosaura.'},{t:'T. rex ima sjajan njuh. Strelica gore pokazuje vjetar. Ne daj da ponese tvoj miris k njemu!',en:'sense of smell = njuh'},{t:'Hodaj polako i skrivaj se u paprati. Ako te primijeti, vremeplov te izvlači.',gumb:'Krećem tiho'}]);st.korak('hellcreek','uvodP');}}};
 }

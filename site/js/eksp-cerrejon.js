@@ -1,14 +1,15 @@
 // Ekspedicija 3: Cerrejón, Kolumbija. Najveća zmija svih vremena.
 import {THREE,Teren,Voda,U,rng,noise2,fbm2,lerp,smooth,clamp,dijelovi,plantMat,stoneMat,skinMat,damp,angDiff} from './jezgra.js';
 import {stvori,Lutanje} from './bica.js';
-import {mjeri} from './mjerenje.js';
+import {mjeri,krajnje} from './mjerenje.js';
 import {fotografiraj} from './foto.js';
-import {racun,kamp,sjaj,uStvarnost} from './eksp-zajednicko.js';
+import {racun,kamp,sjaj,uStvarnost,pojas} from './eksp-zajednicko.js';
 import {el} from './svijet.js';
 import {zvuk} from './zvuk.js';
 import {sPsom} from './pas.js';
-const jama=(x,z)=>Math.hypot((x-6)/1.25,z+8)+fbm2(x*.03,z*.03,3,4)*9;
-function visina(x,z){const d=jama(x,z);const T=[[0,0],[21,0],[24.5,4.2],[33,4.6],[37,9.4],[47,9.8],[51,15],[63,15.5],[68,21],[130,24]];let h=0;for(let i=1;i<T.length;i++)if(d<=T[i][0]){h=lerp(T[i-1][1],T[i][1],smooth(T[i-1][0],T[i][0],d));break;}if(d>130)h=24;return h+fbm2(x*.09,z*.09,3,8)*.32+smooth(.2,.9,Math.abs(noise2(x*.21,z*.21,3)))*.12;}
+/* dno rudnika; etaže su strme kao u pravom površinskom kopu, pa je zid ujedno i prirodni rub */
+const jama=(x,z)=>(Math.hypot((x-6)/1.2,z+6)+fbm2(x*.03,z*.03,3,4)*9)/1.42;
+function visina(x,z){const d=jama(x,z);const T=[[0,0],[21,0],[22.7,5],[28,5.4],[29.9,10.4],[35,10.8],[37,16],[42,16.4],[44,21.5],[130,24]];let h=0;for(let i=1;i<T.length;i++)if(d<=T[i][0]){h=lerp(T[i-1][1],T[i][1],smooth(T[i-1][0],T[i][0],d));break;}if(d>130)h=24;return h+fbm2(x*.09,z*.09,3,8)*.32+smooth(.2,.9,Math.abs(noise2(x*.21,z*.21,3)))*.12;}
 export default{id:'cerrejon',naslov:'Div iz Cerrejóna',
   async pocni(w){await w.scena(danas,{naslov:'Rudnik Cerrejón, Kolumbija, danas',put:'cerrejon'});},
   async proslost(w){await w.scena(proslost,{naslov:'Cerrejón prije 58 milijuna godina'});}};
@@ -39,7 +40,7 @@ async function danas(w){
     await w.pregled(dvoje().g,{naslov:'Usporedba',tekst:'Lijevo je naš nalaz, desno kralježak današnje anakonde. Okreni ih i usporedi.',gumbi:['Znam odgovor'],az:.2,el:.2,auto:false,fill:1.35});
     const ok=await w.pitanje({t:'Kojoj je skupini pripadala naša životinja?',o:['Zmijama','Krokodilima','Kornjačama'],tocno:0,zasto:'Oblik je isti kao kod anakonde: kuglica sjeda u zdjelicu. Samo je naš golem.',krivo:{1:'To su prvo mislili i znanstvenici! Pogledaj još jednom koliko je oblik sličan kralješku anakonde.'}});w.app.vjestina('anatomija',ok?2:1);
     await sirina();}
-  async function sirina(){const {Studio}=await import('./studio.js');const s=new Studio(p),d=dvoje();w.zauzet=true;w.unos.on=false;p.alt=s;w.ui.classList.add('studio');s.postavi(d.g,{az:0,el:0,auto:false,fill:1.25});p.resize();s.fit();s.tick(0);d.g.updateMatrixWorld(true);const B=new THREE.Box3().setFromObject(d.a),z=0,pl=new THREE.Plane(new THREE.Vector3(0,0,1),0);await mjeri(w.ui,s.cam,pl,{a:new THREE.Vector3(B.min.x+.35,B.min.y-.02,z),b:new THREE.Vector3(B.max.x-.45,B.min.y-.02,z),cilj:12,tol:.10,faktor:12/(B.max.x-B.min.x),naUI:k=>{s.uz(k);s.tick(0);},dec:1,naslov:'Širina kralješka',uputa:'Izmjeri najširi dio većeg kralješka, od ruba do ruba.',savjet:'Postavi krajeve na lijevi i desni rub kosti, vodoravno.'});zvuk.tocno();p.alt=null;w.ui.classList.remove('studio');w.zauzet=false;w.unos.on=true;p.resize();
+  async function sirina(){const {Studio}=await import('./studio.js');const s=new Studio(p),d=dvoje();w.zauzet=true;w.unos.on=false;p.alt=s;w.ui.classList.add('studio');s.postavi(d.g,{az:0,el:0,auto:false,fill:1.25});p.resize();s.fit();s.tick(0);d.g.updateMatrixWorld(true);const B=new THREE.Box3().setFromObject(d.a),z=0,pl=new THREE.Plane(new THREE.Vector3(0,0,1),0);await mjeri(w.ui,s.cam,pl,{a:new THREE.Vector3(B.min.x+.35,B.min.y-.02,z),b:new THREE.Vector3(B.max.x-.45,B.min.y-.02,z),cilj:12,tol:.10,mete:krajnje(d.a,v=>v.x),faktor:12/(B.max.x-B.min.x),naUI:k=>{s.uz(k);s.tick(0);},dec:1,naslov:'Širina kralješka',uputa:'Izmjeri najširi dio većeg kralješka, od ruba do ruba.',savjet:'Postavi krajeve na lijevi i desni rub kosti, vodoravno.'});zvuk.tocno();p.alt=null;w.ui.classList.remove('studio');w.zauzet=false;w.unos.on=true;p.resize();
     st.korak('cerrejon','sirina',12);w.app.vjestina('mjerenje',2);w.nalaz('kraljezak_titanoboa');await w.govor([{t:'Dvanaest centimetara! Kod anakonde od 5 metara najveći je širok oko 5 cm.'}]);
     await racun(w,{t:'Centimetar širine je otprilike metar zmije. Koliko je bila duga?',racun:'12 cm → ? m',tocno:12,tol:1,jedinica:'m',zasto:'Oko 12 metara! Točnija metoda daje 12,8. Znanstvenici su je nazvali Titanoboa.',savjet:'Jedan centimetar je jedan metar. Koliko centimetara smo izmjerili?'});
     await w.govor([{t:'Koliko je to? Prošetaj! Dođi do prve zastavice.',gumb:'Idem'}]);korak();}
@@ -53,17 +54,19 @@ async function danas(w){
   G.forEach((g,i)=>{const v=!(Z.nad&(1<<(i+1)));g.visible=g.g.visible=v;});if(Z.duljina){await stvoriDuha();duh.obj.traverse(o=>{if(o.isMesh){o.material.transparent=false;o.material.opacity=1;}});}zvuk.ambijent({vjetar:.7,kukci:.4,ptice:.4});
   const pas=await sPsom(w,{skup:'cerrejon',dom:[-9.4,4.6],mjesta:[[-13,-8],[18,8],[2,-22]]});
   return{cudno:{id:'cerrejon-d',uvod:()=>!!Z.uvod,kosti:KO,kamenje:K},glazba:'cerrejon',naslov:'Cerrejón, danas',tlo:'pijesak',sredina:[6,-6],tick:dt=>{kp.tick(dt);pas.tick(dt);const s=U.uTime.value;G.forEach((g,i)=>g.g.scale.setScalar(Z.kornj?.25+.5*Math.max(0,Math.sin(s*2.1+i*2))**6:0));if(duh)duh.tick(dt);if(set){const P=w.igrac.pos,x=Math.hypot(P.x-Bk.x,P.z-Bk.z)<1.2?Bk.x:clamp(P.x,A.x,Bk.x),l=x-A.x;crta.scale.x=Math.max(.01,l);crta.position.set(A.x+l/2,t.y(A.x+l/2,1)+.05,1);w.nas.textContent=`${l.toFixed(1).replace('.',',')} m`;if(l>12.5){w.nas.textContent='Cerrejón, danas';kraj();}}},
-    pocetak:async()=>{w.R=30;korak();if(!Z.uvod){await w.govor([{t:'Ovo je Cerrejón u Kolumbiji, jedan od najvećih rudnika ugljena na svijetu.'},{t:'U glini između ugljena leže kosti stare 58 milijuna godina. Dinosaura više nije bilo. Tko je onda vladao?',gumb:'Saznajmo'}]);st.korak('cerrejon','uvod');}}};
+    pocetak:async()=>{w.R=90;korak();if(!Z.uvod){await w.govor([{t:'Ovo je Cerrejón u Kolumbiji, jedan od najvećih rudnika ugljena na svijetu.'},{t:'U glini između ugljena leže kosti stare 58 milijuna godina. Dinosaura više nije bilo. Tko je onda vladao?',gumb:'Saznajmo'}]);st.korak('cerrejon','uvod');}}};
 }
 /* ------------------------------------------------------------------ */
 const OT=[[-14,8,6],[10,-9,7.5],[22,14,8],[-20,-18,9],[2,22,6],[34,-14,9],[-36,6,9],[8,-32,10]];
-const hP=(x,z)=>{let h=-1.7+fbm2(x*.05,z*.05,3,5)*.7;for(const[a,b,R]of OT){const e=Math.hypot(x-a,z-b)+fbm2(x*.12,z*.12,3,9)*3;h=Math.max(h,lerp(.75,-1.8,smooth(R*.55,R*1.35,e)));}h=Math.max(h,lerp(-2,1.6,smooth(42,58,Math.hypot(x,z)+fbm2(x*.05,z*.05,3,2)*8)));return h;};
+const hP=(x,z)=>{let h=-1.7+fbm2(x*.05,z*.05,3,5)*.7;for(const[a,b,R]of OT){const e=Math.hypot(x-a,z-b)+fbm2(x*.12,z*.12,3,9)*3;h=Math.max(h,lerp(.75,-1.8,smooth(R*.55,R*1.35,e)));}h=Math.max(h,lerp(-2,1.6,smooth(50,64,Math.hypot(x,z)+fbm2(x*.05,z*.05,3,2)*8)));return h;};
 async function proslost(w){
   const p=w.prikaz;p.atmosfera({sunDir:[.42,.44,-.60],sunI:3.1,sunCol:'#ffe7b8',hemiSky:'#a9cdb8',hemiGround:'#4f5f38',hemiI:1.05,fog:'#a9bfa2',fogD:.0170,fogSun:'#ffe9a8',exposure:1.0,sky:{top:'#5f9aa0',mid:'#a6c6b4',hor:'#dfe3bc',clouds:.8,cloudCol:'#fff6da'}});const S=p.scene,st=w.app.st,Z=st.koraci('cerrejon');
   const t=w.teren=new Teren({size:170,seg:150,h:hP,wet:.05,detail:.8,color:(x,z,h,ny,c)=>{c.set('#4b4a2c').lerp(new THREE.Color('#3e5a2a'),smooth(.15,.7,h));if(h<0)c.set('#3d3a24');return .05;}});S.add(t.mesh);
   w.voda=new Voda({teren:t,y:0,shallow:'#6f7f42',deep:'#1f3d2c',murk:.55,sky:'#86a890',amp:.35,foam:.08});S.add(w.voda.mesh);w.voda.u.uFogC.value.set('#a9bfa2');w.voda.u.uFogD.value=.0170;
   const r=rng(77),B=await dijelovi('bilje'),pm=plantMat({amp:.1});const sij=(n,f)=>{const o=[];let q=0;while(o.length<n&&q++<n*24){const x=(r()-.5)*140,z=(r()-.5)*140,h=t.y(x,z),e=f(x,z,h);if(e)o.push({x,z,y:h-.05,ry:r()*6.28,s:1,...e});}return o;};
   const dr=[];for(const[k,n,f,far]of[['stablo',58,(x,z,h)=>h>.35&&{s:.75+r()*.55},120],['palma',52,(x,z,h)=>h>.2&&{s:.7+r()*.6},100],['drvolika',26,(x,z,h)=>h>.25&&{s:.8+r()*.6},90]]){const a=sij(n,f);p.polje(B[k].geometry,pm,a,{far});dr.push(...a);}dr.forEach(d=>w.prepreka(d.x,d.z,1.1*d.s));
+  // rub: obala obrasla gustom prašumom
+  const ob={sx:0,sz:0,R:58,r:()=>58};pojas(w,ob,r,[[B.stablo.geometry,pm,60,{od:0,do:16,s:[.85,1.4],uvjet:(x,z,h)=>h>.3,far:125}],[B.palma.geometry,pm,60,{od:-4,do:10,s:[.8,1.3],uvjet:(x,z,h)=>h>.2,far:110}],[B.velelist.geometry,pm,240,{od:-7,do:6,s:[1.2,2.1],uvjet:(x,z,h)=>h>.1,far:85}]]);
   p.polje(B.velelist.geometry,pm,sij(210,(x,z,h)=>h>.12&&{s:.8+r()*.9}),{far:62});p.polje(B.paprat.geometry,pm,sij(260,(x,z,h)=>h>.2&&{s:.7+r()*.9}),{far:44,cast:false});p.polje(B.zelenatrava.geometry,pm,sij(420,(x,z,h)=>h>-.25&&h<.25&&{s:1+r()*1.4}),{far:44,cast:false});
   // lopoči
   const lg=new THREE.CircleGeometry(.5,22,.25,Math.PI*2-.5);lg.rotateX(-Math.PI/2);const lp=[];let q0=0;while(lp.length<130&&q0++<4000){const x=(r()-.5)*110,z=(r()-.5)*110,h=t.y(x,z);if(h<-.25&&noise2(x*.13,z*.13,6)>.12)lp.push([x,z,.45+r()*.75]);}const lm=new THREE.InstancedMesh(lg,new THREE.MeshStandardMaterial({color:'#5f8a3c',roughness:.45}),lp.length),O=new THREE.Object3D();lp.forEach(([x,z,s],i)=>{O.position.set(x,.03+r()*.012,z);O.rotation.set(0,r()*6,0);O.scale.setScalar(s);O.updateMatrix();lm.setMatrixAt(i,O.matrix);lm.setColorAt(i,new THREE.Color().setHSL(.24+r()*.05,.4+r()*.15,.24+r()*.12));});lm.receiveShadow=true;lm.renderOrder=3;S.add(lm);
@@ -85,5 +88,5 @@ async function proslost(w){
       if(tb.obj.visible){tf-=dt;zvuk.napetost(faza==='gleda'?.9:faza==='prilazi'?.5:0);const d=Math.hypot(tb.pos.x-P.x,tb.pos.z-P.z);if(faza==='prilazi'){cilj.set(P.x,0,P.z);tb.skreni(cilj,dt,1.2,.6);tb.v=damp(tb.v,2.0,1,dt);if(d<6.5){faza='gleda';tf=6;}}else if(faza==='gleda'){tb.v=damp(tb.v,.12,1.6,dt);tb.skreni(P,dt,.8,.4);tb.liftT=1.0;tb.lookYT=0;tb.jawT=tf<3.6&&tf>2.4?.7:0;if(tf<0){faza='kruzi';tb.liftT=0;}}else{const a=U.uTime.value*.10+1;cilj.set(P.x+Math.cos(a)*13,0,P.z+Math.sin(a)*13);tb.skreni(cilj,dt,1.1,.5);tb.v=damp(tb.v,1.5,1,dt);tb.liftT=.12;}
         const g=t.y(tb.pos.x+Math.cos(tb.yaw)*1.6,tb.pos.z-Math.sin(tb.yaw)*1.6);if(g>.1)tb.yaw+=dt*1.1;tb.tick(dt);}
       for(let i=0;i<np;i++){const[x,y,z,f]=pr[i],s=U.uTime.value;O.position.set(P.x+x+Math.sin(s*.5+f)*1.2,y+Math.sin(s*.8+f*2)*.3,P.z+z+Math.cos(s*.4+f)*1.2);O.scale.setScalar(.5+.8*Math.max(0,Math.sin(s*2+f*3)));O.rotation.set(0,0,0);O.updateMatrix();pg.setMatrixAt(i,O.matrix);}pg.instanceMatrix.needsUpdate=true;},
-    pocetak:async()=>{w.R=40;kor();if(!Z.uvodP){await w.govor([{t:'Isto mjesto, prije 58 milijuna godina: vruća, močvarna prašuma.'},{t:'Dinosaura nema već osam milijuna godina. Vladaju kornjače, krokodili i zmije.'},{t:'Sjedni u čamac. Snimi krokodilova rođaka i kornjaču. I pazi na vodu…',gumb:'Krećem'}]);st.korak('cerrejon','uvodP');}}};
+    pocetak:async()=>{w.R=78;kor();if(!Z.uvodP){await w.govor([{t:'Isto mjesto, prije 58 milijuna godina: vruća, močvarna prašuma.'},{t:'Dinosaura nema već osam milijuna godina. Vladaju kornjače, krokodili i zmije.'},{t:'Sjedni u čamac. Snimi krokodilova rođaka i kornjaču. I pazi na vodu…',gumb:'Krećem'}]);st.korak('cerrejon','uvodP');}}};
 }

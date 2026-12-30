@@ -1,7 +1,7 @@
 // Spremanje napretka igrača koji sada igra (localStorage + IndexedDB za slike). Prijenos na druge uređaje vodi oblak.js.
 import {igraci} from './igraci.js';
 import {IZBOR} from './spoji.js';
-const K=igraci.kljuc,PR=igraci.slikePredmetak,ZAD={v:1,ime:'',lab:'',izgled:{koza:0,kosa:1,majica:1,sesir:0,bezSesira:false},koraci:{},nalazi:[],vjestine:{},znacke:[],zapisi:[],kviz:{},rijeci:{},zvuk:true,glazba:true,citaj:false,roditelj:{},obr:{},_t:{},mentor:'',mentorPovijest:[]};
+const K=igraci.kljuc,PR=igraci.slikePredmetak,ZAD={v:1,ime:'',lab:'',izgled:{lik:'m',friz:0,koza:0,kosa:1,majica:1,sesir:0,bezSesira:false},koraci:{},nalazi:[],vjestine:{},znacke:[],zapisi:[],kviz:{},rijeci:{},zvuk:true,glazba:true,citaj:false,roditelj:{},obr:{},_t:{},mentor:'',mentorPovijest:[]};
 const klon=x=>JSON.parse(JSON.stringify(x));
 export const prazan=()=>klon(ZAD);
 export class Stanje{

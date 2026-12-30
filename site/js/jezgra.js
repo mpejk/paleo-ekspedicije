@@ -16,7 +16,7 @@ export function noise2(x,y,s=0,p=0){const w=v=>p?((v%p)+p)%p:v;const i=Math.floo
 export const fbm2=(x,y,o=4,s=0,p=0)=>{let a=1,r=0,n=0,q=1;for(let i=0;i<o;i++){r+=a*noise2(x*q,y*q,s+i,p*q);n+=a;a*=.5;q*=2;}return r/n;};
 
 /* ---------- zajednički uniformi ---------- */
-export const U={uTime:{value:0},uNoise:{value:null},uSunDir:{value:new THREE.Vector3(.5,.6,.3).normalize()},uSunCol:{value:new THREE.Color('#fff1d6')},uFogSun:{value:new THREE.Color('#ffe2b0')},uFogH:{value:0},uWind:{value:1},uCaust:{value:0},uWaterY:{value:0}};
+export const U={uTime:{value:0},uNoise:{value:null},uSunDir:{value:new THREE.Vector3(.5,.6,.3).normalize()},uSunCol:{value:new THREE.Color('#fff1d6')},uFogSun:{value:new THREE.Color('#ffe2b0')},uFogH:{value:0},uWind:{value:1},uCaust:{value:0},uWaterY:{value:0},uLik:{value:new THREE.Vector4()}};
 function noiseTexture(){
   const n=256,d=new Uint8Array(n*n*4),r=rng(7),pts=[];const G=20;for(let i=0;i<G*G;i++)pts.push([(i%G+r())/G,(Math.floor(i/G)+r())/G]);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n,k=(y*n+x)*4;let f1=9,f2=9;const ci=Math.floor(u*G),cj=Math.floor(v*G);
@@ -35,6 +35,8 @@ const FOG=`#ifdef USE_FOG
 const PARS=`uniform float uTime;uniform sampler2D uNoise;uniform vec3 uSunDir;uniform vec3 uSunCol;uniform vec3 uFogSun;uniform float uFogH;uniform float uCaust;uniform float uWaterY;varying vec3 vWPos;varying vec3 vRest;varying float vSway;
 vec3 bumpD(vec3 n,vec3 p,float h,float hx,float hy,float k){vec3 sx=dFdx(p),sy=dFdy(p);vec3 r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);float fd=length(sx)+length(sy);k*=clamp(.02/max(fd,1e-5),0.,1.);vec3 g=sign(det)*((hx-h)*r1+(hy-h)*r2);return normalize(abs(det)*n-g*k);}
 vec4 tri3(vec3 q,vec3 w){return texture2D(uNoise,q.zy)*w.x+texture2D(uNoise,q.xz)*w.y+texture2D(uNoise,q.xy)*w.z;}`;
+/** prirodni rub svijeta: nepravilan krug oko (sx,sz). d(x,z)<0 je unutra, d>0 iza ruba. */
+export const obris=(sx,sz,R,k=.08,seme=3)=>{const r=a=>R*(1+k*(noise2(Math.cos(a)*1.9+9,Math.sin(a)*1.9+9,seme)+.45*noise2(Math.cos(a)*5+9,Math.sin(a)*5+9,seme+5)));return{sx,sz,R,k,r,d:(x,z)=>Math.hypot(x-sx,z-sz)-r(Math.atan2(z-sz,x-sx))};};
 export function patch(m,{vert='',vertPars='',frag='',fragPars='',color='',rough='',normal='',emissive='',noFlip=false,key=''}={}){
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,m.userData.u||{});
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nuniform float uTime;uniform float uWind;varying vec3 vWPos;varying vec3 vRest;varying float vSway;${vertPars}`)
@@ -60,7 +62,8 @@ export const propMat=()=>patch(std({envMapIntensity:.7,side:THREE.DoubleSide}),{
 export function plantMat({amp=.12,trans=.55,water=false}={}){
   return patch(std({side:THREE.DoubleSide,roughness:.85,envMapIntensity:.45}),{key:'bilje',noFlip:true,
     vert:`{vSway=color.a;\n#ifdef USE_INSTANCING\nvec3 ip=vec3(instanceMatrix[3]);\n#else\nvec3 ip=vec3(0.);\n#endif\nfloat ph=uTime*${water?'.9':'1.7'}+ip.x*.35+ip.z*.27;float gu=.55+.45*sin(uTime*.37+ip.x*.05);transformed.x+=(sin(ph)+.35*sin(ph*2.7+position.y*3.))*color.a*${amp.toFixed(3)}*gu*uWind;transformed.z+=(cos(ph*.83)+.3*sin(ph*3.1+position.x*4.))*color.a*${(amp*.8).toFixed(3)}*gu*uWind;}`,
-    color:`diffuseColor.rgb*=.86+.3*texture2D(uNoise,vWPos.xz*.013).a;`,
+    /* grane i debla između kamere i lika postanu prozirni, da se lik uvijek vidi */
+    fragPars:'uniform vec4 uLik;',color:`if(uLik.w>.5){vec3 lk=uLik.xyz-cameraPosition;float ll=length(lk);lk/=ll;float lt=dot(vWPos-cameraPosition,lk);if(lt<ll-.5){float lr=length(vWPos-cameraPosition-lk*max(lt,0.));if(smoothstep(.45,1.5,lr)<.08+.9*fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584)))))discard;}}diffuseColor.rgb*=.86+.3*texture2D(uNoise,vWPos.xz*.013).a;`,
     emissive:`{vec3 vD=normalize(vWPos-cameraPosition);float tr=pow(max(dot(vD,uSunDir),0.),3.)*${trans.toFixed(2)}*smoothstep(.05,.5,vSway);totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*tr;}`});
 }
 
@@ -145,14 +148,15 @@ export class Polje{
 export class Unos{
   constructor(el,ui){this.el=el;this.mx=0;this.mz=0;this.lookX=0;this.lookY=0;this.zoom=0;this.keys=new Set();this.taps=[];this.on=true;this.pts=new Map();this.ui=ui;this.stick=null;
     const st=ui?.querySelector('.palica'),kn=ui?.querySelector('.palica i');
-    const down=e=>{if(!this.on)return;el.setPointerCapture?.(e.pointerId);const touch=e.pointerType!=='mouse',r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const p={id:e.pointerId,x,y,x0:x,y0:y,t:performance.now(),touch,mode:'look'};
-      if(touch&&!this.samoPogled&&x<r.width*.45&&y>r.height*.32&&!this.stick){p.mode='stick';this.stick=p;if(st){st.style.left=x+'px';st.style.top=y+'px';st.classList.add('aktivna');}}this.pts.set(e.pointerId,p);};
+    const down=e=>{if(!this.on)return;el.setPointerCapture?.(e.pointerId);const touch=e.pointerType!=='mouse',r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const p={id:e.pointerId,x,y,x0:x,y0:y,sx:x,sy:y,t:performance.now(),touch,mode:'look'};
+      /* uspravno: jedan palac bilo gdje u donjem dijelu hoda i skreće; položeno: lijeva polovica hoda, desna gleda */
+      const uspr=r.height>r.width*1.05;if(touch&&!this.samoPogled&&!this.stick&&(uspr?y>r.height*.38:x<r.width*.5&&y>r.height*.26)){p.mode='stick';this.stick=p;if(st){st.style.left=x+'px';st.style.top=y+'px';st.classList.add('aktivna');}}this.pts.set(e.pointerId,p);};
     const move=e=>{const p=this.pts.get(e.pointerId);if(!p)return;const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,dx=x-p.x,dy=y-p.y;p.x=x;p.y=y;
-      if(p.mode==='stick'){let vx=x-p.x0,vy=y-p.y0;const l=Math.hypot(vx,vy),R=54;if(l>R){vx*=R/l;vy*=R/l;}this.mx=vx/R;this.mz=vy/R;if(kn)kn.style.transform=`translate(${vx}px,${vy}px)`;return;}
+      if(p.mode==='stick'){let vx=x-p.x0,vy=y-p.y0;const l=Math.hypot(vx,vy),R=52;if(l>R){vx*=R/l;vy*=R/l;/* palica prati prst, pa promjena smjera odmah djeluje */p.x0=x-vx;p.y0=y-vy;if(st){st.style.left=p.x0+'px';st.style.top=p.y0+'px';}}this.mx=vx/R;this.mz=vy/R;if(kn)kn.style.transform=`translate(${vx}px,${vy}px)`;return;}
       const looks=[...this.pts.values()].filter(q=>q.mode==='look');if(looks.length===2&&p.touch){const[a,b]=looks,d=Math.hypot(a.x-b.x,a.y-b.y);if(this.pd)this.zoom+=(this.pd-d)*.02;this.pd=d;return;}
-      this.lookX+=dx;this.lookY+=dy;};
+      const o=p.touch?1.45:1;this.lookX+=dx*o;this.lookY+=dy*o;};
     const up=e=>{const p=this.pts.get(e.pointerId);if(!p)return;this.pts.delete(e.pointerId);this.pd=0;if(p.mode==='stick'){this.stick=null;this.mx=this.mz=0;if(st){st.classList.remove('aktivna');st.style.left=st.style.top='';}if(kn)kn.style.transform='';}
-      if(Math.hypot(p.x-p.x0,p.y-p.y0)<9&&performance.now()-p.t<350){const r=el.getBoundingClientRect();this.taps.push({x:p.x/r.width*2-1,y:-(p.y/r.height*2-1)});}};
+      if(Math.hypot(p.x-p.sx,p.y-p.sy)<9&&performance.now()-p.t<350){const r=el.getBoundingClientRect();this.taps.push({x:p.x/r.width*2-1,y:-(p.y/r.height*2-1)});}};
     el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
     el.addEventListener('wheel',e=>{if(this.on){this.zoom+=e.deltaY*.005;e.preventDefault();}},{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault());
     this._kd=e=>{if(!this.on||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;this.keys.add(e.code);if(/Arrow|Space/.test(e.code))e.preventDefault();};this._ku=e=>this.keys.delete(e.code);this._bl=()=>this.keys.clear();

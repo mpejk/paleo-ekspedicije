@@ -1,0 +1,9 @@
+// node imena.mjs: provjera imena. Loše riječi čitaju se iz istog zapisa kao u igri.
+import {ruzno} from '../site/js/pristojno.js';import fs from 'fs';
+const r=t=>t.replace(/[a-z]/g,c=>String.fromCharCode((c.charCodeAt(0)-84)%26+97)).split(' ');const src=fs.readFileSync(new URL('../site/js/pristojno.js',import.meta.url),'utf8'),L=[...src.matchAll(/r\('([^']+)'\)/g)].map(m=>r(m[1]));
+let l=0;const dobra='Ubojica|Ubojica 3000|Rex22|Titanoboa|Titan|Sisavac|Početnik|Hljeb|Žljeb|Kost|Šapa|Fosi|Digger|Njuško|Trag|Lassie|Bass|Klasa|Assassin|Cocker|Dickens|Moby Dick|Janus|Uran|Niger|Slutnja|Heroina|Naziv|Maca|Cica|Kuja|Shitzu|Shih Tzu|Serengeti|Pikachu|Pickup|Ana|Analena|Kurt|Kuro|Marko i Ana|Moj Ebo|Buco|Dinko|Dino|Grape|Terapist|Therapist|Cumulus|Lab 66|Baza 66|Tim Sauropod|Kum|Pasko|Rasputin|Uskoro|Sirena|Sergej|Jan|Eva|Iva 9|Luka|Petar|Tito|Bobi|Pisa|As|Pas|Zmaj|Crni|Šiljo|Gromovnik|Krvavi zub|Smrt|Kralj Kostiju|Peđa|Đuro|Čupko|Okretan|Usilovan|Fagot|Dupin|Seka|Essex|Skretanje|Kretanje|Drakula|Srna|Serija|Kuki|Duh|Fuks|Fuksija|Jupiii|Aaaron|Zzzum|Hell Creek|Kakica|Prdonja|Guza|Picasso|Pico|Pizza|Pizza boy|Kurkuma|Kurir|Pedro|Pero|Sisak'.split('|');
+for(const x of dobra)if(ruzno(x)){l++;console.log('LAŽNA UZBUNA',x);}
+let n=0;const mora=(x,o)=>{n++;if(!ruzno(x)){l++;console.log('PROPUŠTENO',o,JSON.stringify(x));}};
+for(const w of[...L[0],...L[1]]){mora(w,'obično');mora(w.toUpperCase(),'velika');mora(w+'99','s brojem');mora('Mali '+w,'druga riječ');mora(w[0]+w[1]+w[1]+w[1]+w[1]+w.slice(2),'otegnuto');if(w.length>4)mora([...w].join(' '),'razmaci');if(w.length>4)mora([...w].join('.'),'točke');}
+for(const w of L[0])mora(w.replace(/a/g,'4').replace(/i/g,'1').replace(/o/g,'0').replace(/e/g,'3'),'brojke');
+console.log(l?'LOŠE: '+l:`SVE U REDU (${n} loših, ${dobra.length} dobrih)`);process.exit(l?1:0);
