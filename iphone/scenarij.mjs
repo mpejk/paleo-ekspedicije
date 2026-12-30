@@ -1,4 +1,6 @@
-export default async({otvori,slika,cekaj,log})=>{const w=await otvori();log('sesija',w.id);
-for(const v of['a','b']){await w.url(`http://localhost:8124/${v}.html`);await cekaj(2500);slika(v);log(v,await w.js("()=>document.querySelector('p').textContent"));await w.prst([[200,500],[200,420],[200,300],[200,150]],60).catch(e=>log('prst',e.message));await cekaj(1200);slika(v+'-povuk');log(v,await w.js("()=>document.querySelector('p').textContent"));}
-await w.url('http://localhost:8123/index.html#pocetna');await cekaj(5000);slika('pocetna');log(await w.js("()=>[innerWidth,innerHeight,screen.width,screen.height,document.fullscreenEnabled,window.spremno,!!window.AudioContext,navigator.audioSession&&navigator.audioSession.type,navigator.userAgent].join(' | ')"));
-await w.js("()=>{localStorage.setItem('paleo-ekspedicije-1',JSON.stringify({v:1,lab:'Baza 66',koraci:{istra:{uvod:1}}}));location.hash='#teren-istra';location.reload();}");await cekaj(14000);slika('istra');log(await w.js("()=>[innerWidth,innerHeight,window.spremno,window.w&&Math.round(w.prikaz.ft),w&&w.prikaz.dpr].join(' | ')"));await cekaj(8000);slika('istra2');await w.kraj();};
+export default async({otvori,otvoriUrl,slika,cekaj,log})=>{
+for(const v of['a','b']){otvoriUrl(`http://localhost:8124/${v}.html?`+v);await cekaj(4500);slika(v);}
+otvoriUrl('http://localhost:8124/igra.html');await cekaj(16000);slika('igra');await cekaj(6000);slika('igra2');
+const w=await otvori();if(!w){log('bez webdrivera');return;}log('sesija',w.id);
+for(const v of['a','b']){await w.url(`http://localhost:8124/${v}.html`);await cekaj(2500);await w.prst([[200,500],[200,420],[200,300],[200,150]],60).catch(e=>log('prst',e.message));await cekaj(1200);slika(v+'-povuk');log(v,await w.js("()=>document.querySelector('p').textContent"));}
+await w.kraj();};
