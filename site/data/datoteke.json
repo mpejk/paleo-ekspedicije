@@ -1,5 +1,5 @@
 {"datoteke":[
-["css/igra.css",26669],
+["css/igra.css",26825],
 ["css/stil.css",59945],
 ["data/istra-reljef.png",383849],
 ["data/karte.json",6710],
@@ -163,7 +163,7 @@
 ["js/svijet.js",18917],
 ["js/trag.js",8102],
 ["js/ui.js",4347],
-["js/zaslon.js",5032],
+["js/zaslon.js",5182],
 ["js/zvuk.js",7783],
 ["manifest.webmanifest",379],
 ["models/bilje.glb",1064204],
