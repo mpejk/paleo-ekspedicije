@@ -81,3 +81,4 @@ node alati/provjeri.mjs
 - Pitanja za „Bijeg pred T. rexom” dolaze iz `site/js/pitanja.js`. Neka pitanje stane u jednu rečenicu, a objašnjenje u jednu do dvije.
 - Glazba nastaje na uređaju, bez datoteka: teme su u `site/js/glazba.js`.
 - Nasumični robot koji traži zastoje: `node testovi/majmun.cjs istra 390x700 45`.
+- Isti robot kao u Safariju na iPhoneu (igra ide ispod sata i adrese, gumbi ostaju u vidljivom dijelu): `IPHONE=1 node testovi/majmun.cjs istra 390x844 45`. Novi elementi sučelja zato koriste `var(--gore)` i `var(--dolje)` umjesto `env(safe-area-inset-…)`.
