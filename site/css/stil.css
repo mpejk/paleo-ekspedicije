@@ -220,3 +220,4 @@ dialog>input[type=text]{min-height:52px;font-weight:700;margin:0 0 18px}
 .nema-sl{aspect-ratio:3/2;display:grid;place-content:center;justify-items:center;gap:8px;padding:16px;text-align:center;background:var(--dim);color:#54696d;font-size:15px}
 
 dialog .fali{margin:4px 0 14px;font-weight:700;color:#a33a18}dialog .poruka{position:fixed}
+dialog{overscroll-behavior:contain}

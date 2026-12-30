@@ -1,6 +1,6 @@
 {"datoteke":[
 ["css/igra.css",25433],
-["css/stil.css",59909],
+["css/stil.css",59945],
 ["data/istra-reljef.png",383849],
 ["data/karte.json",6710],
 ["data/paketi/iznutra.json",5405],
@@ -110,8 +110,8 @@
 ["js/boje.js",407],
 ["js/cudno-scene.js",39497],
 ["js/cudno.js",16682],
-["js/eksp-cerrejon.js",20784],
-["js/eksp-hellcreek.js",21230],
+["js/eksp-cerrejon.js",20805],
+["js/eksp-hellcreek.js",21146],
 ["js/eksp-istra.js",18079],
 ["js/eksp-lab.js",3557],
 ["js/eksp-more.js",19981],
