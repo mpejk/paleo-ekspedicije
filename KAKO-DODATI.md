@@ -94,4 +94,4 @@ Svako dijete upiše ime i odabere životinju. Isto ime i ista životinja otvaraj
 
 ## Otvaranje i zaključavanje igre
 
-`site/js/izdanje.js`: `otvoreno:true` pušta svakoga, `otvoreno:false` traži lozinku. Uz veći broj `epoha` svi igrači počinju ispočetka na svim uređajima; tada treba promijeniti i putanju (`v2`) i razred u `spremiste/src/index.js` te dodati korak u `wrangler.jsonc`.
+`site/js/izdanje.js`: `otvoreno:true` pušta svakoga, `otvoreno:false` traži lozinku. Uz veći broj `epoha` svi igrači počinju ispočetka na svim uređajima. To radi alat, u dva koraka: `node alati/ispocetka.mjs 1 otvori` (novo, prazno spremište i igra otvorena svima; bez riječi `otvori` ostaje zaključana), objava, pa `node alati/ispocetka.mjs 2` (stari dnevnici trajno se brišu) i još jedna objava.

@@ -62,7 +62,7 @@ export const VRSTE=[
  nez:'Kakvim su se glasovima dozivali? Mnogi njegovi rođaci imali su šuplje krijeste kao trube, a on nije.'},
 {id:'kornjaca',naziv:'Golema kornjača',lat:'Carbonemys cofrinii',en:'giant turtle',zn:'kornjača iz ugljena',ma:[60,58],doba:'paleocen',d:2.3,dT:'oklop 1,7 m',m:'više stotina kg',jede:'gotovo sve',gdje:'sjever Kolumbije',eksp:'cerrejon',
  t:['Slatkovodna kornjača velika kao stol za ručanje. Oklop dug 1,72 metra, nađen blizu njezine lubanje, vjerojatno je njezin. Živjela je u istoj močvari kao Titanoboa.','Odraslu kornjaču vjerojatno nitko nije mogao pojesti. Njezine čeljusti bile su dovoljno snažne i za puževe i za male krokodile.'],
- kako:[['Vratila je glavu u stranu','Oblik zdjelice i oklopa pokazuje da pripada bočnovratim kornjačama, koje i danas žive u Južnoj Americi.']],
+ kako:[['Savijala je vrat u stranu','Naše kornjače uvuku glavu ravno unatrag. Ona ju je skrivala postrance, uz rub oklopa, kao njezini rođaci koji i danas žive u Južnoj Americi.']],
  nez:'Zašto su nakon izumiranja dinosaura baš gmazovi tropskih rijeka postali tako veliki? Vrućina je dio odgovora, ali vjerojatno ne cijeli.'},
 {id:'krokodil',naziv:'Acherontisuchus',lat:'Acherontisuchus guajiraensis',en:'dyrosaur',zn:'krokodil s rijeke podzemlja',ma:[60,58],doba:'paleocen',d:5.5,m:'nekoliko stotina kg (procjena)',jede:'ribu',gdje:'sjever Kolumbije',eksp:'cerrejon',
  t:['Rođak krokodila duge, uske njuške pune šiljastih zuba. Pripadao je skupini dirosaurida, koja je preživjela asteroid, a poslije izumrla.','Ime je dobio po Aherontu, rijeci podzemnog svijeta u grčkim mitovima, i po pokrajini La Guajira.'],

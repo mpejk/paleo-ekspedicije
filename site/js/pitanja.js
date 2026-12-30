@@ -55,7 +55,7 @@ export const PITANJA=[
 {i:'e9',k:'zakljucivanje',r:1,m:1,da:true,t:'Znanstvenici su promijenili mišljenje o tome kako je T. rex držao tijelo.',z:'Leđa su mu bila vodoravna, a rep u zraku.'},
 {i:'e10',k:'zakljucivanje',r:2,m:1,da:false,t:'Ljudi i dinosauri T. rexova doba živjeli su u isto vrijeme.',z:'Dijeli nas 66 milijuna godina. Naša vrsta stara je tek oko 300 000 godina.'},
 {i:'f1',k:'iskopavanje',r:1,t:'Što radiš PRIJE nego izvadiš kost iz tla?',o:['Fotografiram, nacrtam i zapišem položaj','Operem je','Zalijepim je'],z:'Kad je kost jednom pomaknuta, podatak o položaju zauvijek je izgubljen.'},
-{i:'f2',k:'iskopavanje',r:1,t:'Kost je dva centimetra ispod površine. Koji alat biraš?',o:['Šilo i kist','Krampu','Veliki čekić'],z:'Blizu kosti uvijek radimo sitnim alatom, polako.'},
+{i:'f2',k:'iskopavanje',r:1,t:'Kost je dva centimetra ispod površine. Koji alat biraš?',o:['Šilo i kist','Kramp','Veliki čekić'],z:'Blizu kosti uvijek radimo sitnim alatom, polako.'},
 {i:'f3',k:'iskopavanje',r:2,t:'Zašto kost omatamo gipsom?',o:['Da se ne raspadne na putu do muzeja','Da bude teža','Da pobijeli'],z:'Kao gips na slomljenoj ruci. Između ide vlažan papir da se ne zalijepi.'},
 {i:'f4',k:'iskopavanje',r:1,red:1,t:'Poredaj posao paleontologa.',o:['Pronađi kost na površini','Zapiši i fotografiraj položaj','Iskopaj i omotaj gipsom','Očisti u laboratoriju','Usporedi s drugim kostima'],z:'Bez bilješke s terena i najljepši fosil gubi velik dio vrijednosti.'},
 {i:'f5',k:'iskopavanje',r:2,t:'Na plaži u Istri vidiš otisak dinosaura. Što je ispravno?',o:['Fotografirati uz mjerilo i javiti stručnjacima','Izrezati ga i odnijeti','Obojiti ga da se bolje vidi'],z:'U Hrvatskoj su fosili dinosaura i njihova nalazišta zaštićeni. Tko ih ošteti, čini prekršaj.'},
