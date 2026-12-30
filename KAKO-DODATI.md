@@ -91,3 +91,7 @@ Svako dijete upiše ime i odabere životinju. Isto ime i ista životinja otvaraj
 - Spremište je Cloudflare Worker u mapi `spremiste`. Postavlja se samo pri svakoj promjeni grane `main`.
 - Stanje veze i gumb **Provjeri** nalaze se na stranici „Za roditelje”.
 - Probe: `testovi/spoj.cjs` (četvero djece), `testovi/rub.cjs` (prekidi i istodobno igranje), `testovi/zivo.cjs` (objavljena stranica), `testovi/webkit.cjs` (pogon Safarija).
+
+## Otvaranje i zaključavanje igre
+
+`site/js/izdanje.js`: `otvoreno:true` pušta svakoga, `otvoreno:false` traži lozinku. Uz veći broj `epoha` svi igrači počinju ispočetka na svim uređajima; tada treba promijeniti i putanju (`v2`) i razred u `spremiste/src/index.js` te dodati korak u `wrangler.jsonc`.
