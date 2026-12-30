@@ -151,7 +151,7 @@ export class Unos{
       if(p.mode==='stick'){let vx=x-p.x0,vy=y-p.y0;const l=Math.hypot(vx,vy),R=54;if(l>R){vx*=R/l;vy*=R/l;}this.mx=vx/R;this.mz=vy/R;if(kn)kn.style.transform=`translate(${vx}px,${vy}px)`;return;}
       const looks=[...this.pts.values()].filter(q=>q.mode==='look');if(looks.length===2&&p.touch){const[a,b]=looks,d=Math.hypot(a.x-b.x,a.y-b.y);if(this.pd)this.zoom+=(this.pd-d)*.02;this.pd=d;return;}
       this.lookX+=dx;this.lookY+=dy;};
-    const up=e=>{const p=this.pts.get(e.pointerId);if(!p)return;this.pts.delete(e.pointerId);this.pd=0;if(p.mode==='stick'){this.stick=null;this.mx=this.mz=0;st?.classList.remove('aktivna');if(kn)kn.style.transform='';}
+    const up=e=>{const p=this.pts.get(e.pointerId);if(!p)return;this.pts.delete(e.pointerId);this.pd=0;if(p.mode==='stick'){this.stick=null;this.mx=this.mz=0;if(st){st.classList.remove('aktivna');st.style.left=st.style.top='';}if(kn)kn.style.transform='';}
       if(Math.hypot(p.x-p.x0,p.y-p.y0)<9&&performance.now()-p.t<350){const r=el.getBoundingClientRect();this.taps.push({x:p.x/r.width*2-1,y:-(p.y/r.height*2-1)});}};
     el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
     el.addEventListener('wheel',e=>{if(this.on){this.zoom+=e.deltaY*.005;e.preventDefault();}},{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault());
