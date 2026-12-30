@@ -88,3 +88,9 @@
 /* u igri: stranica iza svijeta ne postoji, a rubovi pod Safarijevim trakama iste su boje kao igra */
 html.u-igri,html.u-igri body{overflow:hidden;overscroll-behavior:none;background:#0a2e37}
 .zas-u{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:12px}.zas-u li{display:flex;align-items:center;gap:14px}.zas-u .ik{width:30px;height:30px;padding:9px;border-radius:12px;background:var(--dim);box-sizing:content-box}
+
+/* iPhone u Safariju: potez prema gore skupi trake (zaslon.js, klizi) */
+html.u-igri.klizi,html.u-igri.klizi body{overflow:visible;overscroll-behavior:auto}html.klizi body{min-height:calc(100lvh + 50vh)}
+.povuci{position:fixed;inset:0;z-index:70;touch-action:pan-y;display:grid;place-items:center;align-content:center;gap:26px;background:#06262eb8;color:#fff;text-align:center;transition:opacity .25s;user-select:none;-webkit-user-select:none}.povuci.ide{opacity:0;pointer-events:none}.povuci b{display:block;font:800 26px/1.2 var(--natpis);margin-top:10px}.povuci span{font-size:17px;opacity:.85}.povuci .ik{width:44px;height:44px}
+.povuci i{width:54px;height:54px;border-radius:50%;background:#ffffff40;border:3px solid #fff;box-sizing:border-box;animation:povuci 1.5s ease-in-out infinite}@keyframes povuci{0%{transform:translateY(110px);opacity:0}25%{opacity:1}75%{transform:translateY(0);opacity:1}100%{transform:translateY(-8px);opacity:0}}@media(prefers-reduced-motion:reduce){.povuci i{animation:none}}
+@media(max-width:480px){.hud-naslov{font-size:14.5px;line-height:1.15}}

@@ -34,7 +34,7 @@ export const TVRDNJE=[
 ['Paleontolog iskapa samo dinosaure.',0,'Proučava sav nekadašnji život, i biljke i bakterije.'],
 ['Megalodon i T. rex živjeli su u isto doba.',0,'Razdvaja ih više od 40 milijuna godina.','megalodon'],
 ['Edmontosaur je imao stotine zuba.',1,'Slagali su se u zubne baterije.','edmontosaurus'],
-['Kornjače su živjele i u doba dinosaura.',1,'I prije Tiranosaura.','kornjaca']
+['Kornjače su živjele i u doba dinosaura.',1,'Prve su stare više od 200 milijuna godina.','kornjaca']
 ];
 /* tko se pojavio prije: [slika, naziv, prije koliko milijuna godina, kratko] */
 export const STAROST=[
