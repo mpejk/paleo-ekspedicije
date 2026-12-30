@@ -16,7 +16,7 @@ export function noise2(x,y,s=0,p=0){const w=v=>p?((v%p)+p)%p:v;const i=Math.floo
 export const fbm2=(x,y,o=4,s=0,p=0)=>{let a=1,r=0,n=0,q=1;for(let i=0;i<o;i++){r+=a*noise2(x*q,y*q,s+i,p*q);n+=a;a*=.5;q*=2;}return r/n;};
 
 /* ---------- zajednički uniformi ---------- */
-export const U={uTime:{value:0},uNoise:{value:null},uSunDir:{value:new THREE.Vector3(.5,.6,.3).normalize()},uSunCol:{value:new THREE.Color('#fff1d6')},uFogSun:{value:new THREE.Color('#ffe2b0')},uFogH:{value:0},uWind:{value:1},uCaust:{value:0},uWaterY:{value:0},uLik:{value:new THREE.Vector4()}};
+export const U={uTime:{value:0},uNoise:{value:null},uSunDir:{value:new THREE.Vector3(.5,.6,.3).normalize()},uSunCol:{value:new THREE.Color('#fff1d6')},uFogSun:{value:new THREE.Color('#ffe2b0')},uFogH:{value:0},uWind:{value:1},uCaust:{value:0},uWaterY:{value:0},uLik:{value:new THREE.Vector4(0,0,0,0)}};
 function noiseTexture(){
   const n=256,d=new Uint8Array(n*n*4),r=rng(7),pts=[];const G=20;for(let i=0;i<G*G;i++)pts.push([(i%G+r())/G,(Math.floor(i/G)+r())/G]);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n,k=(y*n+x)*4;let f1=9,f2=9;const ci=Math.floor(u*G),cj=Math.floor(v*G);

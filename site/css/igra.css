@@ -122,7 +122,7 @@ html.u-igri.klizi,html.u-igri.klizi body{overflow:visible;overscroll-behavior:au
 /* tražilo: okvir s imenom oko svake životinje, strelica prema onoj izvan slike */
 .okvir-m{position:absolute;inset:0;overflow:hidden}
 .ziv-o{position:absolute;left:0;top:0;border:2px solid #ffffffb8;border-radius:10px;box-sizing:border-box;box-shadow:0 0 0 1px #06262e55,inset 0 0 0 1px #06262e33}.ziv-o[hidden]{display:none}
-.ziv-o b{position:absolute;left:-2px;bottom:calc(100% + 3px);max-width:46vw;white-space:nowrap;background:#06262ed9;color:#fff;font:700 14px/1 var(--natpis);padding:5px 8px;border-radius:7px}.ziv-o.dolje b{bottom:auto;top:3px;left:3px}
+.ziv-o b{position:absolute;left:-2px;bottom:calc(100% + 3px);max-width:46vw;white-space:nowrap;background:#06262ed9;color:#fff;font:700 14px/1 var(--natpis);padding:5px 8px;border-radius:7px}.ziv-o.dolje b{bottom:auto;top:3px;left:3px}.ziv-o.pod b{top:auto;bottom:3px;left:3px}
 .ziv-o.gl{border-color:#ffb020;border-width:3px;z-index:1}.ziv-o.gl b{background:#ffb020;color:var(--tinta);font-size:15px}
 .okvir-s{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:7px;background:var(--papir);color:var(--tinta);border-radius:20px;padding:6px 13px 6px 8px;font:700 15px/1 var(--natpis);white-space:nowrap;box-shadow:0 3px 12px #06262e66}.okvir-s[hidden]{display:none}.okvir-s .ik{width:22px;height:22px;color:var(--zastava)}
 .foto-p{transition:opacity .25s}.vidi:not(.prigovor)>.foto-p{opacity:0}
