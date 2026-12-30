@@ -1,0 +1,11 @@
+{
+  // Spremište dnevnika (Cloudflare Worker). Postavlja se samo pri svakom slanju na granu main.
+  "name": "paleo-ekspedicije",
+  "main": "spremiste/src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "DNEVNICI", "class_name": "Dnevnik" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Dnevnik"] }],
+  "vars": { "STRANICE": "https://mpejk.github.io" },
+  "observability": { "enabled": false }
+}
