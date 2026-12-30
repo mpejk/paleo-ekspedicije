@@ -1,0 +1,35 @@
+// Muzejski čistači kostiju: kornjaši i ličinke porodice Dermestidae u staklenoj kutiji. Kreću se po samoj površini kosti.
+import {THREE,rng,noise2} from './jezgra.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+const V3=THREE.Vector3,TAU=Math.PI*2;
+const boja=(g,f)=>{g=g.index?g.toNonIndexed():g;g.deleteAttribute('uv');const P=g.attributes.position,C=new Float32Array(P.count*3),c=new THREE.Color();for(let i=0;i<P.count;i++){f(c,P.getX(i),P.getY(i),P.getZ(i));C.set([c.r,c.g,c.b],i*3);}g.setAttribute('color',new THREE.BufferAttribute(C,3));return g;};
+const kugla=(x,y,z,a,b,c,s=10)=>new THREE.SphereGeometry(1,s,Math.max(6,s-3)).scale(a,b,c).translate(x,y,z);
+const stap=(a,b,r)=>{const d=new V3().subVectors(b,a),g=new THREE.CylinderGeometry(r*.55,r,d.length(),4,1);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0,1,0),d.clone().normalize()));return g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);};
+/** odrasli kornjaš duljine 1, glava prema +x */
+function odrasli(){const t='#2a1a12',s='#4a3020',D=[boja(kugla(-.12,.17,0,.36,.17,.22,14),(c,x,y,z)=>{c.set(t).lerp(new THREE.Color(s),.35+.35*Math.sin(x*40));if(Math.abs(z)<.012&&y>.2)c.set('#120b07');}),boja(kugla(.25,.16,0,.15,.14,.19,12),c=>c.set('#5a4a3c')),boja(kugla(.42,.12,0,.09,.08,.10),c=>c.set('#1c110b'))];
+  for(const z of[-1,1]){for(const[x,k]of[[.22,.16],[.02,-.02],[-.16,-.22]]){const a=new V3(x,.10,z*.15),b=new V3(x+k*.5,.13,z*.33),n=new V3(x+k,.0,z*.44);D.push(boja(stap(a,b,.022),c=>c.set(t)),boja(stap(b,n,.016),c=>c.set(t)));}D.push(boja(stap(new V3(.48,.13,z*.05),new V3(.58,.16,z*.13),.012),c=>c.set(t)));}return mergeGeometries(D);}
+/** dlakava ličinka duljine 1 */
+function licinka(){const D=[],r=rng(5);for(let i=0;i<10;i++){const u=i/9,x=.46-u*.92,R=.115*Math.sin(Math.PI*(.18+.72*(1-u)))+.02;D.push(boja(kugla(x,R*.95,0,.062,R,R*1.05,9),c=>c.set(i===0?'#3a2314':i%2?'#5b3819':'#a8783f')));for(let k=0;k<7;k++){const a=(k/6-.5)*2.7,q=new V3(x,R*.95+Math.cos(a)*R*.9,Math.sin(a)*R),l=.10+r()*.10;D.push(boja(stap(q,q.clone().add(new V3(-l*.55,Math.cos(a)*l,Math.sin(a)*l)),.0055),c=>c.set('#6b4722')));}}return mergeGeometries(D);}
+let G1,G2,M;
+/** n hodača po površini zadanih mreža i po podu; sve je u prostoru skupine G */
+export function hodaci(G,mreze,{n=30,duljina=.01,pod=0,rub=null,seed=3}={}){G1=G1||odrasli();G2=G2||licinka();M=M||new THREE.MeshStandardMaterial({vertexColors:true,roughness:.42});
+  const r=rng(seed),T=[];G.updateMatrixWorld(true);const inv=G.matrixWorld.clone().invert(),m4=new THREE.Matrix4(),n3=new THREE.Matrix3(),v=new V3(),q=new V3();
+  for(const o of mreze){m4.multiplyMatrices(inv,o.matrixWorld);n3.getNormalMatrix(m4);const P=o.geometry.attributes.position,N=o.geometry.attributes.normal;for(let i=0;i<700/mreze.length;i++){const k=r()*P.count|0;v.fromBufferAttribute(P,k).applyMatrix4(m4);q.fromBufferAttribute(N,k).applyMatrix3(n3).normalize();if(q.y>-.15&&v.y>pod+duljina*.2)T.push({p:v.clone(),n:q.clone(),s:[]});}}
+  if(rub)for(let i=0;i<220;i++)T.push({p:new V3((r()*2-1)*rub[0],pod,(r()*2-1)*rub[1]),n:new V3(0,1,0),s:[]});
+  for(const a of T){a.s=T.filter(b=>b!==a&&b.n.dot(a.n)>.35).map(b=>[b.p.distanceToSquared(a.p),b]).filter(x=>x[0]>duljina*duljina*.12).sort((x,y)=>x[0]-y[0]).slice(0,6).filter(x=>x[0]<duljina*duljina*30).map(x=>x[1]);}
+  const A=T.filter(t=>t.s.length>2),na=Math.round(n*.55),mk=(g,k)=>{const o=new THREE.InstancedMesh(g,M,k);o.castShadow=true;o.frustumCulled=false;G.add(o);return o;},a=mk(G1,na),b=mk(G2,n-na);
+  const H=Array.from({length:n},(_,i)=>{const od=A[r()*A.length|0];return{od,do:od.s[r()*od.s.length|0],t:r(),v:duljina*(i<na?1.5:.9)*(.6+r()*.8),k:duljina*(i<na?1:1.25)*(.8+r()*.4),st:0,f:new V3(1,0,0),up:od.n.clone()};});
+  const X=new V3(),Y=new V3(),Z=new V3(),O=new THREE.Matrix4(),tick=dt=>{H.forEach((h,i)=>{if(h.st>0)h.st-=dt;else{const l=Math.max(1e-5,h.od.p.distanceTo(h.do.p));h.t+=dt*h.v/l;if(h.t>=1){const pr=h.od;h.od=h.do;h.t=0;const S=h.od.s.filter(x=>x!==pr&&x.s.length>2);h.do=(S.length?S:h.od.s)[Math.random()*(S.length||h.od.s.length)|0]||pr;if(Math.random()<.22)h.st=.4+Math.random()*2.2;}}
+      v.lerpVectors(h.od.p,h.do.p,h.t);h.up.lerp(q.lerpVectors(h.od.n,h.do.n,h.t),1-Math.exp(-7*dt)).normalize();h.f.lerp(X.subVectors(h.do.p,h.od.p).normalize(),1-Math.exp(-6*dt)).normalize();Y.copy(h.up);Z.crossVectors(h.f,Y).normalize();X.crossVectors(Y,Z).normalize();O.makeBasis(X.multiplyScalar(h.k),Y.multiplyScalar(h.k),Z.multiplyScalar(h.k)).setPosition(v);(i<na?a:b).setMatrixAt(i<na?i:i-na,O);});a.instanceMatrix.needsUpdate=b.instanceMatrix.needsUpdate=true;};tick(.016);
+  return{tick,ukloni(){a.removeFromParent();b.removeFromParent();a.dispose();b.dispose();}};}
+/** staklena kutija na stolu; kost je kralježak današnje anakonde u pravoj veličini */
+export async function kutija(w,S,{x,z,predmet,M:mat}){const G=new THREE.Group(),kut=(a,b,c,X,Y,Z)=>new THREE.BoxGeometry(a,b,c).translate(X,Y,Z),own=o=>{o.userData.own=true;return o;},add=(g,m,s=true)=>{const o=own(new THREE.Mesh(g,m));o.castShadow=o.receiveShadow=s;G.add(o);return o;};
+  G.position.set(x,0,z);S.add(G);add(mergeGeometries([kut(.62,.06,.95,0,.80,0),kut(.05,.78,.05,-.26,.39,-.42),kut(.05,.78,.05,.26,.39,-.42),kut(.05,.78,.05,-.26,.39,.42),kut(.05,.78,.05,.26,.39,.42),kut(.52,.03,.84,0,.22,0)]),mat('#7b5630',.55));
+  const W=.40,D=.66,H=.32,y0=.83;add(mergeGeometries([kut(W+.03,.03,D+.03,0,y0+.015,0),kut(W+.03,.022,.022,0,y0+H,-D/2),kut(W+.03,.022,.022,0,y0+H,D/2),kut(.022,.022,D,-W/2,y0+H,0),kut(.022,.022,D,W/2,y0+H,0),...[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>kut(.014,H,.014,a*W/2,y0+H/2,b*D/2))]),mat('#2b3437',.5));
+  /* vata po kojoj ličinke pužu */const vg=new THREE.PlaneGeometry(W-.03,D-.03,26,40).rotateX(-Math.PI/2),VP=vg.attributes.position;for(let i=0;i<VP.count;i++)VP.setY(i,y0+.036+noise2(VP.getX(i)*22,VP.getZ(i)*22,3)*.004);vg.computeVertexNormals();add(vg,mat('#efeadd',.95),false).receiveShadow=true;
+  const izv=(await predmet('kraljezak_anakonda')).G,kosti=[],vel=.085/.86;for(let i=0;i<4;i++){const k=izv.clone();k.scale.multiplyScalar(vel);k.position.set(Math.sin(i*1.9)*.05,y0+.036,-.21+i*.14);k.rotation.set(0,1.2+i*.35,i%2?.10:-.08);k.traverse(o=>{if(o.isMesh){o.castShadow=true;kosti.push(o);}});G.add(k);}
+  const st=own(new THREE.Mesh(kut(W,H,D,0,y0+H/2+.01,0),new THREE.MeshStandardMaterial({color:'#e6f7f8',roughness:.04,transparent:true,opacity:.12,depthWrite:false,envMapIntensity:1.6})));G.add(st);
+  const H1=hodaci(G,kosti,{n:46,duljina:.0115,pod:y0+.040,rub:[W/2-.03,D/2-.03]});w.prepreka(x,z,.62);const pos=new V3(x,y0,z);let bliza=null;
+  return{pos,G,tick(dt){H1.tick(dt);if(bliza){if(bliza.g.parent)bliza.h.tick(dt);else if((bliza.t+=dt)>2){bliza.h.ukloni();bliza=null;}}},
+    /** jedan kralježak izbliza; kornjaši ostaju u pravom omjeru prema kosti */
+    izbliza(){const g=new THREE.Group(),k=izv.clone(),L=[];k.position.set(0,0,0);k.rotation.set(0,.9,0);k.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;L.push(o);}});g.add(k);bliza={g,h:hodaci(g,L,{n:22,duljina:.125,pod:0,rub:null,seed:8}),t:0};return g;}};}

@@ -5,7 +5,7 @@ import {spoji,zaPut,otisak} from './spoji.js';
 import {slike,prazan} from './stanje.js';
 const S=globalThis.crypto?.subtle,u8=t=>new TextEncoder().encode(t);
 const b64=a=>{let s='';const u=new Uint8Array(a);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);},iz64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-const KS='paleo-spremiste',cekaj=ms=>new Promise(r=>setTimeout(r,ms));
+const KS='paleo-spremiste';
 let adrese=[],trazim=null,trazenKad=0,slusa=false,adresa='',app=null,slus=new Set(),tm=0,prvi=0,uTijeku=null,opet=false;
 const kljucevi=new Map();const kljuc=async t=>{if(!kljucevi.has(t))kljucevi.set(t,await S.importKey('raw',iz64(t),'AES-GCM',false,['encrypt','decrypt']));return kljucevi.get(t);};
 const zakljucaj=async(c,t)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await S.encrypt({name:'AES-GCM',iv},await kljuc(c.kljuc),u8(t))),o=new Uint8Array(12+d.length);o.set(iv);o.set(d,12);return b64(o);};
@@ -15,7 +15,7 @@ const javi=(s)=>{oblak.stanje=s;if(s==='ok')oblak.kad=Date.now();slus.forEach(f=
 export const oblak={stanje:'',kad:0,nov:false,get radi(){return!!adresa&&!!S;},
   naPromjenu(f){slus.add(f);return()=>slus.delete(f);},
   async namjesti(a){app=a;let zn='';try{const j=await(await fetch('data/spremiste.json',{cache:'no-cache'})).json();adrese=[j.adrese,j.adresa].flat().filter(Boolean).map(x=>x.replace(/\/$/,''));zn=localStorage.getItem(KS)||'';}catch{}
-    slike.daleko=k=>this.radi?this.slika(k):null;if(adrese.includes(zn))adresa=zn;else await Promise.race([this.trazi(),cekaj(1500)]);
+    slike.daleko=k=>this.radi?this.slika(k):null;if(adrese.includes(zn))adresa=zn;else this.trazi();
     /* spremište još nije otvoreno: pogledaj opet kad se igrač vrati na stranicu */
     if(!adresa&&adrese.length){const opet=()=>{if(!adresa&&!document.hidden&&Date.now()-trazenKad>20000)this.trazi();};document.addEventListener('visibilitychange',opet);addEventListener('online',opet);const t=setInterval(()=>adresa?clearInterval(t):opet(),90000);}
     return this.radi;},

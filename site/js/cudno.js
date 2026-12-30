@@ -98,7 +98,14 @@ export const CUDNO=[
  p:{t:'Zašto svijetli samo ta kost?',o:['Samo je ona prava, ostalo su odljevi iz muzeja','Nju je netko obojio','U njoj je baterija'],tocno:0,zasto:'Nju smo iskopali. Ostale su odljevi, a gips i smola ne svijetle kao kost.',krivo:{1:'Boja bi ostala i na rubovima. Ovdje svijetli cijela kost, iznutra.',2:'Baterija od 66 milijuna godina? Nju bih baš voljela vidjeti!'}},
  kraj:[{t:'Tako muzeji provjeravaju što je pravo, a što popravljeno.'},{t:'Svjetiljka je tvoja! Gumb je dolje desno.',gumb:'Idem u obilazak'}],
  zn:'Ultraljubičastim svjetlom stručnjaci otkrivaju nadopune na fosilima i sitne kosti u stijeni.',
- doma:'S odraslom osobom posvijetli UV svjetiljkom novčanicu eura. Izbroji boje. U oči nikad ne svijetli!'}
+ doma:'S odraslom osobom posvijetli UV svjetiljkom novčanicu eura. Izbroji boje. U oči nikad ne svijetli!'},
+{id:'kornjasi',scena:'muzej-dan',skup:'muzej',mj:'Tvoj muzej, danju',n:'Kutija koja šuška',en:'dermestid beetles = kornjaši porodice Dermestidae',trag:'Danju u muzeju zastani i poslušaj. Netko tiho gricka.',
+ znak:['Nešto šuška!','Zvuk dolazi s kraja dvorane'],cilj:'Kutija koja šuška',
+ predmet:{naslov:'Kralježak anakonde',tekst:'Zmija je današnja, a po kosti gmižu kornjaši i dlakave ličinke.'},
+ p:{t:'Što rade s mojom kosti?',o:['Čiste je: pojedu osušeno meso, a kost ostave','Grade gnijezdo od kosti','Pretvaraju je u fosil'],tocno:0,zasto:'Oni su zaposlenici muzeja! Ličinke uđu u najmanju rupicu, a kost ostane cijela.',krivo:{1:'Kost im ne treba. Zanima ih samo ono što je ostalo na njoj.',2:'Fosil nastaje kad minerali iz vode dugo ispunjavaju kost. Ova je zmija živjela nedavno.'}},
+ kraj:[{t:'Mišju lubanju očiste za dan ili dva. Veći kostur traje tjednima.'},{t:'Čiste kosti današnjih zmija uspoređujemo s fosilima. Tako je izračunata duljina Titanoboe!',gumb:'Zapisujem'}],
+ zn:'Kolonije takvih kornjaša rade u mnogim prirodoslovnim muzejima. Rupice nalik njihovima nađene su i u kostima dinosaura iz jure i krede.',
+ doma:'Poslije ručka uzmi kuhano pileće krilo i očisti kosti. Pronađi nadlaktičnu, palčanu i lakatnu kost: iste ima i ruka T. rexa. Operi ruke!'}
 ];
 export const CU=Object.fromEntries(CUDNO.map(c=>[c.id,c]));
 export const rijeseno=d=>CUDNO.filter(c=>d.cudno?.[c.id]).length;
