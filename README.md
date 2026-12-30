@@ -1,5 +1,7 @@
 # Paleo Ekspedicije
 
+**Otvori stranicu: https://mpejk.github.io/paleo-ekspedicije/**
+
 Stranica za djecu koju zanima paleontologija. Četiri ekspedicije u 3D-u, laboratorij, atlas, karte, kviz, terenski dnevnik i istraživanja izvan ekrana. Na hrvatskom, uz engleske stručne nazive.
 
 - Bez prijave, oglasa i praćenja. Sve što dijete napravi ostaje na njegovu uređaju.
