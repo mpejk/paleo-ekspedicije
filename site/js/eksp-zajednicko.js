@@ -1,5 +1,6 @@
 // Zajednički dijelovi ekspedicija: kamp, vremeplov, računanje, skupljanje fosila.
-import {STVARNO,ZADACI} from './podaci.js';
+import {STVARNO,ZADACI,EKSPEDICIJE,napredakEksp,ZNACKE,NALAZI} from './podaci.js';
+import {slike} from './stanje.js';
 import {dijalog,h} from './ui.js';
 import {THREE,dijelovi,propMat,skinMat,stoneMat,U,lerp,smooth,damp} from './jezgra.js';
 import {el,ikona} from './svijet.js';
@@ -33,5 +34,14 @@ export function pojas(w,rb,r,L){const t=w.teren,G=t.size/2-1.5;for(const[g,m,n,o
 /** suhozid: tri reda slaganog kamena, kakav u Istri stoljećima dijeli polja */
 export function suhozid(w,rb,r,mat,uvjet){const g=new THREE.IcosahedronGeometry(.5,0),P=g.attributes.position,C=new Float32Array(P.count*3).fill(1);for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),q=1+.24*Math.sin(x*23+y*31+z*17);P.setXYZ(i,x*1.22*q,y*.70*q,z*.86*q);}g.setAttribute('color',new THREE.BufferAttribute(C,3));g.computeVertexNormals();const I=[];
   for(let k=0;k<3;k++){let a=-Math.PI+k*.004;while(a<Math.PI){const R=rb.r(a)+(r()-.5)*.12,x=rb.sx+Math.cos(a)*R,z=rb.sz+Math.sin(a)*R,s=saraj(r,.62,.88)-k*.05,h=w.teren.y(x,z);if(uvjet(x,z,h)&&!(k===2&&r()<.16)){const b=.62+r()*.24;I.push({x,z,y:h+.14+k*.34,ry:-Math.atan2(Math.cos(a),-Math.sin(a))+(r()-.5)*.5,rx:(r()-.5)*.3,rz:(r()-.5)*.24,s,c:[b,b*.98,b*.91]});}a+=.60*s*1.25/R;}}w.prikaz.polje(g,mat,I,{far:120});}
-/** ekspedicija završava u stvarnom svijetu: isti postupak, ali vlastitim rukama */
-export async function uStvarnost(w){const e=w.exp.id,x=STVARNO[e],z=ZADACI.find(q=>q.id===x?.z);if(!z||w.app.st.d.roditelj[z.id])return;await new Promise(r=>setTimeout(r,3400));if(window.w!==w)return;w.zamrzni(true);const n=await dijalog('A sada u stvarnom svijetu',[h('p',x.t),h('p',h('b',z.n),`${/[?!]$/.test(z.n)?'':'.'} Trajanje: ${z.vr}.`)],['Ostani još ovdje','Otvori zadatak']);w.zamrzni(false);if(n===1)w.app.izadji('#zadaci-'+z.id);}
+const PECAT={istra:['ISTRA · KREDA','plava','otisci'],hellcreek:['HELL CREEK · KREDA','crvena','trex'],cerrejon:['CERREJÓN · PALEOCEN','zelena','titanoboa'],more:['PARATETHYS · MIOCEN','petrol','megalodon']};
+/** kraj ekspedicije: pečat, tri najbolje snimke i put u muzej; zadatak za stvarni svijet čeka kao poveznica */
+export async function slavlje(w){const e=w.exp.id,st=w.app.st,E=EKSPEDICIJE.find(x=>x.id===e),n=napredakEksp(E,st.koraci(e)),zn=e==='istra'?'tragac':e;if(st.d.znacke.includes(zn))return;w.zamrzni(true);await w.cekaj(.5);if(window.w!==w)return;
+  if(!n.gotovo){w.zamrzni(false);const d=E.koraci[n.g.indexOf(false)];w.obavijest('Sve su životinje snimljene!',`Za kraj još: ${d[1].replace(/^./,x=>x.toLowerCase())}.`,'foto',{traje:7000});return;}
+  w.app.znacka(zn,true);w.zamrzni(true);const[{pecat,filtri},{najbolja}]=await Promise.all([import('./str-putovnica.js'),import('./snimke.js')]),P=PECAT[e],V={istra:['teropod','sauropod','pterosaur'],hellcreek:['edmontosaurus','trex','triceratops'],cerrejon:['krokodil','titanoboa','kornjaca'],more:['kit','megalodon','morska_kornjaca']}[e],z=ZADACI.find(q=>q.id===STVARNO[e].z);
+  const sl=h('div.sl-foto');V.forEach((id,i)=>{const f=najbolja(st.d,id);if(!f)return;const im=h('img',{alt:NALAZI[id]?.naziv||''});sl.append(h('figure',{style:`--i:${i}`},im));slike.uzmi(f.id).then(u=>{if(u)im.src=typeof u==='string'?u:URL.createObjectURL(u);});});
+  const s=pecat({oblik:'krug',boja:P[1],gore:P[0],dolje:'ISTRAŽENO',slika:P[2]==='otisci'?'teropod':P[2],kad:Date.now(),kut:-9});s.classList.add('pada');
+  const kamo=await new Promise(res=>{const b=(t,c,r)=>h('button.gumb'+c,{type:'button',onclick:()=>{zvuk.klik();res(r);}},t);const k=h('div.slavlje',{role:'dialog','aria-label':'Ekspedicija je dovršena'},filtri(),h('div.sl-vrh',sl,h('div.sl-pec',s)),h('h2','Ekspedicija je dovršena!'),h('p',`Značka „${ZNACKE[zn][0]}” je tvoja. Snimke već vise u muzeju.`),h('div.red',b('Ostani još ovdje','',''),b('Pogledaj u muzeju','.glavni','#teren-muzej')),z&&!st.d.roditelj[z.id]?h('button.sl-veza',{type:'button',onclick:()=>res('#zadaci-'+z.id)},'U stvarnom svijetu: ',h('b',z.n)):null);w.ui.append(k);w._slavlje=k;zvuk.nalaz();setTimeout(()=>{zvuk.tutanj(.5);zvuk.kucni(1.4);},900);});
+  w._slavlje.remove();w._slavlje=null;w.zamrzni(false);if(kamo)w.app.izadji(kamo);}
+/** pitanje uz veliku životinju čeka povratak, da trenutak snimke ostane trenutak */
+export async function naPovratku(w,Q){const Z=w.app.st.koraci(w.exp.id),K=Z.pit||(Z.pit={}),q=Q.find(([k,kad])=>kad&&!K[k]);if(!q)return;K[q[0]]=1;w.app.st.spremi();await w.pitanje(q[2]);}

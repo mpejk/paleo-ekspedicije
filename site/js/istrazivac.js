@@ -14,7 +14,7 @@ export class Istrazivac{
     if(teren)this.pos.y=damp(this.pos.y,teren.y(this.pos.x,this.pos.z),14,dt);
     b.hips.position.copy(b.hips.userData.p0);b.hips.position.y+=Math.abs(c)*.028*mv*(1+run)-.018*mv-K*.33;b.hips.rotation.set(s*.03*mv,-s*.10*mv,-.05*run*mv-K*.25);b.chest.rotation.set(-s*.03*mv,s*.16*mv,-.05*mv-.10*run*mv+Math.sin(this.t*1.7)*.012-K*.35);b.head.rotation.set(0,(this.gl||0)-s*.05*mv,.06*mv+.10*run*mv+K*.35+Math.sin(this.t*.9)*.02*(1-mv));
     for(const[n,q]of[['R',1],['L',-1]]){const u=q*s,w=q*c;b['legU'+n].rotation.z=u*A+.06*mv+(n==='R'?K*1.45:K*.15);b['legL'+n].rotation.z=-(Math.max(0,w)*lerp(.85,1.5,run)+.08)*mv-(n==='R'?K*1.55:K*1.75);b['foot'+n].rotation.z=(-u*.25+Math.max(0,w)*.15)*mv+(n==='R'?K*.25:-K*.6);b['armU'+n].rotation.set(q*.30*(1-mv*.3),0,-u*A*.95+Math.sin(this.t*1.7+q)*.02+K*(n==='R'?.9:.45));b['armL'+n].rotation.z=lerp(.12,.35,mv)+run*mv*.95+K*.5+(n==='R'?K*Math.sin(this.t*9)*.18:0);}
-    if(this.mah>0){const a=smooth(0,.3,this.mah);b.armUR.rotation.set(-.62*a,0,2.65*a);b.armLR.rotation.set((.18+Math.sin(this.t*9)*.42)*a,0,.35*a);}}
+    if(this.mah>0){/* ruka se diže u stranu, pa ne prolazi kroz lice ni kroz šešir */const a=smooth(0,.3,this.mah),n=Math.sin(this.t*9);b.armUR.rotation.set((-1.86+n*.12)*a,0,.25*a);b.armLR.rotation.set((-.08+n*.30)*a,0,.5*a);}}
 }
 /** kamera iza lika */
 export class KameraPrati{

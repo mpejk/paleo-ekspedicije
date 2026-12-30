@@ -153,7 +153,7 @@ export class Unos{
       const uspr=r.height>r.width*1.05;if(touch&&!this.samoPogled&&!this.stick&&(uspr?y>r.height*.38:x<r.width*.5&&y>r.height*.26)){p.mode='stick';this.stick=p;if(st){st.style.left=x+'px';st.style.top=y+'px';st.classList.add('aktivna');}}this.pts.set(e.pointerId,p);};
     const move=e=>{const p=this.pts.get(e.pointerId);if(!p)return;const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,dx=x-p.x,dy=y-p.y;p.x=x;p.y=y;
       if(p.mode==='stick'){let vx=x-p.x0,vy=y-p.y0;const l=Math.hypot(vx,vy),R=52;if(l>R){vx*=R/l;vy*=R/l;/* palica prati prst, pa promjena smjera odmah djeluje */p.x0=x-vx;p.y0=y-vy;if(st){st.style.left=p.x0+'px';st.style.top=p.y0+'px';}}this.mx=vx/R;this.mz=vy/R;if(kn)kn.style.transform=`translate(${vx}px,${vy}px)`;return;}
-      const looks=[...this.pts.values()].filter(q=>q.mode==='look');if(looks.length===2&&p.touch){const[a,b]=looks,d=Math.hypot(a.x-b.x,a.y-b.y);if(this.pd)this.zoom+=(this.pd-d)*.02;this.pd=d;return;}
+      const looks=[...this.pts.values()].filter(q=>q.mode==='look');if(looks.length===2&&p.touch){const[a,b]=looks,d=Math.hypot(a.x-b.x,a.y-b.y);if(this.pd){this.zoom+=(this.pd-d)*.02;this.omjer=(this.omjer||1)*d/this.pd;}this.pd=d;return;}
       const o=p.touch?1.45:1;this.lookX+=dx*o;this.lookY+=dy*o;};
     const up=e=>{const p=this.pts.get(e.pointerId);if(!p)return;this.pts.delete(e.pointerId);this.pd=0;if(p.mode==='stick'){this.stick=null;this.mx=this.mz=0;if(st){st.classList.remove('aktivna');st.style.left=st.style.top='';}if(kn)kn.style.transform='';}
       if(Math.hypot(p.x-p.sx,p.y-p.sy)<9&&performance.now()-p.t<350){const r=el.getBoundingClientRect();this.taps.push({x:p.x/r.width*2-1,y:-(p.y/r.height*2-1)});}};
@@ -162,6 +162,8 @@ export class Unos{
     this._kd=e=>{if(!this.on||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;this.keys.add(e.code);if(/Arrow|Space/.test(e.code))e.preventDefault();};this._ku=e=>this.keys.delete(e.code);this._bl=()=>this.keys.clear();
     addEventListener('keydown',this._kd);addEventListener('keyup',this._ku);addEventListener('blur',this._bl);}
   get move(){const k=this.keys,a=(q,...n)=>n.some(c=>k.has(c))?q:0;let x=this.mx+a(1,'KeyD','ArrowRight')-a(1,'KeyA','ArrowLeft'),z=this.mz+a(1,'KeyS','ArrowDown')-a(1,'KeyW','ArrowUp');const l=Math.hypot(x,z);if(l>1){x/=l;z/=l;}return{x,z,l:Math.min(1,l),run:k.has('ShiftLeft')||k.has('ShiftRight')||l>.93&&!!this.stick};}
+  /** omjer razmaka dvaju prstiju od zadnjeg pitanja */
+  takeOmjer(){const o=this.omjer||1;this.omjer=1;return o;}
   takeLook(){const r=[this.lookX,this.lookY,this.zoom];this.lookX=this.lookY=this.zoom=0;return r;}
   dispose(){removeEventListener('keydown',this._kd);removeEventListener('keyup',this._ku);removeEventListener('blur',this._bl);}
 }

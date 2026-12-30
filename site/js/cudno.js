@@ -111,3 +111,7 @@ export const CU=Object.fromEntries(CUDNO.map(c=>[c.id,c]));
 export const rijeseno=d=>CUDNO.filter(c=>d.cudno?.[c.id]).length;
 /** prvi neriješeni slučaj za scenu */
 export const iduciSlucaj=(d,scena)=>CUDNO.find(c=>c.scena===scena&&!d.cudno?.[c.id]&&(!c.uvjet||c.uvjet(d)))||null;
+/** neriješeni slučajevi do kojih se već može doći: mjesto je otvoreno, a uvjet ispunjen */
+export const naDohvatu=(d,skup)=>CUDNO.filter(c=>{const K=d.koraci?.[c.skup]||{};return!d.cudno?.[c.id]&&(!skup||c.skup===skup)&&(c.skup==='muzej'?(d.nalazi||[]).length>1:c.scena.endsWith('-p')?K.uvodP:K.uvod&&(c.id==='zadnji_dan'||K.foto||K.uvodP))&&(!c.uvjet||c.uvjet(d));});
+/** trag dana: svaki dan drugi */
+export const tragDana=(d,t=Date.now())=>{const L=naDohvatu(d);return L.length?L[Math.floor((t+36e5)/864e5)%L.length]:null;};

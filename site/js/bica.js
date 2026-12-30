@@ -21,7 +21,7 @@ export const prep=L=>{L.l1=L.K.distanceTo(L.H);L.l2=L.A.distanceTo(L.K);L.r1=Mat
 
 export class Dvonozac extends Osnova{
   constructor(m,o){super(m,o);const r=this.rest,P=r.pelvis;this.hip=P.y;this.L={};for(const s of 'RL'){const L=prep(noga(r,['thigh'+s,'shin'+s,'meta'+s,'foot'+s],P));L.gy=-P.y;L.off=s==='R'?0:.5;L.z=r['foot'+s].z;this.L[s]=L;}this.neck=['neck1','neck2'].filter(k=>this.b[k]);this.tail=Object.keys(this.b).filter(k=>/^tail/.test(k)).sort();this.koraci=null;}
-  tick(dt){this.baza(dt);const b=this.b,h=this.hip*this.s*.92,v=Math.abs(this.v),mv=smooth(.02,.25,v/Math.sqrt(G*h));const SL=korakZaBrzinu(Math.max(v,.12*Math.sqrt(G*h)),h)/this.s,run=smooth(.55,1.1,v/Math.sqrt(G*h)),du=lerp(.63,.42,run);
+  tick(dt){this.baza(dt);const b=this.b,h=this.hip*this.s*.92,v=Math.abs(this.v),mv=smooth(.02,.25,v/Math.sqrt(G*h));const SL=(this.korakL||korakZaBrzinu(Math.max(v,.12*Math.sqrt(G*h)),h))/this.s,run=smooth(.55,1.1,v/Math.sqrt(G*h)),du=lerp(.63,.42,run);
     this.ph=(this.ph+(mv>0?this.v/(SL*this.s):0)*dt+1)%1;const g=this.teren?this.teren.y(this.pos.x,this.pos.z):0;this.pos.y=damp(this.pos.y,g,9,dt);
     const p=this.ph,bob=Math.cos(p*2*TAU+.6)*.012*this.hip*mv,crouch=.035*this.hip*mv+.03*this.hip*run;b.pelvis.position.copy(b.pelvis.userData.p0);b.pelvis.position.y+=bob-crouch;const sway=Math.sin(p*TAU)*mv;b.pelvis.position.z+=sway*.03*this.hip;b.pelvis.rotation.set(sway*.035,sway*.07,-.02*run+Math.sin(this.t*1.1)*.006);
     for(const s of 'RL'){const L=this.L[s],q=(p+L.off)%1;let tx,ty,fi,toe=0;const amp=SL*du*mv;
@@ -68,7 +68,7 @@ export class Plivac extends Osnova{   // morski pas (bočno) i kit (gore-dolje)
 }
 export class Letac extends Osnova{
   constructor(m,o){super(m,o);this.flap=1;this.w=Math.random()*6;this.obj.rotation.order='YZX';}
-  tick(dt){this.baza(dt);this.w+=dt*5.2;const b=this.b,g=.5+.5*Math.sin(this.t*.45+this.ph*6),a=lerp(.05,.5,smooth(.45,.75,g))*this.flap;this.obj.rotation.x=clamp(-this.turn*1.1,-.7,.7);for(const[s,q]of[['R',1],['L',-1]]){b['wing1'+s].rotation.x=-q*(Math.sin(this.w)*a+.10);b['wing2'+s].rotation.x=-q*(Math.sin(this.w-.9)*a*.8-.06);}b.neck.rotation.z=.05*Math.sin(this.t*.6);b.head.rotation.y=.25*Math.sin(this.t*.35);}
+  tick(dt){this.baza(dt);this.w+=dt*5.2;const b=this.b,g=.5+.5*Math.sin(this.t*.45+this.ph*6),a=lerp(.05,.5,smooth(.45,.75,g))*this.flap;this.jedri=a<.13;this.obj.rotation.x=clamp(-this.turn*1.1,-.7,.7);for(const[s,q]of[['R',1],['L',-1]]){b['wing1'+s].rotation.x=-q*(Math.sin(this.w)*a+.10);b['wing2'+s].rotation.x=-q*(Math.sin(this.w-.9)*a*.8-.06);}b.neck.rotation.z=.05*Math.sin(this.t*.6);b.head.rotation.y=.25*Math.sin(this.t*.35);}
 }
 export class Puzavac extends Osnova{  // kornjača, krokodil
   constructor(m,o){super(m,o);this.S=Object.keys(this.b).filter(k=>/^(spine|tail)/.test(k)).sort();this.w=0;this.swim=0;}

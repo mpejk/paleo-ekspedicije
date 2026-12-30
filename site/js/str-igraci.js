@@ -6,7 +6,8 @@ import {slike} from './stanje.js';
 import {RAZINE} from './podaci.js';
 import {idi} from './app.js';
 import {ruzno,RUZNO} from './pristojno.js';
-const sazmi=d=>{const b=Object.values(d.vjestine||{}).reduce((a,x)=>a+x,0);let i=0;RAZINE.forEach((r,j)=>{if(b>=r[2])i=j;});const n=d.nalazi?.length||0,sl=RAZINE[i+1];return{lab:d.lab||'',raz:RAZINE[i][0],dio:sl?Math.round((b-RAZINE[i][2])/(sl[2]-RAZINE[i][2])*100):100,n:`${n} ${oblik(n,'nalaz','nalaza','nalaza')}`};};
+import {savrsene} from './snimke.js';
+const sazmi=d=>{const b=Object.values(d.vjestine||{}).reduce((a,x)=>a+x,0);let i=0;RAZINE.forEach((r,j)=>{if(b>=r[2])i=j;});const n=d.nalazi?.length||0,sl=RAZINE[i+1];return{lab:d.lab||'',raz:RAZINE[i][0],dio:sl?Math.round((b-RAZINE[i][2])/(sl[2]-RAZINE[i][2])*100):100,n:`${n} ${oblik(n,'nalaz','nalaza','nalaza')}`+(q=>q?`, ${q} ${oblik(q,'savršena snimka','savršene snimke','savršenih snimki')}`:'')(savrsene(d))};};
 /* ekipna zbirka: različiti nalazi sve djece na ovom uređaju */
 const zajedno=()=>{const L=igraci.svi.map(x=>igraci.stanje(x).nalazi||[]).filter(x=>x.length),n=new Set(L.flat().map(x=>x.id)).size;return L.length>1&&h('p.igr-z',h('b',n),h('span',`${oblik(n,'različit nalaz','različita nalaza','različitih nalaza')} u zajedničkoj zbirci`));};
 export const lice=z=>h('span.lice',h('img',{src:`img/lice/${z}.webp`,alt:'',width:92,height:92}));

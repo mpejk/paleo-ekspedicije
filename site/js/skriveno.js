@@ -3,8 +3,12 @@ import {THREE,dijelovi,skinMat} from './jezgra.js';
 import {FOSILI} from './podaci.js';
 import {sjaj} from './eksp-zajednicko.js';
 import {zvuk} from './zvuk.js';
+import {naDohvatu} from './cudno.js';
+import {oblik} from './ui.js';
 export const SKRIVENI={istra:['stromatolit','pukotine','riplovi'],hellcreek:['riblja_ljuska','zub_raze','kraljezak_champsosaura'],cerrejon:['list_grickan','list_mahunarke','ugljen'],more:['usna_kost','zub_chubutensis','rebro_ugriz']};
 export const nadjeno=(st,e)=>{const s=st.d.koraci?.[e]?.skr||{};return SKRIVENI[e].filter(id=>s[id]).length;};
+/** iskren kraj ekspedicije: što ovdje još čeka */
+export const jos=(w,slobodno)=>{const e=w.exp.id,n=3-nadjeno(w.app.st,e);if(n>0)return`Dovršeno! Još ${n===1?'jedan skriveni nalaz':n===2?'dva skrivena nalaza':'tri skrivena nalaza'}: ${e==='more'?'traži sjaj na dnu':'pas zna gdje'}.`;if(naDohvatu(w.app.st.d,e).length)return'Dovršeno! Ali ovdje se događa nešto čudno. Šeći još malo.';return`Sve je istraženo. ${slobodno}`;};
 const P={
 stromatolit:{t:'Tko je izgradio ovaj kamen?',o:['Sićušne bakterije, sloj po sloj','Koralji','Valovi'],tocno:0,zasto:'Točno. Zovu se cijanobakterije i žive od sunčeve svjetlosti, kao biljke. Takve slojeve i danas grade u zaljevu Shark Bay u Australiji.',krivo:{1:'Koralji imaju sitne čaške. Ovdje vidiš samo tanke slojeve.',2:'Valovi bi slojeve raznijeli. Nešto ih je moralo zalijepiti.'}},
 pukotine:{t:'Kako su nastale ove pukotine?',o:['Blato se osušilo na suncu','Kamen je razbio potres','Kamen su izgrebale životinje'],tocno:0,zasto:'Točno. Voda se povukla, a blato se stisnulo i popucalo. Zato je dinosaur ovuda mogao proći pješice.',krivo:{1:'Od potresa bi pukotine bile duge i ravne. Ove zatvaraju male plohe.'}},

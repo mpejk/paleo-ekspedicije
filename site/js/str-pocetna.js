@@ -8,7 +8,8 @@ import {BOJE,FRIZURE} from './boje.js';
 import {odDanas,MJ} from './kalendar.js';
 import {zaDana} from './str-kalendar.js';
 import {cekaju} from './str-putovnica.js';
-import {CUDNO,rijeseno} from './cudno.js';
+import {CUDNO,rijeseno,tragDana} from './cudno.js';
+import {savrsene,zaBolju,imeVrste,VRSTE_SNIMKI} from './snimke.js';
 import {igraci} from './igraci.js';
 import {obrazacIgraca,provjeri} from './str-igraci.js';
 import {naslovna} from './str-naslovna.js';
@@ -19,7 +20,7 @@ const kamen=(u,b,...k)=>{const[w,v,p]=UZ[u];const s=svg(`<defs><pattern id="u-${
 export function pocetna(_,app){const st=app.st;if(!st.d.lab)return dolazak(app,true);
   const N=Object.fromEntries(EKSPEDICIJE.map(e=>[e.id,napredakEksp(e,st.d.koraci[e.id])]));const red=['istra','hellcreek','cerrejon','more'];const zapoceta=red.find(i=>N[i].n&&!N[i].gotovo),iduca=zapoceta||red.find(i=>!N[i].gotovo),sve=!iduca,e=EKSPEDICIJE.find(x=>x.id===(iduca||'hellcreek')),n=N[e.id];const dalje=e.koraci[n.g.indexOf(false)];
   const R=st.d.roditelj,zd=ZADACI.find(z=>!R[z.id]&&red.some(i=>N[i].gotovo&&STVARNO[i].z===z.id))||ZADACI.find(z=>!R[z.id])||ZADACI[0];const IS=st.d.istr||{},is=ISTRAZIVANJA.find(d=>IS[d.id]?.R?.length&&!IS[d.id].kad)||ISTRAZIVANJA.find(d=>(d.razina||0)<=app.razina()&&!IS[d.id]?.kad);const vid=st.d.paketi||{},nov=otkljucani().filter(p=>!vid[p.id]).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''))[0];const stv=x=>{const z=ZADACI.find(q=>q.id===STVARNO[x.id].z),g=R[z.id];return h('li.stv'+(g?'.da':''),h('i',{'aria-hidden':'true'}),h('a',{href:put('zadaci',z.id)},'U stvarnosti: '+z.n));};
-  const junak=h('section.junak',h('img',{src:`img/${e.id}.webp`,alt:`Prizor iz ekspedicije: ${e.mjesto}`,width:1600,height:1000,fetchpriority:'high'}),h('div.junak-t',h('p.gdje',`${e.mjesto}, prije ${e.ma} milijuna godina`),h('h1',e.ime),h('p',sve?'Sve su ekspedicije dovršene. Možeš ih ponoviti i snimiti bolje fotografije.':n.n?`Sljedeći korak: ${dalje[1].replace(/^./,x=>x.toLowerCase())}.`:e.kratko),h('a.gumb.glavni',{href:put('teren',e.id)},n.n&&!n.gotovo?'Nastavi':'Kreni na teren')));
+  const junak=h('section.junak',h('img',{src:`img/${e.id}.webp`,alt:`Prizor iz ekspedicije: ${e.mjesto}`,width:1600,height:1000,fetchpriority:'high'}),h('div.junak-t',h('p.gdje',`${e.mjesto}, prije ${e.ma} milijuna godina`),h('h1',e.ime),h('p',sve?(q=>q?`Savršene snimke: ${savrsene(st.d)} od ${VRSTE_SNIMKI.length}. Sljedeća: ${imeVrste(q)}.`:'Svih dvanaest snimki je savršeno. Bravo!')(zaBolju(st.d)):n.n?`Sljedeći korak: ${dalje[1].replace(/^./,x=>x.toLowerCase())}.`:e.kratko),h('a.gumb.glavni',{href:put('teren',e.id)},n.n&&!n.gotovo?'Nastavi':'Kreni na teren')));
   const sloj=x=>{const p=N[x.id];return h('section.sloj',{'aria-labelledby':'s-'+x.id},kamen(x.uzorak,x.boja,h('b',String(x.ma),h('small','mil. god.'))),h('div.sloj-t',h('div',h('h3',{id:'s-'+x.id},x.ime),h('p.doba',`${x.mjesto}. ${x.doba}, ${x.stijena}`),h('p',x.kratko),h('ul.koraci',[...x.koraci.map((k,i)=>h('li'+(p.g[i]?'.da':''),h('i',{'aria-hidden':'true'}),k[1],p.g[i]&&h('span',{style:'position:absolute;left:-9999px'},' (gotovo)'))),stv(x)]),h('a.gumb'+(x===e?'.glavni':''),{href:put('teren',x.id)},p.gotovo?'Ponovi':p.n?'Nastavi':'Kreni')),h('a.sloj-s',{href:put('teren',x.id),tabindex:'-1','aria-hidden':'true'},h('img',{src:`img/${x.id}-m.webp`,alt:'',loading:'lazy',width:800,height:500}))));};
   const E=i=>EKSPEDICIJE.find(x=>x.id===i);
   const stup=h('div.stup',h('div.stup-u',h('h2','Što dublje, to starije'),h('p','Svaki je sloj jedna ekspedicija.')),
@@ -31,7 +32,9 @@ export function pocetna(_,app){const st=app.st;if(!st.d.lab)return dolazak(app,t
     h('section.kpg',h('div.kam'),h('details',h('summary','Prije 66 milijuna godina: pad asteroida'),h('p','Ova crna crta postoji u stijenama širom svijeta. Puna je iridija iz asteroida. Iznad nje više nema velikih dinosaura, ostale su samo ptice.'),h('p',h('span.en','K–Pg boundary: the end of the Cretaceous')))),
     sloj(E('hellcreek')),sloj(E('istra')),
     h('section.dublje',h('div.kam'),h('div',h('h3','A ispod toga?'),h('p','Još 440 milijuna godina života. Zavrti globus i vrati se do kambrija.'),h('a.gumb',{href:'#karte-globus'},'Otvori globus'))));
-  return{el:h('div',junak,stup)};}
+  /* svaki dan drugi trag neriješenog slučaja */
+  const T=tragDana(st.d),trag=T&&h('a.trag-dana',{href:T.skup==='muzej'?'#teren-muzej':put('teren',T.skup)},ikona('cudno'),h('span',h('small','Nešto te čeka'),h('b',T.trag),h('i',T.id==='zadnji_dan'?'Hell Creek':T.mj)));
+  return{el:h('div',junak,trag,stup)};}
 export const izgled=(_,app)=>dolazak(app,false);
 function dolazak(app,prvi){const st=app.st,iz={...st.d.izgled};let P=null,korak=0;const tko=h('div.tko'),lik=h('div.lik'),el=h('div.dolazak',lik,tko);
   const osv=()=>{P?.v?.oboji(iz);if(P?.v)P.v.mah=Math.max(P.v.mah,.9);};
