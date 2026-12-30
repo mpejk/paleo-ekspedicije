@@ -1,0 +1,27 @@
+// Tko igra? Odabir igrača, novi igrač i nastavak na drugom uređaju.
+import {h,ikona,zvuk,poruka,dijalog,oblik} from './ui.js';
+import {igraci,ZIVOTINJE,cisto,kljucImena} from './igraci.js';
+import {oblak} from './oblak.js';
+import {slike} from './stanje.js';
+import {RAZINE} from './podaci.js';
+import {idi} from './app.js';
+const sazmi=d=>{const b=Object.values(d.vjestine||{}).reduce((a,x)=>a+x,0);let i=0;RAZINE.forEach((r,j)=>{if(b>=r[2])i=j;});const n=d.nalazi?.length||0;return{lab:d.lab||'',raz:RAZINE[i][0],n:`${n} ${oblik(n,'nalaz','nalaza','nalaza')}`};};
+export const lice=z=>h('span.lice',h('img',{src:`img/lice/${z}.webp`,alt:'',width:92,height:92}));
+const naCistu=()=>{location.hash='#pocetna';location.reload();};
+export function igraciStr(p,app){if(p==='novi'||p==='moj')return novi(app,p==='moj');const el=h('div.tko-igra');
+  const crtaj=()=>{const bez=igraci.bezImena,akt=igraci.akt;el.replaceChildren(h('h1','Tko igra?'),h('div.igr-m',igraci.svi.map(x=>{const s=sazmi(igraci.stanje(x));return h('button.igr'+(x===akt?'.sad':''),{type:'button',onclick:()=>{zvuk.start();zvuk.klik();const isti=x===akt;igraci.odaberi(x.id);isti?idi('#pocetna'):naCistu();}},lice(x.ziv),h('b',x.ime),h('small',s.lab?`${s.raz}, ${s.n}`:'Novi istraživač'));}),
+      bez&&h('a.igr.bez',{href:'#igraci-moj'},lice('trex'),h('b',bez.lab),h('small','Čiji je ovaj dnevnik?')),h('a.igr.novi',{href:'#igraci-novi'},h('span.lice.plus','+'),h('b','Novi igrač'))),
+    akt&&h('p.igr-st',ikona(oblak.radi?'putovnica':'torba'),oblak.radi?'Isto ime i ista životinja otvaraju tvoj dnevnik na svakom uređaju.':'Svatko ima svoj dnevnik na ovom uređaju.'),
+    akt&&h('button.igr-x',{type:'button',onclick:()=>makni(akt)},`Makni igrača ${akt.ime} s ovog uređaja`));};
+  const makni=async x=>{const n=await dijalog(`Maknuti igrača ${x.ime}?`,oblak.radi?'Dnevnik ostaje spremljen. Vratit će ga isto ime i ista životinja.':'Njegov dnevnik postoji samo na ovom uređaju i nestat će. Prije toga ga možeš spremiti u datoteku na stranici „Za roditelje”.',['Makni','Zadrži']);if(n!==0)return;if(oblak.radi&&x===igraci.akt&&!await oblak.uskladi()){if(await dijalog('Nema veze','Zadnje promjene još nisu spremljene na mrežu. Pričekaj vezu pa pokušaj ponovno.',['Makni svejedno','Čekam'])!==0)return;}await slike.ocisti(x.k==='paleo-ekspedicije-1'?'':x.id+'|');igraci.makni(x.id);location.hash='#igraci';location.reload();};
+  crtaj();return{naslov:'Tko igra?',el};}
+/** novi igrač ili igrač koji nastavlja s drugog uređaja */
+function novi(app,moj){const bez=igraci.bezImena;if(moj&&!bez)moj=false;const f=obrazacIgraca({naslov:moj?'Čiji je ovo dnevnik?':'Novi igrač',tekst:moj?`Upiši ime uz „${bez.lab}”.`:'',gumb:'Igraj',natrag:igraci.svi.length||bez?'#igraci':null,spremi:async(ime,ziv)=>{const ima=igraci.nadji(ime,ziv);if(ima&&!moj){igraci.odaberi(ima.id);naCistu();return;}if(ima){poruka('Taj igrač već postoji. Odaberi drugu životinju.');return;}
+    const r=await provjeri(ime,ziv,moj);if(!r)return;igraci.dodaj(ime,ziv,{preuzmi:moj,c:r.c});naCistu();}});return{naslov:'Novi igrač',el:h('div.tko-igra',f)};}
+/** pogleda u spremište postoji li već dnevnik; vraća null ako igrač odustane */
+export async function provjeri(ime,ziv,moj){if(!oblak.radi)return{c:null};const c=await oblak.izImena(ime,ziv).catch(()=>null);if(!c)return{c:null};let d;try{d=await oblak.potrazi(c);}catch{const n=await dijalog('Nema veze',moj?'Ime ću spremiti, a dnevnik na mrežu kad se veza vrati.':'Ako već igraš na drugom uređaju, pričekaj vezu da pronađem tvoj dnevnik.',['Pričekat ću','Igraj odmah']);return n===1?{c}:null;}
+  const zn=ZIVOTINJE.find(z=>z[0]===ziv)[1];
+  if(d){const s=sazmi(d);const n=await dijalog(`Pronašao sam te, ${cisto(ime)}!`,[h('p.igr-nasao',lice(ziv),h('span',h('b',s.lab||'Laboratorij još nema ime'),`${s.raz}, ${s.n}`))],['Nisam to ja','To sam ja']);if(n!==1){if(n===0)poruka('Odaberi drugo ime ili drugu životinju.');return null;}return{c,d};}
+  if(!moj){const n=await dijalog('Prvi put igraš?',`Još nema dnevnika za ime ${cisto(ime)} i životinju ${zn}. Ako već igraš na drugom uređaju, provjeri ime i životinju.`,['Provjeri','Da, prvi put']);if(n!==1)return null;}return{c};}
+export function obrazacIgraca({naslov,tekst,gumb,natrag,spremi}){let ziv='';const i=h('input',{id:'igrac-ime',type:'text',maxlength:'20',autocomplete:'off',autocapitalize:'words',spellcheck:'false',enterkeyhint:'done',placeholder:'na primjer Rex22'});const M=h('div.ziv-m',{role:'radiogroup','aria-label':'Tvoja životinja'},ZIVOTINJE.map(([z,n])=>h('button.ziv',{type:'button',role:'radio','aria-checked':'false','aria-label':n,title:n,onclick:e=>{zvuk.start();zvuk.klik();ziv=z;[...M.children].forEach(b=>b.setAttribute('aria-checked',String(b===e.currentTarget)));i.blur();}},h('img',{src:`img/z/${z}.webp`,alt:'',width:120,height:90}),h('small',n))));const g=h('button.gumb.glavni',{type:'submit'},gumb);
+  return h('form.igr-f',{onsubmit:async e=>{e.preventDefault();const t=cisto(i.value);if(kljucImena(t).length<2){poruka('Upiši ime, barem dva slova ili broja.');i.focus();return;}if(!ziv){poruka('Odaberi svoju životinju.');return;}g.disabled=true;g.textContent='Tražim…';try{await spremi(t,ziv);}finally{g.disabled=false;g.textContent=gumb;}}},natrag&&h('a.natrag',{href:natrag},ikona('izlaz'),'Natrag'),h('h1',naslov),tekst&&h('p',tekst),h('label.polje','Tvoje ime u igri',i),h('p.ziv-n','Tvoja životinja'),M,h('p.ziv-s',oblak.radi?'Zapamti oboje: tako nastavljaš na drugom uređaju.':'Životinja je tvoj znak.'),g);}

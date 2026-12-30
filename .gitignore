@@ -1,5 +1,5 @@
-*.png.*.png
-*.pyc
-.wrangler/
 __pycache__/
+*.pyc
+*.png.*.png
 node_modules/
+.wrangler/
