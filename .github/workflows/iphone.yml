@@ -1,0 +1,27 @@
+name: Provjera na iPhoneu
+on:
+  push:
+    branches: [provjera-iphone]
+permissions:
+  contents: write
+concurrency:
+  group: iphone
+  cancel-in-progress: true
+jobs:
+  sim:
+    runs-on: macos-26
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        uredjaj: [iphone, ipad]
+    steps:
+      - uses: actions/checkout@v4
+      - run: node iphone/vozi.mjs ${{ matrix.uredjaj }}
+        timeout-minutes: 18
+      - name: Slike u granu
+        if: always()
+        run: |
+          git config user.name provjera; git config user.email provjera@users.noreply.github.com
+          G=slike-${{ matrix.uredjaj }}; mkdir -p /tmp/o; cp -R rez/. /tmp/o/ || true
+          git checkout --orphan $G; git rm -rfq --cached . ; git clean -fdxq; cp -R /tmp/o/. .; git add -A; git commit -qm "Slike"; git push -f origin $G
