@@ -1,0 +1,54 @@
+# Provjera igrača i spremišta u Chromeu i Safarijevu pregledniku (WebKit).
+# Bez adrese koristi privremeno spremište na samom GitHubu, a uz „zivo” provjerava objavljenu stranicu i pravo spremište.
+name: Provjera spremišta
+on:
+  workflow_dispatch:
+    inputs:
+      zivo:
+        description: Provjeri objavljenu stranicu i pravo spremište
+        type: boolean
+        default: true
+  push:
+    branches: [provjera-spremista, provjera-spremista-zivo]
+permissions:
+  contents: read
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        preglednik: [webkit, chromium]
+    env:
+      PREGLEDNIK: ${{ matrix.preglednik }}
+      NODE_PATH: ${{ github.workspace }}/../alat/node_modules
+      ZIVO: ${{ inputs.zivo || github.ref_name == 'provjera-spremista-zivo' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preglednik i alati
+        run: |
+          mkdir -p ../alat && cd ../alat && npm init -y >/dev/null && npm i --no-fund --no-audit playwright wrangler@4
+          npx playwright install --with-deps ${{ matrix.preglednik }}
+      - name: Privremeno spremište
+        if: env.ZIVO != 'true'
+        run: |
+          (python3 -m http.server 8123 --directory site >/dev/null 2>&1 &)
+          (../alat/node_modules/.bin/wrangler dev --port 8787 > /tmp/w.log 2>&1 &)
+          for i in $(seq 40); do curl -sf http://localhost:8787/ && break; sleep 1; done
+          node testovi/spremiste.cjs http://localhost:8787
+          node testovi/igraci.cjs /tmp/slike/igraci http://localhost:8787
+          node testovi/spoj.cjs /tmp/slike/spoj http://localhost:8787
+      - name: Objavljena stranica
+        if: env.ZIVO == 'true'
+        run: |
+          node testovi/zivo.cjs /tmp/slike/zivo
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slike-${{ matrix.preglednik }}
+          path: /tmp/slike
+          retention-days: 3

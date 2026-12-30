@@ -11,7 +11,8 @@ export const igraci={
   get svi(){return D.L;},get akt(){return D.L.find(x=>x.id===D.akt)||null;},
   /** ključ pod kojim je spremljen dnevnik igrača koji sada igra */
   get kljuc(){return this.akt?.k||PRVI;},
-  get slikePredmetak(){const a=this.akt;return!a||a.k===PRVI?'':a.id+'|';},
+  get slikePredmetak(){return this.predmetak(this.akt);},
+  predmetak:p=>!p||p.k===PRVI?'':p.id+'|',
   /** dnevnik nastao prije nego što su postojali igrači */
   get bezImena(){return D.L.some(x=>x.k===PRVI)?null:(d=>d?.lab?d:null)(uLS(PRVI));},
   stanje(p){return uLS(p.k)||{};},
