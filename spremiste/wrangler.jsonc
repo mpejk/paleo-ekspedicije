@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paleo-spremiste",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "paleo-spremiste" }],
+  "vars": { "STRANICE": "https://mpejk.github.io" }
+}
