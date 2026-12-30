@@ -1,0 +1,222 @@
+{
+ "id": "ledeno-doba",
+ "naslov": "Ledeno doba u Hrvatskoj",
+ "razina": 1,
+ "datum": "2026-12-30",
+ "kratko": "Mamuti, špiljski medvjedi i neandertalci živjeli su ondje gdje danas ideš na izlet.",
+ "clanak": [
+  {
+   "n": "Krapina, 130 000 godina",
+   "t": [
+    "Na Hušnjakovu brdu u Krapini Dragutin Gorjanović-Kramberger 1899. počeo je iskopavati nalazište neandertalaca. Pronašao je gotovo 900 ljudskih ostataka. To je jedna od najvećih zbirki neandertalaca na svijetu.",
+    "Među nalazima je i osam pandži orla štekavca. Na njima su zarezi i uglačana mjesta. Znanstvenici misle da su ih neandertalci nosili kao nakit, prije oko 130 000 godina. Tada je bilo toplo razdoblje između dva ledena."
+   ]
+  },
+  {
+   "n": "Vindija, kost koja je progovorila",
+   "t": [
+    "U špilji Vindiji, u Varaždinskoj županiji, nađene su kosti neandertalaca u kojima se sačuvala DNK. Iz tri takve kosti znanstvenici su 2010. sastavili prvi nacrt neandertalskog genoma.",
+    "Vođa tog istraživanja, Svante Pääbo, dobio je 2022. Nobelovu nagradu. Kost iz hrvatske špilje pomogla je otkriti da mnogi današnji ljudi nose malen dio neandertalske DNK."
+   ],
+   "pokus": "Pogledaj svoje kutnjake u ogledalu i usporedi ih sa zubima psa ili mačke. Po čemu bi paleontolog znao tko jede biljke, a tko meso?"
+  },
+  {
+   "n": "Medvjed koji je jeo travu",
+   "t": [
+    "Špiljski medvjed bio je veći od današnjeg smeđeg medvjeda, ali po zubima i kemiji kostiju znamo da je jeo uglavnom biljke. Zime je prespavao u špiljama. Medvjedi koji nisu dočekali proljeće ostavili su ondje tisuće kostiju."
+   ]
+  }
+ ],
+ "rijeci": [
+  [
+   "ledeno doba",
+   "ice age",
+   "ajs ejdž",
+   "Hladno razdoblje kad su ledenjaci pokrivali velik dio kopna.",
+   "vrijeme"
+  ],
+  [
+   "mamut",
+   "mammoth",
+   "MA-mot",
+   "Dlakavi rođak slona iz ledenog doba.",
+   "život"
+  ],
+  [
+   "neandertalac",
+   "Neanderthal",
+   "ni-AN-der-tal",
+   "Vrsta ljudi koja je živjela u Europi prije nas i s nama.",
+   "život"
+  ],
+  [
+   "špilja",
+   "cave",
+   "kejv",
+   "Prirodna šupljina u stijeni, često puna kostiju.",
+   "teren"
+  ],
+  [
+   "genom",
+   "genome",
+   "DŽI-noum",
+   "Cijeli zapis DNK nekog bića.",
+   "znanost"
+  ]
+ ],
+ "pitanja": [
+  {
+   "i": "ld1",
+   "k": "slojevi",
+   "r": 1,
+   "m": 1,
+   "da": false,
+   "t": "Mamuti su živjeli u isto vrijeme kad i T. rex.",
+   "z": "Između njih je više od 60 milijuna godina. Mamute su vidjeli ljudi, a T. rexa nije vidio nitko."
+  },
+  {
+   "i": "ld2",
+   "k": "zakljucivanje",
+   "r": 2,
+   "t": "Na pandžama orla iz Krapine nađeni su zarezi i uglačana mjesta. Što to najvjerojatnije znači?",
+   "o": [
+    "Netko ih je obradio i nosio",
+    "Orao se borio",
+    "Pandže su stare"
+   ],
+   "z": "Zarezi od kamenog noža i trag trljanja pokazuju da su ih ljudi odvojili i nosili, možda kao ogrlicu."
+  },
+  {
+   "i": "ld3",
+   "k": "anatomija",
+   "r": 2,
+   "t": "Špiljski medvjed imao je široke, kvrgave kutnjake. Što je najviše jeo?",
+   "o": [
+    "Biljke",
+    "Ribu",
+    "Mamute"
+   ],
+   "z": "Široki zubi melju. Kemija kostiju pokazuje isto: jeo je uglavnom biljke."
+  },
+  {
+   "i": "ld4",
+   "k": "slojevi",
+   "r": 2,
+   "t": "Zašto se u špilji Vindiji sačuvala DNK, a u kostima dinosaura nije?",
+   "o": [
+    "DNK se s vremenom raspada, a dinosauri su mnogo stariji",
+    "Dinosauri nisu imali DNK",
+    "U špiljama nema zraka"
+   ],
+   "z": "Najstarija pročitana DNK stara je oko dva milijuna godina. Dinosauri su od toga trideset i više puta stariji."
+  },
+  {
+   "i": "ld5",
+   "k": "iskopavanje",
+   "r": 1,
+   "t": "U špilji si našao staru kost. Što ćeš napraviti?",
+   "o": [
+    "Ostaviti je, fotografirati i javiti muzeju",
+    "Ponijeti je kući",
+    "Iskopati ostale"
+   ],
+   "z": "Kost bez svojeg sloja gubi polovicu priče. Nalazišta u Hrvatskoj zaštićena su zakonom."
+  },
+  {
+   "i": "ld6",
+   "k": "slojevi",
+   "r": 3,
+   "t": "Koliko je puta Titanoboa (58 milijuna godina) starija od krapinskih neandertalaca (130 000 godina)?",
+   "o": [
+    "Oko 450 puta",
+    "Oko 45 puta",
+    "Oko 4 puta"
+   ],
+   "z": "58 000 000 : 130 000 je oko 446."
+  },
+  {
+   "i": "ld7",
+   "k": "zakljucivanje",
+   "r": 2,
+   "t": "U špilji je nađeno tisuće kostiju medvjeda. Koje je objašnjenje najjednostavnije?",
+   "o": [
+    "Medvjedi su ondje generacijama prezimljavali, a neki su uginuli",
+    "Svi su došli istog dana",
+    "Netko ih je sakupio"
+   ],
+   "z": "Nekoliko uginulih svake zime, kroz desetke tisuća godina, daje golem broj kostiju."
+  }
+ ],
+ "teme": [
+  {
+   "id": "ledeno",
+   "t": "Tko je živio u Hrvatskoj u ledeno doba?",
+   "r": "mamut leden neandert krapin vindij špiljsk medvjed",
+   "m": [
+    "Pogodi tko je u Krapini nosio nakit od orlovih pandži?",
+    [
+     "Neandertalci",
+     "Medvjedi"
+    ],
+    [
+     "Točno, prije oko 130 000 godina!",
+     "Medvjedi bi se nasmijali. Bili su to neandertalci."
+    ]
+   ],
+   "o": [
+    "Živjeli su neandertalci, mamuti, vunasti nosorozi i špiljski medvjedi. U Krapini je nađeno gotovo 900 ostataka neandertalaca.",
+    "U špilji Vindiji sačuvala se i njihova DNK. Iz nje je sastavljen prvi nacrt neandertalskog genoma."
+   ],
+   "v": [
+    "#zadaci-krapina",
+    "Isplaniraj izlet u Krapinu"
+   ]
+  }
+ ],
+ "zadaci": [
+  {
+   "id": "zubi",
+   "n": "Tko što jede? Pitaj zube",
+   "en": "teeth and diet",
+   "v": "anatomija",
+   "vr": "30 min",
+   "pr": [
+    "ogledalo",
+    "fotografije ili pravi zubi kućnih ljubimaca",
+    "bilježnica"
+   ],
+   "k": [
+    "Pogledaj svoje zube u ogledalu. Pronađi sjekutiće, očnjake i kutnjake.",
+    "Nacrtaj oblik jednog kutnjaka odozgo.",
+    "Pogledaj zube psa ili mačke, uživo uz vlasnika ili na fotografiji.",
+    "Usporedi ih s kravljim ili konjskim zubima na fotografiji.",
+    "Napravi tablicu: životinja, oblik zuba, hrana."
+   ],
+   "p": "Kakve bi zube imao dinosaur koji jede i biljke i meso?",
+   "u": [
+    [
+     "a",
+     "Životinja sa šiljastim zubima"
+    ],
+    [
+     "b",
+     "Životinja s ravnim zubima"
+    ],
+    [
+     "z",
+     "Moj zaključak"
+    ]
+   ]
+  }
+ ],
+ "izvori": [
+  [
+   "Radovčić i sur. (2015): Evidence for Neandertal Jewelry. PLOS ONE",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356571"
+  ],
+  [
+   "Green i sur. (2010): A Draft Sequence of the Neandertal Genome",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5100745"
+  ]
+ ]
+}

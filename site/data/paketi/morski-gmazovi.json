@@ -1,0 +1,225 @@
+{
+ "id": "morski-gmazovi",
+ "naslov": "Čudovišta s Hvara",
+ "razina": 2,
+ "datum": "2026-12-30",
+ "kratko": "Preci golemih mosasaura bili su gušteri dugi kao ruka. Jedan od njih nosi ime Dalmacije.",
+ "clanak": [
+  {
+   "n": "Gušter koji se vratio u more",
+   "t": [
+    "U tankim pločama vapnenca na Hvaru nalazimo ribe, a ponekad i male morske guštere. Dragutin Gorjanović-Kramberger 1892. jednoga je nazvao Aigialosaurus dalmaticus: dalmatinski obalni gušter. Sačuvani kostur dug je oko 65 centimetara, a dio repa nedostaje.",
+    "Živio je prije oko 95 do 100 milijuna godina. Imao je prave noge, ali je većinu života provodio u vodi. Srodan je mosasaurima, morskim gušterima koji su poslije narasli dulji od 10 metara."
+   ],
+   "pokus": "Uzmi ravnalo i nacrtaj crtu od 65 cm, a zatim koracima odmjeri 13 m. Toliko je velika razlika između hvarskog guštera i najvećih mosasaura."
+  },
+  {
+   "n": "Tri povratka u more",
+   "t": [
+    "Ihtiosauri su izgledali kao dupini, plesiosauri su imali četiri peraje, a mosasauri su bili gušteri s repom morskog psa. Nijedan nije bio dinosaur, a svaki je u more ušao zasebno.",
+    "Kad različite životinje žive na isti način, s vremenom počnu nalikovati. To se zove konvergencija. Zato dupin, tuna i ihtiosaur imaju gotovo isti oblik tijela."
+   ]
+  }
+ ],
+ "rijeci": [
+  [
+   "mosasaur",
+   "mosasaur",
+   "MO-za-sor",
+   "Golemi morski gušter iz krede.",
+   "život"
+  ],
+  [
+   "ihtiosaur",
+   "ichthyosaur",
+   "IK-ti-o-sor",
+   "Morski gmaz nalik dupinu.",
+   "život"
+  ],
+  [
+   "peraja",
+   "flipper",
+   "FLI-per",
+   "Noga pretvorena u veslo.",
+   "kosti"
+  ],
+  [
+   "konvergencija",
+   "convergent evolution",
+   "kon-VER-džent evo-LU-šn",
+   "Kad nesrodne životinje postanu slične jer slično žive.",
+   "znanost"
+  ],
+  [
+   "predak",
+   "ancestor",
+   "EN-ses-tor",
+   "Davni rođak od kojeg je netko potekao.",
+   "znanost"
+  ]
+ ],
+ "pitanja": [
+  {
+   "i": "mg1",
+   "k": "prepoznavanje",
+   "r": 1,
+   "m": 1,
+   "da": false,
+   "t": "Mosasaur je bio dinosaur koji pliva.",
+   "z": "Bio je gušter. Bliži je varanima i zmijama nego dinosaurima."
+  },
+  {
+   "i": "mg2",
+   "k": "slojevi",
+   "r": 2,
+   "t": "Aigialosaurus s Hvara star je oko 95 do 100 milijuna godina. Tko je tada živio u Istri?",
+   "o": [
+    "Teropodi i sauropodi",
+    "Mamuti",
+    "Titanoboa"
+   ],
+   "z": "Istarski tragovi iz tog doba stari su oko 100 milijuna godina. Dok su dinosauri hodali po blatu, gušteri su učili plivati."
+  },
+  {
+   "i": "mg3",
+   "k": "zakljucivanje",
+   "r": 2,
+   "t": "Ihtiosaur, tuna i dupin imaju sličan oblik tijela. Zašto?",
+   "o": [
+    "Svi brzo plivaju, a taj oblik lako siječe vodu",
+    "Svi su bliski rođaci",
+    "Jeli su istu hranu"
+   ],
+   "z": "Jedan je gmaz, drugi riba, treći sisavac. Slična rješenja za sličan život zovemo konvergencija."
+  },
+  {
+   "i": "mg4",
+   "k": "anatomija",
+   "r": 3,
+   "t": "Aigialosaurus je imao prave noge, a većinu je života provodio u vodi. Što to pokazuje?",
+   "o": [
+    "Bio je na prijelazu između života na kopnu i u moru",
+    "Bio je bolestan",
+    "Živio je na drveću"
+   ],
+   "z": "Takvi prijelazni oblici pokazuju kako su se životinje korak po korak mijenjale."
+  },
+  {
+   "i": "mg5",
+   "k": "mjerenje",
+   "r": 3,
+   "t": "Sačuvani kostur Aigialosaurusa dug je 65 cm, a najveći mosasauri oko 13 m. Koliko su puta dulji?",
+   "o": [
+    "20 puta",
+    "2 puta",
+    "200 puta"
+   ],
+   "z": "1300 cm : 65 cm = 20."
+  },
+  {
+   "i": "mg6",
+   "k": "zakljucivanje",
+   "r": 3,
+   "t": "Nađen je ihtiosaur s mladuncima u trbuhu, a jedan je bio upravo na izlazu. Što iz toga znamo?",
+   "o": [
+    "Rađali su žive mladunce",
+    "Jeli su svoje mladunce",
+    "Polagali su jaja na plaži"
+   ],
+   "z": "Najstariji takav fosil star je oko 248 milijuna godina. Mladunac je izlazio glavom naprijed, a kod nekih kasnijih vrsta repom."
+  },
+  {
+   "i": "mg7",
+   "k": "slojevi",
+   "r": 2,
+   "t": "Fosili s Hvara leže u tankim vapnenačkim pločama. Kakvo je to more bilo?",
+   "o": [
+    "Mirno, sitan se mulj slagao u tanke slojeve",
+    "S vrlo jakim valovima",
+    "Zaleđeno"
+   ],
+   "z": "Na mirnom dnu bez kisika nema valova ni strvinara pa se sačuvaju i najtanje kosti."
+  }
+ ],
+ "teme": [
+  {
+   "id": "mosasauri",
+   "t": "Jesu li na Hvaru nađeni morski gmazovi?",
+   "r": "mosasaur hvar aigialo ihtio plesio pliosaur morski gmaz",
+   "m": [
+    "Koliko je bio dug najpoznatiji gušter s Hvara?",
+    [
+     "Kao moja ruka",
+     "Kao autobus"
+    ],
+    [
+     "Tako je, oko 65 centimetara.",
+     "Tek njegovi kasniji rođaci! Hvarski kostur dug je oko 65 centimetara."
+    ]
+   ],
+   "o": [
+    "Jesu! Aigialosaurus dalmaticus opisan je 1892. iz vapnenca s Hvara. Imao je i noge i rep za plivanje.",
+    "Srodan je mosasaurima, morskim gušterima koji su na kraju krede vladali oceanima."
+   ],
+   "v": [
+    "#novo-morski-gmazovi",
+    "Pročitaj cijelu priču"
+   ]
+  }
+ ],
+ "zadaci": [
+  {
+   "id": "oblik",
+   "n": "Koji oblik najbolje pliva?",
+   "en": "streamlined shape",
+   "v": "zakljucivanje",
+   "vr": "45 min",
+   "pr": [
+    "plastelin",
+    "kada ili velika posuda s vodom",
+    "konac",
+    "mali uteg, na primjer spajalica",
+    "štoperica"
+   ],
+   "k": [
+    "Od iste količine plastelina oblikuj tri tijela: kocku, kuglu i ihtiosaura.",
+    "Na svako veži konac jednake duljine s istim utegom na drugom kraju.",
+    "Uteg prebaci preko ruba kade i pusti ga da vuče tijelo kroz vodu.",
+    "Izmjeri vrijeme od ruba do ruba. Svako tijelo pusti tri puta.",
+    "Izračunaj srednje vrijeme."
+   ],
+   "p": "Zašto su sva tijela morala imati jednako plastelina?",
+   "u": [
+    [
+     "a",
+     "Kocka",
+     "s"
+    ],
+    [
+     "b",
+     "Kugla",
+     "s"
+    ],
+    [
+     "c",
+     "Ihtiosaur",
+     "s"
+    ]
+   ]
+  }
+ ],
+ "izvori": [
+  [
+   "Dutchak (2005): A review of the taxonomy and systematics of aigialosaurs",
+   "https://www.cambridge.org/core/journals/netherlands-journal-of-geosciences/article/review-of-the-taxonomy-and-systematics-of-aigialosaurs/6F216CE9757CC75D49D1CCB4308D05A2"
+  ],
+  [
+   "Gorjanović-Kramberger (1892), prijevod Smithsoniana",
+   "https://naturalhistory.si.edu/sites/default/files/media/translated_publications/Gorj-Kram%25201892.pdf"
+  ],
+  [
+   "Motani i sur. (2014): fosil ihtiosaura pri rođenju. PLOS ONE",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3922983"
+  ]
+ ]
+}

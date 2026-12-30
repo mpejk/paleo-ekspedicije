@@ -1,0 +1,216 @@
+{
+ "id": "nova-vrsta",
+ "naslov": "Kako nastaje ime nove vrste",
+ "razina": 3,
+ "datum": "2026-12-30",
+ "kratko": "Od kosti u kamenu do latinskog imena koje poznaje cijeli svijet. I zašto je Brontosaurus nestao pa se vratio.",
+ "clanak": [
+  {
+   "n": "Jedan primjerak za cijelu vrstu",
+   "t": [
+    "Kad znanstvenik misli da je pronašao novu vrstu, odabere jedan primjerak kao mjerilo. Zove se holotip i treba se čuvati u javnoj zbirci, gdje ga drugi mogu pregledati. Mnogi časopisi ne prihvaćaju kosti iz privatnih zbirki.",
+    "Zatim opiše po čemu se razlikuje od svih srodnika. Tekst prije objave čitaju drugi stručnjaci i traže pogreške. To se zove recenzija."
+   ]
+  },
+  {
+   "n": "Zašto dvije riječi",
+   "t": [
+    "Svaka vrsta ima ime od dvije riječi. Prva je rod i piše se velikim slovom, a druga je vrsta i piše se malim: Tyrannosaurus rex. Pišu se ukošeno.",
+    "Ime može govoriti o obliku, mjestu ili osobi. Mesocetus agrami nosi staro njemačko ime Zagreba, a Aigialosaurus dalmaticus ime Dalmacije."
+   ],
+   "pokus": "Uzmi bilo koju igračku životinje, izmjeri je i opiši kao novu vrstu: ime, holotip, tri razlike i crtež u mjerilu."
+  },
+  {
+   "n": "Prvo ime pobjeđuje",
+   "t": [
+    "Ako su dvije kosti dobile različita imena, a pokaže se da pripadaju istom rodu, vrijedi starije ime. Zato je Brontosaurus 1903. nestao: smatralo se da je to Apatosaurus, koji je imenovan prije.",
+    "Godine 2015. istraživači su usporedili desetke kostura i stotine osobina. Zaključili su da se ipak dovoljno razlikuju, pa se ime Brontosaurus vratilo. Dio znanstvenika s time se još ne slaže."
+   ]
+  }
+ ],
+ "rijeci": [
+  [
+   "holotip",
+   "holotype",
+   "HO-lo-tajp",
+   "Primjerak prema kojem je vrsta dobila ime.",
+   "znanost"
+  ],
+  [
+   "rod",
+   "genus",
+   "DŽI-nas",
+   "Skupina bliskih vrsta. Prva riječ u latinskom imenu.",
+   "znanost"
+  ],
+  [
+   "recenzija",
+   "peer review",
+   "pir ri-VJU",
+   "Drugi stručnjaci provjeravaju rad prije objave.",
+   "znanost"
+  ],
+  [
+   "osobina",
+   "trait",
+   "trejt",
+   "Nešto po čemu se bića razlikuju, na primjer broj prstiju.",
+   "znanost"
+  ],
+  [
+   "obiteljsko stablo",
+   "phylogenetic tree",
+   "faj-lo-dže-NE-tik tri",
+   "Crtež koji pokazuje tko je kome srodan.",
+   "znanost"
+  ]
+ ],
+ "pitanja": [
+  {
+   "i": "nv1",
+   "k": "zakljucivanje",
+   "r": 2,
+   "t": "Što je holotip?",
+   "o": [
+    "Primjerak prema kojem je vrsta opisana",
+    "Najveći primjerak",
+    "Crtež dinosaura"
+   ],
+   "z": "Svatko tko misli da ima istu vrstu mora je usporediti baš s holotipom."
+  },
+  {
+   "i": "nv2",
+   "k": "jezik",
+   "r": 2,
+   "t": "Koje je ime ispravno napisano?",
+   "o": [
+    "Tyrannosaurus rex",
+    "tyrannosaurus Rex",
+    "Tyrannosaurus Rex"
+   ],
+   "z": "Rod se piše velikim početnim slovom, a vrsta malim."
+  },
+  {
+   "i": "nv3",
+   "k": "zakljucivanje",
+   "r": 3,
+   "t": "Isti je rod greškom dobio dva imena. Koje vrijedi?",
+   "o": [
+    "Ono koje je objavljeno prvo",
+    "Ono koje je ljepše",
+    "Ono koje je poznatije"
+   ],
+   "z": "To je pravilo prvenstva. Zbog njega je Brontosaurus više od sto godina bio Apatosaurus."
+  },
+  {
+   "i": "nv4",
+   "k": "zakljucivanje",
+   "r": 3,
+   "t": "Našao si zub koji je 10 % veći od svih poznatih zuba T. rexa. Je li to nova vrsta?",
+   "o": [
+    "Ne nužno, jedinke iste vrste razlikuju se u veličini",
+    "Da, veličina je dovoljna",
+    "Da, ako je zub crn"
+   ],
+   "z": "Za novu vrstu trebaju razlike u obliku koje se ne mogu objasniti dobi, spolom ili ozljedom."
+  },
+  {
+   "i": "nv5",
+   "k": "zakljucivanje",
+   "r": 3,
+   "red": 1,
+   "t": "Poredaj korake do nove vrste.",
+   "o": [
+    "Iskopati i očistiti kost",
+    "Usporediti je sa srodnim vrstama",
+    "Napisati opis i odabrati holotip",
+    "Drugi stručnjaci provjere rad",
+    "Objaviti ime"
+   ],
+   "z": "Od iskopa do objave često prođe nekoliko godina."
+  },
+  {
+   "i": "nv6",
+   "k": "iskopavanje",
+   "r": 2,
+   "t": "Zašto holotip treba biti u javnoj zbirci?",
+   "o": [
+    "Da ga svaki znanstvenik može provjeriti",
+    "Da bude na toplom",
+    "Da se može prodati"
+   ],
+   "z": "Rezultat koji nitko ne može provjeriti nije znanost."
+  }
+ ],
+ "teme": [
+  {
+   "id": "imena",
+   "t": "Kako dinosauri dobivaju imena?",
+   "r": "ime imena nazv holotip latinsk vrsta brontosaur",
+   "m": [
+    "Kad bi ti otkrio dinosaura, po čemu bi ga nazvao?",
+    [
+     "Po mjestu",
+     "Po izgledu",
+     "Po osobi"
+    ],
+    [
+     "Dobar izbor, tako je i zagrebački kit dobio ime.",
+     "To rade često. Triceratops znači lice s tri roga.",
+     "I to se smije, ali ne po sebi: to se smatra nepristojnim."
+    ]
+   ],
+   "o": [
+    "Znanstvenik odabere jedan primjerak kao mjerilo, holotip, opiše po čemu je drukčiji i objavi ime od dvije riječi.",
+    "Ako je netko već dao ime istoj životinji, vrijedi starije ime."
+   ],
+   "v": [
+    "#zadaci-vrsta",
+    "Opiši vlastitu vrstu"
+   ]
+  }
+ ],
+ "zadaci": [
+  {
+   "id": "vrsta",
+   "n": "Opiši novu vrstu",
+   "en": "species description",
+   "v": "zakljucivanje",
+   "vr": "1 sat",
+   "pr": [
+    "igračka, list, kukac ili školjka",
+    "ravnalo",
+    "papir i olovka"
+   ],
+   "k": [
+    "Odaberi predmet. To je tvoj holotip.",
+    "Izmjeri ga na najmanje tri mjesta.",
+    "Nacrtaj ga u mjerilu i označi mjere.",
+    "Napiši tri osobine po kojima se razlikuje od nečeg sličnog.",
+    "Daj mu ime od dvije riječi i objasni što znači.",
+    "Zamoli nekoga da ti bude recenzent: neka pronađe jednu pogrešku ili nejasnoću."
+   ],
+   "p": "Bi li netko tko nije vidio tvoj holotip mogao prepoznati vrstu samo iz opisa?",
+   "u": [
+    [
+     "i",
+     "Latinsko ime"
+    ],
+    [
+     "o",
+     "Što ime znači"
+    ],
+    [
+     "r",
+     "Što je našao recenzent"
+    ]
+   ]
+  }
+ ],
+ "izvori": [
+  [
+   "Nature: Beloved Brontosaurus makes a comeback (2015)",
+   "https://www.nature.com/news/beloved-brontosaurus-makes-a-comeback-1.17257"
+  ]
+ ]
+}

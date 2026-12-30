@@ -1,0 +1,441 @@
+{
+ "izvor": "Reljef: Terrain Tiles na AWS-u (EU-DEM, SRTM, NED, ETOPO1). Obale, jezera i granice: Natural Earth.",
+ "mjesta": [
+  {
+   "id": "istra",
+   "lat": 45.04,
+   "lon": 13.72,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Hrvatska",
+     "g": [
+      12.2,
+      19.6,
+      42.2,
+      46.7
+     ],
+     "m": [
+      [
+       "Zagreb",
+       45.813,
+       15.977,
+       1
+      ],
+      [
+       "Rijeka",
+       45.327,
+       14.442,
+       1
+      ],
+      [
+       "Split",
+       43.508,
+       16.44,
+       1
+      ],
+      [
+       "Osijek",
+       45.555,
+       18.695,
+       1
+      ],
+      [
+       "Pula",
+       44.867,
+       13.85,
+       1
+      ],
+      [
+       "Jadransko more",
+       43.35,
+       14.9,
+       2
+      ],
+      [
+       "Istra",
+       45.24,
+       13.86,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "blizu",
+     "n": "Istra",
+     "g": [
+      13.4,
+      14.45,
+      44.72,
+      45.58
+     ],
+     "dem": 1,
+     "m": [
+      [
+       "Pula",
+       44.8683,
+       13.8481,
+       1
+      ],
+      [
+       "Rovinj",
+       45.0812,
+       13.6387,
+       4
+      ],
+      [
+       "Poreč",
+       45.2269,
+       13.5944,
+       1
+      ],
+      [
+       "Umag",
+       45.4314,
+       13.5239,
+       1
+      ],
+      [
+       "Pazin",
+       45.2406,
+       13.9361,
+       1
+      ],
+      [
+       "Labin",
+       45.095,
+       14.1233,
+       1
+      ],
+      [
+       "Rijeka",
+       45.3271,
+       14.4422,
+       1
+      ],
+      [
+       "Učka, 1401 m",
+       45.2853,
+       14.2025,
+       1
+      ],
+      [
+       "Jadransko more",
+       44.93,
+       13.53,
+       2
+      ],
+      [
+       "Kvarner",
+       45.02,
+       14.27,
+       2
+      ],
+      [
+       "Cres",
+       44.94,
+       14.41,
+       2
+      ],
+      [
+       "Limski zaljev",
+       45.128,
+       13.7,
+       2
+      ]
+     ]
+    }
+   ],
+   "globus": [
+    50.0,
+    50.0,
+    48.64,
+    50.64,
+    196
+   ],
+   "drzava": "Hrvatska",
+   "ime": "Istra",
+   "znati": [
+    "Otisci u vapnencu, crvena zemlja, borovi i boja mora: po tome se prepoznaju istarska nalazišta.",
+    "Brzina se iz otisaka računa formulom kojom se služe i znanstvenici.",
+    "Otisak čuva oblik stopala i korak, ali ne i boju kože. Zato boju ovih dinosaura još nitko ne zna."
+   ]
+  },
+  {
+   "id": "hellcreek",
+   "lat": 47.6,
+   "lon": -106.9,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Sjeverna Amerika",
+     "g": [
+      -120,
+      -92,
+      38.5,
+      53.5
+     ],
+     "drzave1": 1,
+     "m": [
+      [
+       "Montana",
+       46.95,
+       -110.0,
+       3
+      ],
+      [
+       "Kanada",
+       51.6,
+       -107.5,
+       2
+      ],
+      [
+       "Sjedinjene Američke Države",
+       41.6,
+       -104.5,
+       2
+      ],
+      [
+       "Stjenjak",
+       44.1,
+       -113.8,
+       2
+      ]
+     ],
+     "raz": [
+      150,
+      2900,
+      2700
+     ],
+     "rijeke": 4
+    },
+    {
+     "id": "blizu",
+     "n": "Montana",
+     "g": [
+      -108.3,
+      -105.7,
+      46.9,
+      48.2
+     ],
+     "m": [
+      [
+       "Jordan",
+       47.3208,
+       -106.9101,
+       1
+      ],
+      [
+       "Jezero Fort Peck",
+       47.78,
+       -106.95,
+       2
+      ]
+     ],
+     "raz": [
+      620,
+      1050,
+      900
+     ]
+    }
+   ],
+   "globus": [
+    79.5,
+    51.28,
+    20.5,
+    48.72,
+    8237
+   ],
+   "drzava": "Montana, Sjedinjene Američke Države",
+   "ime": "Hell Creek",
+   "znati": [
+    "Ovdje slojevi pijeska i mulja leže ispod tanke granice s iridijem, a u njima su kosti T. rexa, Triceratopsa i Edmontosaurusa.",
+    "Komadići se prate uzbrdo, kost se otkriva kistom i sprema u gips. Tako rade i stručnjaci.",
+    "Pravi T. rex ima više od 300 kostiju. Na stolu ih slažeš u šesnaest većih dijelova."
+   ]
+  },
+  {
+   "id": "cerrejon",
+   "lat": 11.09,
+   "lon": -72.67,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Sjever Južne Amerike",
+     "g": [
+      -83,
+      -64,
+      1.5,
+      14
+     ],
+     "m": [
+      [
+       "Bogotá",
+       4.711,
+       -74.072,
+       1
+      ],
+      [
+       "Kolumbija",
+       6.4,
+       -73.6,
+       3
+      ],
+      [
+       "Venezuela",
+       7.6,
+       -67.2,
+       2
+      ],
+      [
+       "Karipsko more",
+       12.9,
+       -75.8,
+       5
+      ],
+      [
+       "Panama",
+       8.5,
+       -80.6,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "blizu",
+     "n": "Guajira, Kolumbija",
+     "g": [
+      -73.6,
+      -71.9,
+      10.5,
+      11.8
+     ],
+     "m": [
+      [
+       "Riohacha",
+       11.544,
+       -72.907,
+       1
+      ],
+      [
+       "Karipsko more",
+       11.68,
+       -73.2,
+       5
+      ]
+     ],
+     "dem": 1
+    }
+   ],
+   "globus": [
+    77.54,
+    33.95,
+    22.46,
+    66.05,
+    9022
+   ],
+   "drzava": "La Guajira, Kolumbija",
+   "ime": "Cerrejón",
+   "znati": [
+    "Titanoboa je opisana 2009. po kralješcima iz ovog rudnika. Prije toga držali su ih krokodilskima.",
+    "Njezina je duljina izračunata usporedbom s današnjim zmijama, a tako radiš i ti.",
+    "Fosil kože Titanoboe još nije nađen, pa njezin uzorak nitko ne zna."
+   ]
+  },
+  {
+   "id": "more",
+   "lat": 33.7,
+   "lon": -77.3,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Obala Sjeverne Karoline",
+     "g": [
+      -83.5,
+      -71.5,
+      30.5,
+      38.5
+     ],
+     "drzave1": 1,
+     "m": [
+      [
+       "Wilmington",
+       34.226,
+       -77.945,
+       4
+      ],
+      [
+       "Sjeverna Karolina",
+       35.55,
+       -79.6,
+       3
+      ],
+      [
+       "Atlantski ocean",
+       32.4,
+       -73.6,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "blizu",
+     "n": "Zagreb i Medvednica",
+     "g": [
+      15.62,
+      16.32,
+      45.68,
+      46.02
+     ],
+     "m": [
+      [
+       "Zagreb",
+       45.813,
+       15.977,
+       1
+      ],
+      [
+       "Sljeme, 1033 m",
+       45.8992,
+       15.9481,
+       1
+      ],
+      [
+       "Samobor",
+       45.8011,
+       15.711,
+       1
+      ],
+      [
+       "Sava",
+       45.768,
+       16.13,
+       2
+      ]
+     ],
+     "sava": 1,
+     "pin": [
+      45.818,
+      15.835,
+      "Podsused, ovdje je nađen kit"
+     ]
+    }
+   ],
+   "globus": [
+    76.92,
+    43.77,
+    23.08,
+    56.23,
+    7629
+   ],
+   "r": 30,
+   "drzava": "Sjeverna Karolina, SAD, i Zagreb",
+   "ime": "Sjeverna Karolina",
+   "znati": [
+    "Ronioci ispred Sjeverne Karoline nalaze zube megalodona na dubini od oko 30 metara, na više mjesta duž te obale.",
+    "Zagreb je nekoć bio pod morem: kod Podsuseda su nađene kosti kita.",
+    "Cijeli kostur megalodona nikad nije nađen, pa znanstvenici o obliku njegova tijela još raspravljaju."
+   ]
+  }
+ ]
+}

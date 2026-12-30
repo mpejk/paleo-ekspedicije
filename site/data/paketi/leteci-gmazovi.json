@@ -1,0 +1,204 @@
+{
+ "id": "leteci-gmazovi",
+ "naslov": "Leteći gmazovi",
+ "razina": 0,
+ "datum": "2026-12-30",
+ "kratko": "Pterosauri nisu dinosauri, a letjeli su prije ptica. Najveći je imao raspon krila kao mali avion.",
+ "clanak": [
+  {
+   "n": "Krilo na jednom prstu",
+   "t": [
+    "Pterosaurovo krilo držao je jedan jedini prst: četvrti. Kod većine je bio dulji od ostatka ruke, a s njega je do tijela išla čvrsta kožna opna. Ptica leti perjem, šišmiš kožom među četiri prsta, a pterosaur kožom na jednom prstu.",
+    "Kosti su mu bile šuplje, s vrlo tankim stijenkama. Zato je i velika životinja bila lagana, ali zato i rijetko nalazimo cijele kosture: takve se kosti lako zdrobe."
+   ],
+   "pokus": "Raširi ruke i neka ti netko izmjeri raspon. Quetzalcoatlus je imao oko 10 metara. Koliko tvojih raspona stane u njegov? Označi ih kredom na igralištu."
+  },
+  {
+   "n": "Visok kao žirafa?",
+   "t": [
+    "Quetzalcoatlus je živio na kraju krede, u isto vrijeme kad i T. rex. Stajao je na sve četiri noge, a glavu je držao nekoliko metara iznad tla.",
+    "Raspon krila prvo su procijenili na više od 15 metara. Kad su našli više kostiju srodnih vrsta, procjena je pala na 10 do 11 metara. Tako znanost radi: bolji podaci, bolji broj."
+   ]
+  }
+ ],
+ "rijeci": [
+  [
+   "pterosaur",
+   "pterosaur",
+   "TE-ro-sor",
+   "Leteći gmaz, rođak dinosaura.",
+   "život"
+  ],
+  [
+   "raspon krila",
+   "wingspan",
+   "VING-span",
+   "Od vrha jednog do vrha drugog krila.",
+   "život"
+  ],
+  [
+   "opna",
+   "membrane",
+   "MEM-brejn",
+   "Tanka, čvrsta koža. Kod pterosaura je činila krilo.",
+   "život"
+  ],
+  [
+   "šupalj",
+   "hollow",
+   "HO-lou",
+   "Prazan iznutra, kao kosti ptica i pterosaura.",
+   "kosti"
+  ]
+ ],
+ "pitanja": [
+  {
+   "i": "lg1",
+   "k": "prepoznavanje",
+   "r": 1,
+   "m": 1,
+   "da": false,
+   "t": "Pterosauri su bili leteći dinosauri.",
+   "z": "Bili su bliski rođaci dinosaura, ali zasebna skupina. Jedini dinosauri koji danas lete su ptice."
+  },
+  {
+   "i": "lg2",
+   "k": "anatomija",
+   "r": 1,
+   "t": "Što je držalo krilo pterosaura?",
+   "o": [
+    "Jedan jako dug prst",
+    "Pet jednakih prstiju",
+    "Perje"
+   ],
+   "z": "Četvrti je prst kod većine bio dulji od ostatka ruke i zatezao je kožnu opnu."
+  },
+  {
+   "i": "lg3",
+   "k": "zakljucivanje",
+   "r": 2,
+   "t": "Zašto rijetko nalazimo cijele kosture pterosaura?",
+   "o": [
+    "Kosti su im bile šuplje i tanke pa se lako zdrobe",
+    "Bilo ih je vrlo malo",
+    "Nisu imali kosti"
+   ],
+   "z": "Najbolje su sačuvani oni koji su pali u mirnu vodu i brzo ostali zatrpani."
+  },
+  {
+   "i": "lg4",
+   "k": "mjerenje",
+   "r": 2,
+   "t": "Quetzalcoatlus je imao raspon krila oko 10 m. Orao štekavac ima do 2,5 m. Koliko je puta veći?",
+   "o": [
+    "4 puta",
+    "2 puta",
+    "10 puta"
+   ],
+   "z": "10 : 2,5 = 4. A orao je već jedna od najvećih ptica u Hrvatskoj!"
+  },
+  {
+   "i": "lg5",
+   "k": "zakljucivanje",
+   "r": 3,
+   "t": "Procjena raspona Quetzalcoatlusa pala je s više od 15 na 10 do 11 metara. Što to govori o znanosti?",
+   "o": [
+    "Broj se popravlja kad stignu bolji podaci",
+    "Znanstvenici su prvi put lagali",
+    "Životinja se smanjila"
+   ],
+   "z": "Prvi su znanstvenici imali samo nekoliko kostiju krila. Danas se mogu usporediti s cjelovitijim rođacima."
+  },
+  {
+   "i": "lg6",
+   "k": "tragovi",
+   "r": 2,
+   "t": "Nađeni su fosilni tragovi pterosaura s otiscima i ruku i nogu. Što iz toga zaključujemo?",
+   "o": [
+    "Na tlu su hodali na sve četiri",
+    "Nikad nisu sletjeli",
+    "Hodali su na repu"
+   ],
+   "z": "Sklopljena krila su im bila prednje noge. Letjeli su, ali su dobro i hodali."
+  },
+  {
+   "i": "lg7",
+   "k": "slojevi",
+   "r": 2,
+   "red": 1,
+   "t": "Tko je prvi poletio? Poredaj od najstarijeg.",
+   "o": [
+    "Kukci",
+    "Pterosauri",
+    "Ptice",
+    "Šišmiši"
+   ],
+   "z": "Kukci lete više od 300 milijuna godina, pterosauri od trijasa, ptice od jure, a šišmiši tek nakon izumiranja velikih dinosaura."
+  }
+ ],
+ "teme": [
+  {
+   "id": "pterosauri",
+   "t": "Kako su letjeli pterosauri?",
+   "r": "pteros quetzal leteć letje kril opn",
+   "m": [
+    "Što misliš, od čega im je bilo krilo?",
+    [
+     "Od kože",
+     "Od perja"
+    ],
+    [
+     "Tako je, od kože.",
+     "Od perja su krila kod ptica. Pterosaur je imao kožu."
+    ]
+   ],
+   "o": [
+    "Krilo je bilo od čvrste kožne opne koju je držao jedan jako dug prst. Kosti su bile šuplje pa je tijelo bilo lagano.",
+    "Najveći su bili Quetzalcoatlus i njegovi rođaci, s rasponom od 10 do 11 metara. Mnogi znanstvenici misle da su se s tla odgurnuli rukama, na kojima su imali najjače mišiće."
+   ],
+   "v": [
+    "#atlas-pterosaur",
+    "Otvori pterosaura u atlasu"
+   ]
+  }
+ ],
+ "zadaci": [
+  {
+   "id": "krilo",
+   "n": "Raspon krila na igralištu",
+   "en": "wingspan",
+   "v": "mjerenje",
+   "vr": "30 min",
+   "pr": [
+    "metar",
+    "kreda",
+    "netko tko pomaže"
+   ],
+   "k": [
+    "Raširi ruke. Neka ti netko izmjeri raspon od prsta do prsta.",
+    "Kredom označi raspon golubice: oko 70 cm.",
+    "Označi raspon orla štekavca: do 2,5 m.",
+    "Na kraju označi 10 metara za Quetzalcoatlusa.",
+    "Prošetaj duž cijelog krila i broji korake."
+   ],
+   "p": "Koliko ljudi mora stati jedan do drugoga raširenih ruku da pokriju njegovo krilo?",
+   "u": [
+    [
+     "m",
+     "Moj raspon ruku",
+     "cm"
+    ],
+    [
+     "n",
+     "Koliko mojih raspona stane u 10 m?"
+    ]
+   ]
+  }
+ ],
+ "izvori": [
+  [
+   "UC Berkeley: Fleshing out the bones of Quetzalcoatlus",
+   "https://news.berkeley.edu/2021/12/07/fleshing-out-the-bones-of-quetzalcoatlus-earths-largest-flier-ever"
+  ]
+ ]
+}

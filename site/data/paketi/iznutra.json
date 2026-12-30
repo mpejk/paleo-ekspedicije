@@ -1,0 +1,191 @@
+{
+ "id": "iznutra",
+ "naslov": "Dinosaur iznutra",
+ "razina": 4,
+ "datum": "2026-12-30",
+ "kratko": "Kosti imaju godove kao drveće. Istraživanje iz 2026. pokazalo je da je T. rex rastao gotovo četrdeset godina.",
+ "clanak": [
+  {
+   "n": "Godovi u kosti",
+   "t": [
+    "Kad kost prerežemo i izbrusimo tanje od papira, pod mikroskopom vidimo crte. Životinja je zimi rasla sporije i ostavila crtu, kao drvo god. Brojenjem crta doznajemo koliko je bila stara.",
+    "Velike kosti iznutra se s vremenom preoblikuju, pa rane crte nestanu. Zato znanstvenici usporede više životinja različite dobi i slože ih u jedan niz."
+   ],
+   "pokus": "Pronađi panj ili odrezanu granu i izbroji godove. Jesu li svi jednako široki? Uska crta znači tešku godinu."
+  },
+  {
+   "n": "T. rex je odrastao sporo",
+   "t": [
+    "Dugo se mislilo da je T. rex narastao za otprilike 25 godina. U siječnju 2026. objavljeno je istraživanje 17 kostura, a predvodila ga je Holly Woodward. Pod posebnim svjetlom vidjele su se crte koje su prije bile skrivene.",
+    "Rezultat: punu veličinu dostizao je tek između 35. i 40. godine. Mladi tiranosauri tako su godinama lovili drukčiji plijen od odraslih."
+   ]
+  }
+ ],
+ "rijeci": [
+  [
+   "tkivo",
+   "tissue",
+   "TI-šu",
+   "Građa od koje je sastavljeno tijelo.",
+   "kosti"
+  ],
+  [
+   "presjek",
+   "cross section",
+   "kros SEK-šn",
+   "Ono što vidiš kad nešto prerežeš.",
+   "znanost"
+  ],
+  [
+   "mikroskop",
+   "microscope",
+   "MAJ-kro-skoup",
+   "Uređaj koji povećava sitne stvari.",
+   "znanost"
+  ],
+  [
+   "rast",
+   "growth",
+   "grout",
+   "Povećavanje tijela s godinama.",
+   "život"
+  ]
+ ],
+ "pitanja": [
+  {
+   "i": "in1",
+   "k": "anatomija",
+   "r": 2,
+   "t": "Što nam govore crte u presjeku kosti?",
+   "o": [
+    "Koliko je životinja bila stara",
+    "Koje je boje bila",
+    "Koliko je brzo trčala"
+   ],
+   "z": "Svake godine rast uspori i ostane crta, slično kao god u drvetu."
+  },
+  {
+   "i": "in2",
+   "k": "zakljucivanje",
+   "r": 3,
+   "t": "Kako je istraživanje iz 2026. promijenilo sliku o rastu T. rexa?",
+   "o": [
+    "Rastao je dulje, do između 35. i 40. godine",
+    "Narastao je za jednu godinu",
+    "Prestao je rasti s pet godina"
+   ],
+   "z": "Posebno svjetlo otkrilo je crte koje prije nisu bile izbrojene."
+  },
+  {
+   "i": "in3",
+   "k": "zakljucivanje",
+   "r": 3,
+   "t": "Razmaci između crta prema rubu kosti sve su manji. Što se događalo?",
+   "o": [
+    "Životinja je rasla sve sporije jer je odrasla",
+    "Životinja je bila sve gladnija svaki dan",
+    "Kost se topila"
+   ],
+   "z": "Uski razmaci na rubu znak su da je životinja bila blizu pune veličine."
+  },
+  {
+   "i": "in4",
+   "k": "mjerenje",
+   "r": 3,
+   "t": "T. rex od 8000 kg narastao je za 40 godina. Koliko je u prosjeku dobivao na godinu?",
+   "o": [
+    "200 kg",
+    "20 kg",
+    "2000 kg"
+   ],
+   "z": "8000 : 40 = 200 kg. U stvarnosti je u nekim godinama rastao mnogo brže, a u drugima sporije."
+  },
+  {
+   "i": "in5",
+   "k": "anatomija",
+   "r": 3,
+   "t": "Zašto se broj godina ne može uvijek pročitati iz jedne kosti?",
+   "o": [
+    "Najranije crte s vremenom nestanu",
+    "Kosti nemaju crta",
+    "Crte se vide samo ljeti"
+   ],
+   "z": "Kost se cijeli život iznutra obnavlja. Presjek noge T. rexa čuva samo zadnjih 10 do 20 godina."
+  }
+ ],
+ "teme": [
+  {
+   "id": "rast-kostiju",
+   "t": "Kako znamo koliko je T. rex bio star?",
+   "r": "star starost godin god rast narast mikroskop presjek",
+   "m": [
+    "Što bi ti pogledao da doznaš starost drveta?",
+    [
+     "Godove",
+     "Visinu"
+    ],
+    [
+     "Točno! S kostima je isto.",
+     "Visina vara. Godovi u presjeku ne varaju."
+    ]
+   ],
+   "o": [
+    "U presjeku kosti vide se crte rasta, po jedna za svaku godinu.",
+    "Istraživanje iz 2026. pokazalo je da je T. rex punu veličinu dostizao tek između 35. i 40. godine."
+   ],
+   "v": [
+    "#novo-iznutra",
+    "Pročitaj cijelu priču"
+   ]
+  }
+ ],
+ "istrazivanja": [
+  {
+   "id": "godovi",
+   "razina": 4,
+   "n": "Dnevnik jednog drveta",
+   "en": "tree rings",
+   "v": "slojevi",
+   "vr": "45 min",
+   "q": "Pamti li drvo dobre i loše godine? Izmjeri širinu godova.",
+   "h": [
+    "Mladi su godovi širi, a stariji uži",
+    "Svi su godovi jednaki",
+    "Godovi su čas uski, čas široki, bez reda"
+   ],
+   "pr": [
+    "panj, trupac ili kolut drva",
+    "ravnalo s milimetrima",
+    "pribadače ili olovka"
+   ],
+   "k": [
+    "Pronađi središte. Od njega olovkom povuci ravnu crtu do kore.",
+    "Broji godove od sredine prema van. Prvi je broj 1.",
+    "Za svaki god izmjeri širinu u milimetrima.",
+    "Ako su godovi vrlo uski, izmjeri pet zajedno i podijeli s pet."
+   ],
+   "vrsta": "vrijeme",
+   "x": [
+    "God po redu",
+    ""
+   ],
+   "y": [
+    "Širina goda",
+    "mm"
+   ],
+   "min": 10,
+   "z": "Najuži god ima {min} mm, a najširi {max} mm. S godinama širina {smjer}. Na isti način paleontolozi čitaju crte u kosti T. rexa.",
+   "p": "Možeš li izračunati koje je godine nastao najuži god?",
+   "veza": [
+    "#novo-iznutra",
+    "Pročitaj o godovima u kostima"
+   ]
+  }
+ ],
+ "izvori": [
+  [
+   "Woodward i sur. (2026): Prolonged growth in the Tyrannosaurus rex species complex. PeerJ 14",
+   "https://news.okstate.edu/articles/health-sciences/2026/new-study-reveals-t-rex-didnt-reach-full-size-until-40-osu-chs-paleontology-holly-woodward.html"
+  ]
+ ]
+}
