@@ -25,6 +25,9 @@ export class Dnevnik2 extends DurableObject {
   }
 }
 
+// staro spremište: više ga ništa ne čita, briše se u sljedećem koraku
+export class Dnevnik extends DurableObject {}
+
 export default {
   async fetch(req, env) {
     const o = req.headers.get('Origin') || '', smije = (env.STRANICE || '').split(',').map(x => x.trim()).includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);

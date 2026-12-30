@@ -7,8 +7,8 @@
   "durable_objects": { "bindings": [{ "name": "DNEVNICI", "class_name": "Dnevnik2" }] },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["Dnevnik"] },
-    // početak ispočetka: svi stari dnevnici trajno su obrisani
-    { "tag": "v2", "new_sqlite_classes": ["Dnevnik2"], "deleted_classes": ["Dnevnik"] }
+    // početak ispočetka: novo, prazno spremište
+    { "tag": "v2", "new_sqlite_classes": ["Dnevnik2"] }
   ],
   "vars": { "STRANICE": "https://mpejk.github.io" },
   "observability": { "enabled": false }
