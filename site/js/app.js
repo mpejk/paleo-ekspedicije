@@ -29,9 +29,9 @@ const dodir=()=>matchMedia('(pointer:coarse)').matches;addEventListener('click',
 export const idi=u=>{if(u.startsWith('#teren')&&dodir())zaslon.udji();if(location.hash===u)ruta();else location.hash=u;};
 let trenutni=null,svijet=null,red=0;const str=document.getElementById('str'),igra=document.getElementById('igra');
 const nav=document.querySelector('.vrh nav');for(const[r,n,i]of NAV)nav.append(h('a',{href:put(r),'data-r':r},svg(IK[i],{viewBox:'0 0 24 24',class:'ik','aria-hidden':'true'}),n));
-const POD={pocetna:'pocetna',lab:'lab',atlas:'atlas',karte:'karte',kviz:'kviz',dnevnik:'dnevnik',iskra:'iskra',rjecnik:'ostalo',zadaci:'ostalo',novo:'ostalo',istrazivanja:'istrazivanja',roditelji:'ostalo',izgled:'pocetna',putovnica:'putovnica',kalendar:'kalendar',cudno:'cudno',igraci:'igraci'};
+const POD={pocetna:'pocetna',lab:'lab',atlas:'atlas',karte:'karte',kviz:'kviz',dnevnik:'dnevnik',iskra:'iskra',rjecnik:'ostalo',zadaci:'ostalo',novo:'ostalo',istrazivanja:'istrazivanja',roditelji:'ostalo',podijeli:'ostalo',izgled:'pocetna',putovnica:'putovnica',kalendar:'kalendar',cudno:'cudno',igraci:'igraci'};
 const FUN={igraci:'igraciStr'};
-const RODITELJ={cudno:'dnevnik',putovnica:'dnevnik',kalendar:'pocetna',rjecnik:'atlas',zadaci:'dnevnik',novo:'pocetna',istrazivanja:'dnevnik',izgled:'pocetna'};
+const RODITELJ={cudno:'dnevnik',putovnica:'dnevnik',kalendar:'pocetna',rjecnik:'atlas',zadaci:'dnevnik',novo:'pocetna',istrazivanja:'dnevnik',izgled:'pocetna',podijeli:'pocetna'};
 /** tko igra: slika i ime u zaglavlju, i znak je li sve spremljeno */
 export function igracGore(){const a=document.querySelector('.igrac-g'),p=igraci.akt;a.hidden=!p&&!igraci.bezImena;a.querySelector('img').src=`img/lice/${p?.ziv||'trex'}.webp`;a.querySelector('span').textContent=p?.ime||'Tko igra?';a.dataset.st=p&&oblak.radi?oblak.stanje||'ceka':'';a.setAttribute('aria-label',p?`Igra ${p.ime}. Promijeni igrača`:'Tko igra?');}
 export function osvjeziIme(){document.querySelector('.vrh .ime').textContent=st.d.lab||'Paleo Ekspedicije';}
