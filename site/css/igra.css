@@ -130,3 +130,6 @@ html.u-igri.klizi,html.u-igri.klizi body{overflow:visible;overscroll-behavior:au
 .foto canvas{touch-action:none}
 .pol-t .uz{color:var(--tinta)}
 @media(orientation:portrait){.foto-z{gap:9px}}
+.hud:has(.polaroid) .oprez,.hud:has(.slavlje) .oprez{visibility:hidden}
+@media(orientation:portrait){.okvir-z{bottom:auto;top:-22px}}
+@media(max-height:520px){.polaroid .red{flex-wrap:nowrap}.polaroid .gumb{padding:0 18px}}

@@ -77,7 +77,7 @@ export class Puzavac extends Osnova{  // kornjača, krokodil
 }
 const VRSTE={trex:[Dvonozac,{scale:2.6,bump:.9,cell:.9}],teropod:[Dvonozac,{scale:6,bump:.8,cell:.9}],sauropod:[Cetveronozac,{scale:1.8,bump:1,cell:.6}],triceratops:[Cetveronozac,{scale:2.2,bump:1,cell:.75}],edmontosaurus:[Cetveronozac,{scale:3,bump:.9,cell:.85}],titanoboa:[Zmija,{scale:4.2,bump:.55,cell:1}],megalodon:[Plivac,{scale:.9,bump:.3,cell:0}],kit:[Plivac,{scale:1.6,bump:.2,cell:0},{kit:true}],kornjaca:[Puzavac,{scale:6,bump:.7,cell:.6}],krokodil:[Puzavac,{scale:9,bump:.8,cell:1}],pterosaur:[Letac,{scale:8,bump:.4,cell:0}]};
 export const vrste=Object.keys(VRSTE);
-export async function stvori(ime,o={}){const[C,m,x]=VRSTE[ime];const z=new C(await bice3D(ime,skinMat(m)),{...x,...o});z.ime=ime;return z;}
+export async function stvori(ime,o={}){const[C,m,x]=VRSTE[ime];const z=new C(await bice3D(ime,skinMat({...m,prozor:ime!=='pas'})),{...x,...o});z.ime=ime;return z;}
 /** jednostavno lutanje unutar kruga */
 export class Lutanje{
   constructor(z,{cx=0,cz=0,r=20,v=1,pauza=[3,9],moze=null,rnd=Math.random}={}){Object.assign(this,{z,cx,cz,r,vb:v,pauza,moze,rnd});this.c=null;this.p=0;this.v=0;}

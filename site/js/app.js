@@ -1,4 +1,5 @@
 // Okvir stranice: izbornik, usmjeravanje, sučelje prema 3D svijetu.
+import {viska} from './snimke.js';
 import {Stanje,slike} from './stanje.js';
 import {igraci} from './igraci.js';
 import {oblak} from './oblak.js';
@@ -17,7 +18,7 @@ export const app={st,kvaliteta:st.d.kvaliteta||1.75,
   kratica(){const L=(st.d.lab||'Paleo Ekspedicije').split(/\s+/).map(x=>/^\d+$/.test(x)?x:x[0]).join('').toUpperCase().slice(0,4);return L||'PE';},
   nalaz(id){if(st.d.nalazi.some(n=>n.id===id))return null;st.d.nalazi.push({id,kad:Date.now(),br:st.d.nalazi.length+1});st.spremi();const n=NALAZI[id];return n?{naziv:n.naziv,lat:n.lat,en:n.en}:{naziv:id,lat:''};},
   znacka(id,tiho){if(!st.d.znacke.includes(id)){st.d.znacke.push(id);st.spremi();if(!tiho)setTimeout(()=>{zvuk.nalaz();poruka(`Značka: ${ZNACKE[id]?.[0]||id}. ${ZNACKE[id]?.[1]}.`,5200);},2600);}},
-  async foto(url,m){let t=Date.now();while(st.d.zapisi.some(z=>z.id==='f'+t))t++;const id='f'+t;await slike.stavi(id,url);st.d.zapisi.push({id,tip:'foto',kad:Date.now(),...m});st.spremi();},
+  async foto(url,m){let t=Date.now();while(st.d.zapisi.some(z=>z.id==='f'+t))t++;const id='f'+t;await slike.stavi(id,url);st.d.zapisi.push({id,tip:'foto',kad:Date.now(),...m});if(m.vrsta){const V=viska(st.d,m.vrsta,id);for(const z of V){st.obrisan(z.id);slike.brisi(z.id);}if(V.length)st.d.zapisi=st.d.zapisi.filter(z=>!V.includes(z));}st.spremi();},
   oblakKreni(){oblak.pokreni().catch(e=>console.warn(e));},
   gumbFoto(w,fn){const b=h('button.gumb-foto',{type:'button','aria-label':'Fotografiraj'},ikona('foto'));b.onclick=()=>{if(!w.zauzet)fn();};w.q('.akcije').append(b);return b;},
   /** poslije spajanja s drugim uređajem ponovno nacrtaj stranicu, ali nikad usred igre, pisanja ili kviza */

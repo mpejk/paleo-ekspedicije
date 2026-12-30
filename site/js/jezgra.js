@@ -52,9 +52,11 @@ export function patch(m,{vert='',vertPars='',frag='',fragPars='',color='',rough=
 }
 const std=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});
 /** koža životinja i kosti: hrapavost iz alfe boje, ljuske iz šuma u mirnom položaju */
-export function skinMat({scale=1,bump=.6,cell=1,spec=1,env=.7}={}){
+/** što stane između kamere i igrača, na tom mjestu postane prozirno (sitna mreža) */
+const PROZOR=(a,b)=>`if(uLik.w>.5){vec3 lk=uLik.xyz-cameraPosition;float ll=length(lk);lk/=ll;float lt=dot(vWPos-cameraPosition,lk);if(lt<ll-.5){float lr=length(vWPos-cameraPosition-lk*max(lt,0.));if(smoothstep(${a.toFixed(2)},${b.toFixed(2)},lr)<.08+.9*fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584)))))discard;}}`;
+export function skinMat({scale=1,bump=.6,cell=1,spec=1,env=.7,prozor=false}={}){
   const u=scale.toFixed(3),b=bump.toFixed(3),c=cell.toFixed(2);
-  return patch(std({envMapIntensity:env}),{key:'koza',fragPars:`float hK(vec4 a){return mix(a.g,smoothstep(0.,.55,a.b),${c});}`,rough:'roughnessFactor=clamp(vColor.a,.05,1.);',
+  return patch(std({envMapIntensity:env}),{key:'koza',color:prozor?PROZOR(.5,1.25):'',fragPars:`uniform vec4 uLik;float hK(vec4 a){return mix(a.g,smoothstep(0.,.55,a.b),${c});}`,rough:'roughnessFactor=clamp(vColor.a,.05,1.);',
     normal:`{vec3 q=vRest*${u};vec3 w=abs(normalize(cross(dFdx(vRest),dFdy(vRest))));w=pow(w,vec3(4.));w/=w.x+w.y+w.z;vec3 dx=dFdx(q),dy=dFdy(q);float hh=hK(tri3(q,w));normal=bumpD(normal,-vViewPosition,hh,hK(tri3(q+dx,w)),hK(tri3(q+dy,w)),${b}*.05*smoothstep(.12,.4,vColor.a));diffuseColor.rgb*=mix(1.,.72+.42*hh,${(Math.min(1,bump)).toFixed(2)}*smoothstep(.12,.4,vColor.a));}`});
 }
 export const stoneMat=()=>patch(std({envMapIntensity:.5}),{key:'kamen',rough:'roughnessFactor=.92;',normal:`{vec3 q=vWPos*.35;vec3 w=pow(abs(normalize(cross(dFdx(vWPos),dFdy(vWPos)))),vec3(4.));w/=w.x+w.y+w.z;vec4 a=tri3(q,w),ax=tri3(q+dFdx(q),w),ay=tri3(q+dFdy(q),w);normal=bumpD(normal,-vViewPosition,a.r+a.g*.6,ax.r+ax.g*.6,ay.r+ay.g*.6,.09);diffuseColor.rgb*=.72+.55*a.r;}`});
@@ -63,7 +65,7 @@ export function plantMat({amp=.12,trans=.55,water=false}={}){
   return patch(std({side:THREE.DoubleSide,roughness:.85,envMapIntensity:.45}),{key:'bilje',noFlip:true,
     vert:`{vSway=color.a;\n#ifdef USE_INSTANCING\nvec3 ip=vec3(instanceMatrix[3]);\n#else\nvec3 ip=vec3(0.);\n#endif\nfloat ph=uTime*${water?'.9':'1.7'}+ip.x*.35+ip.z*.27;float gu=.55+.45*sin(uTime*.37+ip.x*.05);transformed.x+=(sin(ph)+.35*sin(ph*2.7+position.y*3.))*color.a*${amp.toFixed(3)}*gu*uWind;transformed.z+=(cos(ph*.83)+.3*sin(ph*3.1+position.x*4.))*color.a*${(amp*.8).toFixed(3)}*gu*uWind;}`,
     /* grane i debla između kamere i lika postanu prozirni, da se lik uvijek vidi */
-    fragPars:'uniform vec4 uLik;',color:`if(uLik.w>.5){vec3 lk=uLik.xyz-cameraPosition;float ll=length(lk);lk/=ll;float lt=dot(vWPos-cameraPosition,lk);if(lt<ll-.5){float lr=length(vWPos-cameraPosition-lk*max(lt,0.));if(smoothstep(.45,1.5,lr)<.08+.9*fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584)))))discard;}}diffuseColor.rgb*=.86+.3*texture2D(uNoise,vWPos.xz*.013).a;`,
+    fragPars:'uniform vec4 uLik;',color:`${PROZOR(.45,1.5)}`+`diffuseColor.rgb*=.86+.3*texture2D(uNoise,vWPos.xz*.013).a;`,
     emissive:`{vec3 vD=normalize(vWPos-cameraPosition);float tr=pow(max(dot(vD,uSunDir),0.),3.)*${trans.toFixed(2)}*smoothstep(.05,.5,vSway);totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*tr;}`});
 }
 

@@ -19,7 +19,12 @@ export const VRSTE_SNIMKI=Object.keys(TREN);
 export const ocj=z=>z.oc??1;
 /** najbolja snimka neke vrste (kod iste ocjene novija) */
 export const najbolja=(d,id)=>(d.zapisi||[]).filter(z=>z.tip==='foto'&&z.vrsta===id).sort((a,b)=>ocj(b)-ocj(a)||b.kad-a.kad)[0]||null;
+/** dnevnik čuva deset najboljih snimki svake vrste: vraća one koje su viška (najslabije pa najstarije; savršene ostaju do dvadeset) */
+export const NAJ_VRSTE=10;
+export function viska(d,vrsta,nova){const L=(d.zapisi||[]).filter(z=>z.tip==='foto'&&z.vrsta===vrsta&&z.id!==nova).sort((a,b)=>ocj(a)-ocj(b)||a.kad-b.kad),V=[];while(L.length+1>NAJ_VRSTE&&L.length&&(ocj(L[0])<3||L.length+1>2*NAJ_VRSTE))V.push(L.shift());return V;}
 export const savrsene=d=>VRSTE_SNIMKI.filter(id=>ocj(najbolja(d,id)||{oc:0})===3).length;
 /** sljedeća vrsta kojoj nedostaje savršena snimka: ona kojoj fali najmanje */
 export const zaBolju=d=>VRSTE_SNIMKI.map(id=>[id,najbolja(d,id)]).filter(([,z])=>z&&ocj(z)<3).sort((a,b)=>ocj(b[1])-ocj(a[1]))[0]?.[0]||null;
+/** svijet u kojem vrsta živi: po tri u svakom */
+export const svijetVrste=id=>['istra','hellcreek','cerrejon','more'][VRSTE_SNIMKI.indexOf(id)/3|0];
 export const imeVrste=id=>NALAZI[id]?.naziv||id;
