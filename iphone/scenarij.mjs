@@ -1,6 +1,4 @@
-export default async({otvori,otvoriUrl,slika,cekaj,log})=>{
-for(const v of['a','b']){otvoriUrl(`http://localhost:8124/${v}.html?`+v);await cekaj(4500);slika(v);}
-otvoriUrl('http://localhost:8124/igra.html');await cekaj(16000);slika('igra');await cekaj(6000);slika('igra2');
-const w=await otvori();if(!w){log('bez webdrivera');return;}log('sesija',w.id);
-for(const v of['a','b']){await w.url(`http://localhost:8124/${v}.html`);await cekaj(2500);await w.prst([[200,500],[200,420],[200,300],[200,150]],60).catch(e=>log('prst',e.message));await cekaj(1200);slika(v+'-povuk');log(v,await w.js("()=>document.querySelector('p').textContent"));}
-await w.kraj();};
+export default async({otvori,otvoriUrl,slika,cekaj,log,sh})=>{
+otvoriUrl('http://localhost:8124/igra.html');for(const[t,n]of[[35000,'igra-potez'],[30000,'igra-1'],[25000,'igra-2']]){await cekaj(t);slika(n);}
+/* vodoravno, ako simulator dopušta tipkovnicu */
+log('simulator',sh('open -a Simulator; sleep 6; osascript -e \'tell application "Simulator" to activate\' -e \'delay 1\' -e \'tell application "System Events" to keystroke (character id 28) using command down\' 2>&1').slice(0,300));log('rotacija',sh('osascript -e \'tell application "System Events" to key code 124 using command down\' 2>&1').slice(0,300));await cekaj(15000);slika('polozeno');await cekaj(8000);slika('polozeno-2');};

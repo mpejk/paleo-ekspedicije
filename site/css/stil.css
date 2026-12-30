@@ -218,3 +218,6 @@ dialog>input[type=text]{min-height:52px;font-weight:700;margin:0 0 18px}
 .ziv-s{margin:12px 0 18px;color:#cfe0df;font-size:16px}.igr-nasao{display:flex;align-items:center;gap:16px}.igr-nasao b{display:block;font-size:20px}.igr-nasao .lice{width:72px;height:72px;margin:0}
 .dolazak .igr-f p{font-size:17px;margin:0 0 10px}.dolazak .igr-f .ziv-s{margin:10px 0 16px}
 .nema-sl{aspect-ratio:3/2;display:grid;place-content:center;justify-items:center;gap:8px;padding:16px;text-align:center;background:var(--dim);color:#54696d;font-size:15px}
+
+dialog .fali{margin:4px 0 14px;font-weight:700;color:#a33a18}dialog .poruka{position:fixed}
+dialog{overscroll-behavior:contain}
