@@ -1,0 +1,51 @@
+iOS-26-4 iPhone 17 Pro
+iOS-26-4 iPhone 17 Pro Max
+iOS-26-4 iPhone 17e
+iOS-26-4 iPhone Air
+iOS-26-4 iPhone 17
+iOS-26-4 iPad Pro 13-inch (M5)
+iOS-26-4 iPad Pro 11-inch (M5)
+iOS-26-4 iPad mini (A17 Pro)
+iOS-26-4 iPad Air 13-inch (M4)
+iOS-26-4 iPad Air 11-inch (M4)
+iOS-26-4 iPad (A16)
+iOS-26-5 iPhone 17 Pro
+iOS-26-5 iPhone 17 Pro Max
+iOS-26-5 iPhone 17e
+iOS-26-5 iPhone Air
+iOS-26-5 iPhone 17
+iOS-26-5 iPad Pro 13-inch (M5)
+iOS-26-5 iPad Pro 11-inch (M5)
+iOS-26-5 iPad mini (A17 Pro)
+iOS-26-5 iPad Air 13-inch (M4)
+iOS-26-5 iPad Air 11-inch (M4)
+iOS-26-5 iPad (A16)
+iOS-26-2 iPhone 17 Pro
+iOS-26-2 iPhone 17 Pro Max
+iOS-26-2 iPhone Air
+iOS-26-2 iPhone 17
+iOS-26-2 iPhone 16e
+iOS-26-2 iPad Pro 13-inch (M5)
+iOS-26-2 iPad Pro 11-inch (M5)
+iOS-26-2 iPad mini (A17 Pro)
+iOS-26-2 iPad (A16)
+iOS-26-2 iPad Air 13-inch (M3)
+iOS-26-2 iPad Air 11-inch (M3)
+UREĐAJ iOS-26-5 iPhone 17
+
+ing on System App
+
+[2026-12-30 14:11:40 +0000] Status=4, isTerminal=NO, Elapsed=01:45.
+	Waiting on System App
+
+[2026-12-30 14:11:47 +0000] Status=4294967295, isTerminal=YES, Elapsed=01:52.
+	Finished
+
+
+PAD Error: session not created: Could not create a session: The session timed out while connecting to a Safari instance. The following asynchronous operation timed out: Finding or launching a compatible remote Safari and waiting for its RWIApplication to appear.
+    at wd (file:///Users/runner/work/paleo-ekspedicije/paleo-ekspedicije/iphone/vozi.mjs:8:244)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async otvori (file:///Users/runner/work/paleo-ekspedicije/paleo-ekspedicije/iphone/vozi.mjs:9:39)
+    at async Module.default (file:///Users/runner/work/paleo-ekspedicije/paleo-ekspedicije/iphone/scenarij.mjs:1:58)
+    at async file:///Users/runner/work/paleo-ekspedicije/paleo-ekspedicije/iphone/vozi.mjs:11:45
+rez/iphone-00-pad.png o: /Users/runner/work/paleo-ekspedicije/paleo-ekspedicije/rez/iphone-00-pad.png
