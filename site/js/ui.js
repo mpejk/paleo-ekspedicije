@@ -17,9 +17,10 @@ export const slicica=(id,alt='')=>{if(id==='otisak'){const s=svg('<path fill="#a
 export const slusaj=(t,l='hr-HR',txt='Poslušaj')=>{const b=h('button.slusaj',{type:'button',onclick:()=>zvuk.reci(t,l)},ikona('zvuk'),txt);return b;};
 /** odlomak koji prvo pokaže samo početak; ostatak se otvori dodirom */
 export function vise(t,n=1){const R=(Array.isArray(t)?t.join(' '):String(t||'')).replace(/([.!?”])\s+(?=[A-ZČĆŽŠĐ„])/g,'$1\u0001').split('\u0001'),p=h('p',R.slice(0,n).join(' ')),ost=R.slice(n).join(' ');if(ost.length<12){if(ost)p.append(' '+ost);return p;}const b=h('button.vise',{type:'button','aria-expanded':'false',onclick:()=>{b.replaceWith(ost);}},'Više');p.append(' ',b);return p;}
-let _p;export function poruka(t,ms=3600){_p?.remove();const e=_p=h('div.poruka',{role:'status'},t);document.body.append(e);setTimeout(()=>e.remove(),ms);}
+let _p;export function poruka(t,ms=3600){_p?.remove();const e=_p=h('div.poruka',{role:'status'},t);(document.querySelector('dialog[open]')||document.body).append(e);setTimeout(()=>e.remove(),ms);}
 /** dijalog; vraća redni broj gumba ili -1 */
-export function dijalog(naslov,tekst,gumbi=['U redu']){return new Promise(res=>{const d=h('dialog',h('h2',naslov),...(Array.isArray(tekst)?tekst:[h('p',tekst)]),h('div.red',gumbi.map((g,i)=>h('button.gumb'+(i===gumbi.length-1?'.glavni':''),{type:'button',onclick:()=>{d._r=i;d.close();}},g))));d._r=-1;d.addEventListener('close',()=>{d.remove();res(d._r);});document.body.append(d);d.showModal();});}
+/** provjeri(i) može vratiti poruku: tada prozor ostaje otvoren i ništa upisano ne nestaje */
+export function dijalog(naslov,tekst,gumbi=['U redu'],provjeri=null){return new Promise(res=>{let fali=null;const d=h('dialog',h('h2',naslov),...(Array.isArray(tekst)?tekst:[h('p',tekst)]),h('div.red',gumbi.map((g,i)=>h('button.gumb'+(i===gumbi.length-1?'.glavni':''),{type:'button',onclick:()=>{const m=provjeri?.(i);if(m){if(!fali)d.lastChild.before(fali=h('p.fali',{role:'alert'}));fali.textContent=m;fali.scrollIntoView?.({block:'nearest'});return;}d._r=i;d.close();}},g))));d._r=-1;d.addEventListener('close',()=>{d.remove();res(d._r);});document.body.append(d);d.showModal();});}
 export const br=(x,d=0)=>Number(x).toLocaleString('hr-HR',{minimumFractionDigits:d,maximumFractionDigits:d});
 export const datum=t=>new Date(t).toLocaleDateString('hr-HR',{day:'numeric',month:'long',year:'numeric'});
 /** hrvatski oblik uz broj: 1 otisak, 2 otiska, 5 otisaka */
