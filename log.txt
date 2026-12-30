@@ -1,0 +1,176 @@
+iOS-18-6 iPhone 16 Pro
+iOS-18-6 iPhone 16 Pro Max
+iOS-18-6 iPhone 16e
+iOS-18-6 iPhone 16
+iOS-18-6 iPhone 16 Plus
+iOS-18-6 iPhone SE (3rd generation)
+iOS-18-6 iPad Pro 11-inch (M4)
+iOS-18-6 iPad Pro 13-inch (M4)
+iOS-18-6 iPad Air 13-inch (M3)
+iOS-18-6 iPad Air 11-inch (M3)
+iOS-18-6 iPad Air 11-inch (M2)
+iOS-18-6 iPad Air 13-inch (M2)
+iOS-18-6 iPad mini (A17 Pro)
+iOS-18-6 iPad (A16)
+iOS-18-6 iPad (10th generation)
+iOS-26-1 iPhone 17 Pro
+iOS-26-1 iPhone 17 Pro Max
+iOS-26-1 iPhone Air
+iOS-26-1 iPhone 17
+iOS-26-1 iPhone 16 Pro
+iOS-26-1 iPhone 16 Pro Max
+iOS-26-1 iPhone 16e
+iOS-26-1 iPhone 16
+iOS-26-1 iPhone 16 Plus
+iOS-26-1 iPhone SE (3rd generation)
+iOS-26-1 iPad Pro 13-inch (M5)
+iOS-26-1 iPad Pro 11-inch (M5)
+iOS-26-1 iPad Pro 11-inch (M4)
+iOS-26-1 iPad Pro 13-inch (M4)
+iOS-26-1 iPad mini (A17 Pro)
+iOS-26-1 iPad (A16)
+iOS-26-1 iPad Air 13-inch (M3)
+iOS-26-1 iPad Air 11-inch (M3)
+iOS-26-1 iPad Air 11-inch (M2)
+iOS-26-1 iPad Air 13-inch (M2)
+iOS-26-1 iPad (10th generation)
+iOS-18-5 iPhone 16 Pro
+iOS-18-5 iPhone 16 Pro Max
+iOS-18-5 iPhone 16e
+iOS-18-5 iPhone 16
+iOS-18-5 iPhone 16 Plus
+iOS-18-5 iPhone SE (3rd generation)
+iOS-18-5 iPad Pro 11-inch (M4)
+iOS-18-5 iPad Pro 13-inch (M4)
+iOS-18-5 iPad mini (A17 Pro)
+iOS-18-5 iPad (A16)
+iOS-18-5 iPad Air 13-inch (M3)
+iOS-18-5 iPad Air 11-inch (M3)
+iOS-18-5 iPad Air 11-inch (M2)
+iOS-18-5 iPad Air 13-inch (M2)
+iOS-18-5 iPad (10th generation)
+iOS-26-0 iPhone 17 Pro
+iOS-26-0 iPhone 17 Pro Max
+iOS-26-0 iPhone Air
+iOS-26-0 iPhone 17
+iOS-26-0 iPhone 16 Pro
+iOS-26-0 iPhone 16 Pro Max
+iOS-26-0 iPhone 16e
+iOS-26-0 iPhone 16
+iOS-26-0 iPhone 16 Plus
+iOS-26-0 iPhone SE (3rd generation)
+iOS-26-0 iPad Pro 13-inch (M5)
+iOS-26-0 iPad Pro 11-inch (M5)
+iOS-26-0 iPad Pro 11-inch (M4)
+iOS-26-0 iPad Pro 13-inch (M4)
+iOS-26-0 iPad mini (A17 Pro)
+iOS-26-0 iPad (A16)
+iOS-26-0 iPad Air 13-inch (M3)
+iOS-26-0 iPad Air 11-inch (M3)
+iOS-26-0 iPad Air 11-inch (M2)
+iOS-26-0 iPad Air 13-inch (M2)
+iOS-26-0 iPad (10th generation)
+iOS-26-2 iPhone 17 Pro
+iOS-26-2 iPhone 17 Pro Max
+iOS-26-2 iPhone Air
+iOS-26-2 iPhone 17
+iOS-26-2 iPhone 16 Pro
+iOS-26-2 iPhone 16 Pro Max
+iOS-26-2 iPhone 16e
+iOS-26-2 iPhone 16
+iOS-26-2 iPhone 16 Plus
+iOS-26-2 iPhone SE (3rd generation)
+iOS-26-2 iPad Pro 13-inch (M5)
+iOS-26-2 iPad Pro 11-inch (M5)
+iOS-26-2 iPad Pro 11-inch (M4)
+iOS-26-2 iPad Pro 13-inch (M4)
+iOS-26-2 iPad mini (A17 Pro)
+iOS-26-2 iPad (A16)
+iOS-26-2 iPad Air 13-inch (M3)
+iOS-26-2 iPad Air 11-inch (M3)
+iOS-26-2 iPad Air 11-inch (M2)
+iOS-26-2 iPad Air 13-inch (M2)
+iOS-26-2 iPad (10th generation)
+UREĐAJ iOS-26-2 iPhone 16
+
+ing on System App
+
+[2026-12-30 16:17:10 +0000] Status=4, isTerminal=NO, Elapsed=03:11.
+	Waiting on System App
+
+[2026-12-30 16:17:10 +0000] Status=4294967295, isTerminal=YES, Elapsed=03:13.
+	Finished
+
+
+rez/iphone-00-prvo.png cted file type 'PNG' from extension
+Wrote screenshot to: rez/iphone-00-prvo.png
+rez/iphone-01-hellcreek.png file type 'PNG' from extension
+Wrote screenshot to: rez/iphone-01-hellcreek.png
+STRANICA 0 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 0 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 1 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 0 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 2 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 0 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 3 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+rez/iphone-02-hellcreek-2.png le type 'PNG' from extension
+Wrote screenshot to: rez/iphone-02-hellcreek-2.png
+STRANICA 4 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 5 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 10 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 6 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 7 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 11 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 8 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 9 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 12 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 13 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 14 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 15 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 16 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 17 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 19 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 20 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 18 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 21 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 22 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 23 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 24 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 0 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 1 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 2 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+rez/iphone-03-more.png cted file type 'PNG' from extension
+Wrote screenshot to: rez/iphone-03-more.png
+STRANICA 3 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 4 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 8 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 7 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 25 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 27 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 28 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 9 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 5 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 10 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 29 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 11 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 12 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 6 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 30 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 13 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 31 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 14 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 26 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 15 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 16 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 33 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 17 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 34 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 32 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 18 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 35 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 19 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 36 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 20 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 21 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 37 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 38 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+STRANICA 22 inner 393 695 screen 393 852 lvh 735px env 0px 0px 0px 0px y 142 igra -62 868 spremno 1 fs   dpr 0.5 zvuk playback klase u-igri klizi
+rez/iphone-04-more-2.png ed file type 'PNG' from extension
+Wrote screenshot to: rez/iphone-04-more-2.png
