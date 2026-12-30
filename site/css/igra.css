@@ -129,7 +129,7 @@ html.u-igri.klizi,html.u-igri.klizi body{overflow:visible;overscroll-behavior:au
 .foto-z output{justify-self:center;min-width:52px;text-align:center;background:#06262ed9;color:#fff;border-radius:14px;padding:6px 8px;font:700 16px/1 var(--natpis)}.foto-z button{touch-action:none;user-select:none;-webkit-user-select:none}
 .foto canvas{touch-action:none}
 .pol-t .uz{color:var(--tinta)}
-@media(orientation:portrait){.foto-z{gap:9px}}
+@media(orientation:portrait){.foto-z{grid-auto-flow:column;align-items:center;gap:8px;bottom:calc(max(26px,var(--dolje)) + 106px)}.foto-z button:first-child{order:3}}
 .hud:has(.polaroid) .oprez,.hud:has(.slavlje) .oprez{visibility:hidden}
 @media(orientation:portrait){.okvir-z{bottom:auto;top:-22px}}
 @media(max-height:520px){.polaroid .red{flex-wrap:nowrap}.polaroid .gumb{padding:0 18px}}

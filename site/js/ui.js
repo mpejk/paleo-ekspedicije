@@ -25,4 +25,4 @@ export const br=(x,d=0)=>Number(x).toLocaleString('hr-HR',{minimumFractionDigits
 export const datum=t=>new Date(t).toLocaleDateString('hr-HR',{day:'numeric',month:'long',year:'numeric'});
 /** hrvatski oblik uz broj: 1 otisak, 2 otiska, 5 otisaka */
 export const oblik=(n,a,b,c)=>{const d=n%10,e=n%100;return d===1&&e!==11?a:d>1&&d<5&&(e<12||e>14)?b:c;};
-export const izmijesaj=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+export {izmijesaj} from './ikone.js';
