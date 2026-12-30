@@ -1,6 +1,6 @@
 // Zajednički dijelovi ekspedicija: kamp, vremeplov, računanje, skupljanje fosila.
 import {STVARNO,ZADACI} from './podaci.js';
-import {dijalog,h,obrazac} from './ui.js';
+import {dijalog,h} from './ui.js';
 import {THREE,dijelovi,propMat,skinMat,stoneMat,U,lerp,smooth,damp} from './jezgra.js';
 import {el,ikona} from './svijet.js';
 import {zvuk} from './zvuk.js';
@@ -11,7 +11,9 @@ export async function kamp(w,{sator,stol,sanduk,vrata,zast=[],camac}){const D=aw
 #include <colorspace_fragment>
 }`});vir=new THREE.Mesh(g,mt);vir.position.copy(v.position);vir.position.y+=1.85;vir.rotation.y=vrata[2]+Math.PI/2;S.add(vir);}
   return{otvori(){otv=1;},tick(dt){if(vir){const u=vir.material.uniforms.uO;u.value=damp(u.value,otv,1.5,dt);}}};}
-export function racun(w,{t,racun:r,tocno,jedinica='',zasto,savjet,tol=0}){w.zamrzni(true);return new Promise(res=>{const p=el('div','pitanje racun');p.append(el('p','pitanje-t',t),el('p','racun-r',r));const f=el('form','racun-f'),i=el('input');i.type='text';i.inputMode='decimal';i.id='racun-unos';i.autocomplete='off';i.setAttribute('aria-label','Tvoj rezultat');const b=el('button','gumb glavni','Provjeri');f.append(i,el('span','',jedinica),b);obrazac(f);p.append(f);const z=el('p','pitanje-z');p.append(z);w.ui.append(p);let n=0;f.onsubmit=e=>{e.preventDefault();const v=parseFloat(i.value.replace(',','.'));if(Number.isNaN(v)){z.textContent='Upiši broj.';return;}if(Math.abs(v-tocno)<=tol+1e-6){zvuk.tocno();f.remove();z.textContent=zasto||'Točno!';const d=el('button','gumb glavni','Dalje');d.onclick=()=>{p.remove();w.zamrzni(false);res(v);};p.append(d);d.focus();}else{zvuk.netocno();n++;z.textContent=(savjet||'Pokušaj još jednom.')+(n>2?` Rezultat je ${String(tocno).replace('.',',')}.`:'');}};setTimeout(()=>i.focus({preventScroll:true}),60);});}
+/* četiri pločice umjesto tipkovnice: brže je, a račun je isti */
+const ponude=(v,tol)=>{const k=v>=1000?1000:v>=100?20:v>=20?5:v>=8?3:1,o=[v];for(const x of[v+k,v-k,v*2,Math.round(v/2),v+2*k,v+3*k])if(o.length<4&&x>0&&!o.some(y=>Math.abs(y-x)<=tol+1e-6))o.push(x);return o.sort((a,b)=>a-b);};
+export function racun(w,{t,racun:r,tocno,jedinica='',zasto,savjet,tol=0}){w.zamrzni(true);return new Promise(res=>{const p=el('div','pitanje racun');p.append(el('p','pitanje-t',t),el('p','racun-r',r));const f=el('div','racun-o'),z=el('p','pitanje-z');for(const x of ponude(tocno,tol)){const b=el('button','odgovor',`${x.toLocaleString('hr-HR')} ${jedinica}`.trim());b.dataset.v=x;b.onclick=()=>{if(x===tocno){zvuk.tocno();f.querySelectorAll('button').forEach(q=>{q.disabled=true;if(q!==b)q.remove();});b.classList.add('da');z.textContent=zasto||'Točno!';const d=el('button','gumb glavni','Dalje'),dalje=()=>{if(!p.isConnected)return;zvuk.klik();p.remove();w.zamrzni(false);res(x);};d.onclick=dalje;p.append(d);d.focus({preventScroll:true});setTimeout(()=>p.addEventListener('click',e=>{if(!e.target.closest('button'))dalje();}),320);}else{zvuk.netocno();b.disabled=true;b.classList.add('ne');z.textContent=savjet||'Pokušaj još jednom.';}};f.append(b);}p.append(f,z);w.ui.append(p);});}
 export const PREDMETI={
   rudist:{p:1,n:'Rudist',t:'Školjkaš koji je rastao kao čunj, zabijen u morsko dno. U kredi su u golemim skupinama prekrivali dno plitkih mora. Izumrli su kad i veliki dinosauri.'},
   nerinea:{p:1,n:'Nerineja',t:'Morski puž visoke, zavojite kućice. Česta je u jurskim i krednim vapnencima Istre i Dalmacije.'},
