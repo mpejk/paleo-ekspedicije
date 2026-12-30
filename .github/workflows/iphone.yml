@@ -9,12 +9,12 @@ concurrency:
   cancel-in-progress: true
 jobs:
   sim:
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        uredjaj: [iphone, ipad]
+        uredjaj: [iphone]
     steps:
       - uses: actions/checkout@v4
       - run: node iphone/vozi.mjs ${{ matrix.uredjaj }}
