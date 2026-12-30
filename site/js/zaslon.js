@@ -18,14 +18,17 @@ export const zaslon={
   /** iPhone u Safariju. Ono što je „position: fixed” Safari odreže na rubu svojih traka i ostavi jednobojne pruge, a sadržaj stranice crta i ispod
       sata i ispod adrese. Zato je igra ovdje dio visoke stranice, veća od vidljivog dijela, a sučelje se drži unutra (--gore, --dolje).
       Jedan potez prema gore usput skupi trake. */
-  klizi(igra){if(!this.iphone)return()=>{};let el=null,tm=0,g=0,d=0;E.classList.add('klizi');const st=igra.style,mq=matchMedia('(orientation:portrait)');
+  klizi(igra,prikaz){if(!this.iphone)return()=>{};let el=null,tm=0,g=0,d=0;E.classList.add('klizi');const st=igra.style,mq=matchMedia('(orientation:portrait)');
     const smjesti=()=>{const u=innerHeight>innerWidth,H=u?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),e=Math.max(0,H-innerHeight);g=u?Math.min(e,H>750?62:20):e;d=(u?e-g:e)+16;if(scrollY<g+4)scrollTo(0,g+80);
       st.top=scrollY-g+'px';st.height=g+innerHeight+d+'px';st.setProperty('--gore',g+8+'px');st.setProperty('--dolje',d+8+'px');D.body.style.minHeight=scrollY+innerHeight+d+900+'px';};
     const skloni=()=>{if(!el)return;const x=el;el=null;igra.classList.remove('potez');x.classList.add('ide');setTimeout(()=>x.remove(),260);smjesti();};
     const ponudi=()=>{if(el||this.trake<24)return;el=h('div.povuci',{role:'button','aria-label':'Povuci prema gore za veći zaslon'},h('div',ikona('cijeli'),h('b','Povuci prema gore'),h('span','i igra je veća')),h('i',{'aria-hidden':'true'}));let y0=scrollY;el.addEventListener('touchend',()=>setTimeout(skloni,Math.abs(scrollY-y0)>30?350:60));el.addEventListener('click',skloni);igra.classList.add('potez');igra.append(el);};
     const okret=()=>{clearTimeout(tm);tm=setTimeout(()=>{smjesti();ponudi();},700);};D.body.style.minHeight=innerHeight*3+'px';smjesti();
     addEventListener('scroll',smjesti,{passive:true});addEventListener('resize',smjesti);mq.addEventListener('change',okret);tm=setTimeout(ponudi,300);
-    return()=>{clearTimeout(tm);removeEventListener('scroll',smjesti);removeEventListener('resize',smjesti);mq.removeEventListener('change',okret);el?.remove();el=null;igra.classList.remove('potez');for(const k of['top','height','--gore','--dolje'])st.removeProperty(k);D.body.style.minHeight='';E.classList.remove('klizi');scrollTo(0,0);};},
+    /* Safari rub iza sata boji pozadinom stranice: neka to bude boja neba koje se upravo vidi */
+    const mali=h('canvas',{width:1,height:1}),c2=mali.getContext('2d',{willReadFrequently:true});let rb='';
+    if(prikaz)prikaz.rub=cv=>{let b='';if(!el&&!igra.querySelector('.ucitavanje')){c2.drawImage(cv,0,0,cv.width,Math.max(1,cv.height*.05|0),0,0,1,1);const q=c2.getImageData(0,0,1,1).data;b=`rgb(${[q[0],q[1],q[2]].map(x=>x>>2<<2).join()})`;}if(b===rb)return b?4000:500;rb=b;b?E.style.setProperty('--rub',b):E.style.removeProperty('--rub');return 1500;};
+    return()=>{if(prikaz)prikaz.rub=null;E.style.removeProperty('--rub');clearTimeout(tm);removeEventListener('scroll',smjesti);removeEventListener('resize',smjesti);mq.removeEventListener('change',okret);el?.remove();el=null;igra.classList.remove('potez');for(const k of['top','height','--gore','--dolje'])st.removeProperty(k);D.body.style.minHeight='';E.classList.remove('klizi');scrollTo(0,0);};},
   uputa(){return dijalog('Igra preko cijelog zaslona',[h('ol.zas-u',h('li',ikona('podijeli'),h('span','Dodirni ',h('b','Podijeli'),' u Safarijevoj traci ili izborniku.')),h('li',ikona('dodaj'),h('span','Odaberi ',h('b','Dodaj na početni zaslon'),'.')),h('li',ikona('cijeli'),h('span','Otvori igru s nove ikone. Trake više nema!'))),h('p','Ondje jednom upiši svoje ime i životinju.')],['Razumijem']);}
 };
 for(const n of['fullscreenchange','webkitfullscreenchange'])D.addEventListener(n,()=>slus.forEach(f=>f(zaslon.aktivan)));
