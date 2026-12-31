@@ -3,6 +3,7 @@
 import {el,ikona,izmijesaj} from './ikone.js';
 import {zvuk} from './zvuk.js';
 import {stil} from './kartice.js';
+import {razM,mojeNagrade,slaviNagrade} from './nagrade.js';
 const PI=Math.PI,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),RAD=PI/180;
 const slucaj=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 const svg=(vb,s)=>{const d=document.createElement('div');d.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb[0]} ${vb[1]}" class="met-s"><svg width="${vb[0]}" height="${vb[1]}" viewBox="0 0 ${vb[0]} ${vb[1]}">${s}</svg></svg>`;return d.firstChild;};
@@ -109,7 +110,7 @@ export const METODE={
 export const zna=(d,id)=>!!d.metode?.[id];
 export const naucene=d=>Object.keys(METODE).filter(id=>zna(d,id));
 /** pokreni metodu; host je element preko kojeg se crta. Vraća broj zvjezdica ili 0 ako je igrač odustao. */
-export async function radi(app,host,id,o={}){await stil;const M=METODE[id],d=app.st.d,D=d.metode||(d.metode={}),Q=d.metzv||(d.metzv={}),raz=o.prva?0:Math.min(3,D[id]||0),O=okvir(host,M);const t={O};app._met=t;if(window.w)window.w._met=t;
-  try{await M.f(O,{...o,raz,r:slucaj(o.sjeme??(raz?Date.now()%1e9:5))});}catch(e){O.zatvori();if(e==='van')return 0;throw e;}O.zatvori();const z=O.gre===0?3:O.gre<=2?2:1;D[id]=(D[id]||0)+1;Q[id]=Math.max(Q[id]||0,z);app.st.spremi();app.vjestina(M.v,z);return z;}
+export async function radi(app,host,id,o={}){await stil;const M=METODE[id],d=app.st.d,D=d.metode||(d.metode={}),Q=d.metzv||(d.metzv={}),raz=o.prva?0:Math.min(3,razM(d,id)),O=okvir(host,M);const t={O};app._met=t;if(window.w)window.w._met=t;
+  try{await M.f(O,{...o,raz,r:slucaj(o.sjeme??(raz?Date.now()%1e9:5))});}catch(e){O.zatvori();if(e==='van')return 0;throw e;}O.zatvori();const z=O.gre===0?3:O.gre<=2?2:1;const pr=mojeNagrade(d).map(q=>q.id),R=d.metraz||(d.metraz={});R[id]=Math.max(razM(d,id),raz===0?1:raz===1?(z>1?2:1):z);D[id]=(D[id]||0)+1;Q[id]=Math.max(Q[id]||0,z);app.st.spremi();app.vjestina(M.v,z);await slaviNagrade(app,host,pr);return z;}
 /** metoda usred svijeta: prvi put uz kratku najavu novog poglavlja */
 export async function metoda(w,id,o={}){const d=w.app.st.d,nova=!zna(d,id);w.zamrzni(true);w.ui.classList.add('u-maloj');let z=0;try{z=await radi(w.app,w.ui,id,{...o,prva:nova&&!o.teza});}finally{w.ui.classList.remove('u-maloj');w.zamrzni(false);}if(z){if(nova)w.obavijest('Novo poglavlje u Priručniku',METODE[id].n,'knjiga',{k:'met',traje:7});}return z;}

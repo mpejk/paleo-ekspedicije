@@ -8,6 +8,7 @@ import {stil,dajKarticu,moc,ploca,kartice,spremna} from './kartice.js';
 import {kraj as meta} from './krajevi.js';
 import {NALAZI,ZNACKE} from './podaci.js';
 import {zvuk} from './zvuk.js';
+import {nosi} from './nagrade.js';
 const V=THREE.Vector3,dan=()=>Math.floor(Date.now()/864e5);
 export async function ucitajKraj(id){const K=meta(id),M=(await import(`./krajevi/${id.slice(2)}.js`)).default;await stil;
   const danas=w=>gradi(w,K,M),proslost=w=>gradiP(w,K,M);
@@ -69,6 +70,7 @@ async function gradi(w,K,M){const D=M.danas,p=w.prikaz;p.atmosfera(D.nebo);const
 async function vozilo(X,poc){const{w,t,Z,st}=X,D=await dijelovi('terenac'),m=propMat(),C=new THREE.Group(),A=new THREE.Mesh(D.karoserija.geometry,m);A.castShadow=A.receiveShadow=true;C.add(A);C.kot=[[1.02,.7],[1.02,-.7],[-1.02,.7],[-1.02,-.7]].map(([a,b])=>{const g=new THREE.Group();g.position.set(a,.375,b);const q=new THREE.Mesh(D.kotac.geometry,m);if(b<0)q.rotation.y=Math.PI;q.castShadow=true;g.add(q);C.add(g);return g;});w.prikaz.scene.add(C);C.prep=[0,0,1.55];w.prep.push(C.prep);C.vy=0;C.zrak=false;let yaw=0;
   const stavi=(x,z,a)=>{yaw=a;C.y=t.y(x,z);const c=Math.cos(a),s=-Math.sin(a),pi=Math.atan2(t.y(x+c*1.1,z+s*1.1)-t.y(x-c*1.1,z-s*1.1),2.2),ro=Math.atan2(t.y(x+s*.7,z-c*.7)-t.y(x-s*.7,z+c*.7),1.4);C.rotation.set(ro,a,pi,'YZX');C.position.set(x,C.y,z);C.pi=pi;C.ro=ro;C.prep[0]=x;C.prep[1]=z;};
   const q=String(Z.auto||'').split('|').map(Number);q.length===3&&q.every(Number.isFinite)?stavi(...q):stavi(...poc);
+  const boja=()=>{const id=nosi(X.st.d,'auto');if((C._boja||'')===id)return;C._boja=id;import('./oprema.js').then(m=>{C.updateMatrixWorld(true);m.obojiVozilo(C,id);}).catch(e=>console.warn(e));};w.novoVozilo=boja;boja();
   const O={C,get unutra(){return w.mod==='vozilo';},naMjesto(x,z,a){stavi(x,z,a);Z.auto=[x,z,a].map(v=>v.toFixed(1)).join('|');st.spremi();},
     udji(){const P=w.igrac;w.mod='vozilo';w.vozilo=C;P.mod='vozi';P.klekT=0;P.v=0;P.yaw=yaw;P.pos.x=C.position.x;P.pos.z=C.position.z;w.kam.yaw=yaw;w.brzina=6.5;w.kam.dT=8.5;w.kam.h=1.6;zvuk.kucni(.8);zvuk.motor(0);w.vozTik=()=>zvuk.motor(clamp(P.v/13,0,1));w.udar=v=>{if(v>8)X.sn.pada(1,{razlog:'Udarac!',tekst:'Uspori pokraj stijena.'});};w.doskok=j=>{if(j>9)X.sn.pada(1,{razlog:'Tvrd doskok!',tekst:'Preko grebena polako.'});};X.korak();},
     izadji(tiho){if(w.mod!=='vozilo')return;const P=w.igrac;w.mod='hod';P.mod='hod';P.v=0;yaw=P.yaw;C.vy=0;C.zrak=false;stavi(C.position.x,C.position.z,yaw);w.vozTik=w.udar=w.doskok=null;zvuk.motor(null);P.obj.children[0].position.set(0,0,0);P.obj.quaternion.identity();let b=null;for(const e of[1,-1]){const x=C.position.x-Math.sin(yaw)*2*e,z=C.position.z-Math.cos(yaw)*2*e,s=t.slope(x,z)+(w.prep.some(p=>p!==C.prep&&Math.hypot(p[0]-x,p[1]-z)<p[2])?9:0);if(!b||s<b[2])b=[x,z,s];}P.pos.set(b[0],t.y(b[0],b[1]),b[1]);P.obj.rotation.set(0,yaw,0);w.brzina=2.4;w.kam.dT=w.prikaz.cam.aspect<1?5.4:5;w.kam.h=1.15;Z.auto=[C.position.x,C.position.z,yaw].map(v=>v.toFixed(1)).join('|');st.spremi();if(!tiho)X.korak();},

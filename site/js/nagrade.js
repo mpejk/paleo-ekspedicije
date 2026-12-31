@@ -1,0 +1,32 @@
+// Oprema koja se ne može kupiti: dobije se samo znanjem. Izgled u 3D je u oprema.js, a slike u img/op.
+// uvjet: ['m',metoda,razina] ili ['o',broj otkrića] ili ['u',kraj] za zlato na utrci
+export const NAGRADE=[
+ {id:'naocale',s:'lice',n:'Pustinjske naočale',t:'Pijesak ti više ne smeta.',u:['m','vjetar',1]},
+ {id:'plast',s:'leda',n:'Vjetrovni plašt',t:'Vijori kad trčiš.',u:['m','vjetar',3]},
+ {id:'cizme',s:'noge',n:'Magnetske čizme',t:'Svijetle pri svakom koraku.',u:['m','magnet',1]},
+ {id:'iskre',s:'trag',n:'Trag od iskri',t:'Ostaje iza tebe dok trčiš.',u:['m','magnet',3]},
+ {id:'kostur',s:'majica',n:'Majica kostur',t:'Rebra koja svijetle.',u:['m','tafonomija',1]},
+ {id:'kaciga',s:'glava',n:'Kaciga protoceratops',t:'Prava lubanja na glavi.',u:['m','tafonomija',3]},
+ {id:'krijesta',s:'glava',n:'Pernata krijesta',t:'Kao u citipatija.',u:['m','srodstvo',1]},
+ {id:'krila',s:'ruke',n:'Pernata krila',t:'Pera sjede kao na podlaktici velociraptora.',u:['m','srodstvo',3]},
+ {id:'rendgen',s:'auto',n:'Rendgensko vozilo',t:'Svijetli kao uređaj za kosti.',u:['m','otisak',1]},
+ {id:'zlatno',s:'auto',n:'Zlatno vozilo',t:'Vidi se s druge strane pustinje.',u:['m','otisak',3]},
+ {id:'robo',s:'prat',n:'Robo-raptor',t:'Trči za tobom kamo god kreneš.',u:['m','pokus',1]},
+ {id:'zrobo',s:'prat',n:'Zlatni robo-raptor',t:'Jedini takav.',u:['m','pokus',3]},
+ {id:'holo',s:'prat',n:'Hologram protoceratopsa',t:'Mladunac od svjetla.',u:['o',3]},
+ {id:'holorex',s:'prat',n:'Hologram T. rexa',t:'Mali kralj, od svjetla.',u:['o',6]},
+ {id:'pruge',s:'auto',n:'Trkaće pruge',t:'Za najbrže u pustinji.',u:['u','k_gobi']}];
+export const SLOT={lice:'Naočale',glava:'Na glavi',majica:'Majica',ruke:'Ruke',leda:'Leđa',noge:'Čizme',trag:'Trag',prat:'Pratitelj',auto:'Vozilo'};
+export const nagrada=id=>NAGRADE.find(q=>q.id===id);
+/** razina metode: 1 naučeno na terenu, 2 i 3 teži krugovi */
+export const razM=(d,id)=>d.metraz?.[id]||(d.metode?.[id]?1:0);
+export const RAZ_IME=['','Bronca','Srebro','Zlato'];
+export const imaNagradu=(d,q)=>{const[v,a,b]=q.u;return v==='m'?razM(d,a)>=b:v==='o'?Object.keys(d.spojeno||{}).length>=a:(d.koraci?.[a]?.utrka||0)>=3;};
+export const mojeNagrade=d=>NAGRADE.filter(q=>imaNagradu(d,q));
+/** što igrač nosi: samo ono što je zaista zaslužio */
+export const nosi=(d,s)=>{const q=nagrada(d.izgled?.op?.[s]);return q&&imaNagradu(d,q)?q.id:'';};
+/** bodovi znanja: razine metoda, otkrića s ploče i medalje s utrka */
+export const bodoviZ=d=>Object.keys(d.metode||{}).reduce((a,i)=>a+razM(d,i),0)+Object.keys(d.spojeno||{}).length*2+Object.values(d.koraci||{}).reduce((a,k)=>a+(k?.utrka||0),0);
+export function obuci(app,id,on=true){const q=nagrada(id),iz=app.st.d.izgled={...app.st.d.izgled};iz.op={...iz.op,[q.s]:on?id:''};app.st.spremi();const w=window.w;if(w?.igrac){w.igrac.oboji(iz);w.novaOprema?.(q.s);}}
+/** kratko slavlje: slika nove opreme i odmah na sebe */
+export async function slaviNagrade(app,host,prije){const{el,ikona}=await import('./ikone.js'),{zvuk}=await import('./zvuk.js');await(await import('./kartice.js')).stil;for(const q of mojeNagrade(app.st.d).filter(q=>!prije.includes(q.id))){const p=el('div','nova-k nova-op');p.setAttribute('role','dialog');p.setAttribute('aria-label',q.n);const im=new Image();im.src=`img/op/${q.id}.webp`;im.alt='';im.width=im.height=220;const z=el('div','op-z');z.append(im);const r=el('div','red'),b1=el('button','gumb','Poslije'),b2=el('button','gumb glavni',q.s==='prat'?'Povedi ga':q.s==='auto'?'Obojaj vozilo':'Stavi na sebe');b1.type=b2.type='button';r.append(b1,b2);p.append(el('b','nova-k-n','Nova oprema!'),z,el('h3','',q.n),el('p','',q.t),r);host.append(p);zvuk.nalaz();b2.focus({preventScroll:true});const da=await new Promise(res=>{b1.onclick=()=>res(0);b2.onclick=()=>res(1);});zvuk.klik();p.remove();if(da)obuci(app,q.id);}}

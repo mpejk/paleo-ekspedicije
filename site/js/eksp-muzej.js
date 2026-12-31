@@ -17,7 +17,7 @@ import {zvuk} from './zvuk.js';
 import {GDJE,datoteka,naopako,odozgo} from './modeli.js';
 import {SVE} from './svi.js';
 import {poziv} from './krajevi.js';
-import {slozi,slozen,mozeSloziti,radio,zidPloca} from './muzej-novo.js';
+import {slozi,slozen,mozeSloziti,radio,zidPloca,skrinja} from './muzej-novo.js';
 const F1='"National Park",sans-serif',F2='"Atkinson Hyperlegible Next",sans-serif';
 /** izložak u zbirci: bedrena_trex i bedrenaD isti su predmet */
 const izlozak=id=>id==='bedrena_trex'?'bedrenaD':id;
@@ -109,7 +109,7 @@ async function dvorana(w){
   w.tocka({pos:new THREE.Vector3(rx,0,rz-1.0),r:1.75,ikona:'oko',naziv:'Reljef Istre',radnja:'Razgledaj reljef',dy:1.5,vidi:12,akcija:async()=>{const q=await w.pregled(await reljef(),{naslov:'Istra',tekst:'Prava Istra, složena iz mjerenja sa satelita. Visine su povećane pet puta. Narančaste točke su nalazišta dinosaura.',gumbi:['Otvori kartu','Zatvori'],az:-1.35,el:.75,en:'relief map'});if(q===0)await w.dnevnik('#karte-istra');}});
   dodaj(kut(.05,.3,.2,-L/2+.1,1.55,-1.85),M('#c9a45c',.4,{metalness:.5}));w.tocka({pos:new THREE.Vector3(-L/2+.9,0,-1.75),r:1.1,ikona:noc?'sunce':'mjesec',naziv:noc?'Upali svjetla':'Noć u muzeju',radnja:noc?'Upali svjetla':'Ugasi svjetla',dy:1.75,vidi:12,akcija:()=>{Z.noc=noc?0:1;st.spremi();zvuk.klik();return w.scena(dvorana,{naslov:noc?'Palim svjetla':'Gasim svjetla',boja:noc?'#f2f5f3':'#0a1420'});}});
   /* radio na koji zovu s terena i ploča otkrića */
-  const RA=radio(w,S,{x:-L/2+.1,y:1.42,z:1.72,gotovih});zidPloca(w,S,{x:-L/2+.04,z:6.55,platno,noc});
+  const RA=radio(w,S,{x:-L/2+.1,y:1.42,z:1.72,gotovih});zidPloca(w,S,{x:-L/2+.04,z:6.55,platno,noc});await skrinja(w,S,{x:-L/2+1.0,z:-4.9});
   /* --- radnje --- */
   async function novi(e){const t=await slozi(w,e.id,[...iz,...(imaRexa?['kostur_trex']:[])]);if(!t)return;const D=d.natpisi||(d.natpisi={}),prvi=!D[e.id];D[e.id]=t;st.spremi();e.t?.crtaj(crtajPlocicu(d,e.id,e.mj));if(prvi)w.app.vjestina('promatranje',1);zad0();/* prvi čitatelj dođe odmah */const v=V.filter(v=>v!==pitac).sort((a,b)=>Math.hypot(a.pos.x-e.x,a.pos.z-e.z)-Math.hypot(b.pos.x-e.x,b.pos.z-e.z))[0],c=cilj.find(c=>c.id===e.id);if(v&&c){v.c=c;v.ceka=9;v.cita=t;}if(Object.keys(D).length>=5)w.app.znacka('kustos');}
   async function pisi(e){const n=NALAZI[e.id],t=h('textarea',{id:'natpis',maxlength:170,rows:4,placeholder:'Na primjer: Zub morskog psa dugog kao autobus. Nazubljeni rub rezao je meso.'});t.value=natpis(d,e.id);const br0=h('p.sitno',''),bro=()=>br0.textContent=`Još ${170-t.value.length} znakova. Dobar natpis kaže što je to, koliko je staro i zašto je važno.`;t.oninput=bro;bro();const q=await dijalog(`Natpis: ${n?.naziv||''}`,[h('label.polje',{for:'natpis'},'Tekst koji će čitati posjetitelji'),t,br0],['Odustani','Objavi natpis']);if(q!==1)return;const v=t.value.trim();const D=d.natpisi||(d.natpisi={}),prvi=!D[e.id]&&v.length>14;if(v)D[e.id]=v;else delete D[e.id];st.spremi();e.t?.crtaj(crtajPlocicu(d,e.id,e.mj));if(prvi){w.app.vjestina('promatranje',1);zvuk.nalaz();}const br1=Object.keys(D).length;if(br1>=5)w.app.znacka('kustos');}
