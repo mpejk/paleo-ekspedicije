@@ -25,7 +25,7 @@ export function mjeri(ui,cam,plane,{a,b,cilj,tol=.09,naslov,uputa,savjet,jedinic
     naUI?.(card);
     // hvataljke moraju početi na vidljivom mjestu, i na uskom zaslonu
     /* hvataljke uvijek ostaju u vidljivom dijelu, ne pod satom ili adresom preglednika */
-    const cs=getComputedStyle(box),rub=k=>parseFloat(cs.getPropertyValue(k))||0,uz=(x,m,M)=>Math.min(Math.max(x,m),M);
+    const cs=getComputedStyle(box),rub=k=>{const v=parseFloat(cs.getPropertyValue(k))||0;return k==='--gore'&&v&&document.documentElement.classList.contains('samo')?v+36:v;},uz=(x,m,M)=>Math.min(Math.max(x,m),M);
     /* slobodni dio zaslona, bez kartice i trake na vrhu */
     const vid=()=>{const W=box.clientWidth,H=box.clientHeight,bo=box.getBoundingClientRect(),kr=card.getBoundingClientRect(),st=kr.left-bo.left>W*.38;return[26+rub('--lj'),rub('--gore')+26,(st?kr.left-bo.left:W-rub('--de'))-26,st?H-rub('--dolje')-30:kr.top-bo.top-18];};
     /* sve što se mjeri mora stati u slobodni dio: po potrebi odmakni i pomakni sliku prije početka */

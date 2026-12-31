@@ -261,11 +261,11 @@ main{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 h1[tabindex='-1']:focus{outline:none}
 
 /* ---------- bez izbornika: početni zaslon, list usred igre, stanka ---------- */
-/* iznad sigurnog ruba iOS zamagli još uzak pojas, pa se sadržaj zaglavlja spušta ispod njega */
-@media(display-mode:standalone) and (orientation:portrait){.vrh{padding-top:calc(env(safe-area-inset-top)*1.3)}.svezak-g{padding-top:calc(env(safe-area-inset-top)*1.3)!important}}
-.junak.sam{min-height:calc(100svh - 64px - env(safe-area-inset-top));align-content:stretch}.junak.sam>img{height:100%;min-height:0;max-height:none;position:absolute;inset:0;object-position:60% 40%}.junak.sam .junak-t{position:relative;z-index:1;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.junak.sam .junak-t a:not(.gumb){color:#fff}
+/* kad je igra na početnom zaslonu, iOS zamuti još 36 točaka ispod sigurnog ruba; bez sigurnog ruba nema ni pojasa */
+html.samo{--magla:min(36px,calc(env(safe-area-inset-top)*4))}.samo .dolazak .lik{--mutno:var(--magla)}.samo .vrh,.samo .svezak-g{padding-top:calc(env(safe-area-inset-top) + var(--magla))}.samo .igra-str{padding-top:calc(10px + env(safe-area-inset-top) + var(--magla))}.samo .izaz{min-height:calc(100dvh - 24px - env(safe-area-inset-top) - var(--magla) - env(safe-area-inset-bottom))}.samo .tko-igra{padding-top:max(28px,calc(env(safe-area-inset-top) + var(--magla) + 6px))}
+.junak.sam{min-height:calc(100svh - 64px - env(safe-area-inset-top) - var(--magla,0px));align-content:stretch}.junak.sam>img{height:100%;min-height:0;max-height:none;position:absolute;inset:0;object-position:60% 40%}.junak.sam .junak-t{position:relative;z-index:1;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.junak.sam .junak-t a:not(.gumb){color:#fff}
 .junak.sam .gumb.glavni{font-size:22px;min-height:66px;padding:0 34px 0 26px;gap:12px}.junak.sam .gumb .ik{width:28px;height:28px}
-@media(max-width:900px){.junak.sam{min-height:calc(100svh - 56px - env(safe-area-inset-top))}}
+@media(max-width:900px){.junak.sam{min-height:calc(100svh - 56px - env(safe-area-inset-top) - var(--magla,0px))}}
 @media(max-width:760px) and (orientation:portrait){.junak.sam>img{height:100%}.junak.sam .junak-t{border-radius:24px 24px 0 0;width:100%;box-sizing:border-box}.junak.sam .gumb.glavni{width:100%;justify-content:center}}
 .svezak{position:fixed;inset:0;z-index:60;background:var(--papir);color:var(--tinta);display:flex;flex-direction:column;animation:svezak .22s ease-out}@keyframes svezak{from{transform:translateY(24px);opacity:0}}
 .svezak-g{background:var(--dub);color:#fff;display:flex;align-items:center;gap:10px;padding:env(safe-area-inset-top) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));flex:none;min-height:64px}.svezak-g b{font:800 20px/1.1 var(--natpis);margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.svezak-g .okrugli{width:44px;height:44px;flex:none}.svezak-z{min-height:46px;padding:0 18px 0 12px;font-size:17px;white-space:nowrap;flex:none}.svezak-z .ik{width:22px;height:22px}
