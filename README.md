@@ -1,4 +1,4 @@
-# Paleo Ekspedicije
+# Paleo ekspedicija
 
 **Otvori stranicu: https://mpejk.github.io/paleo-ekspedicije/**
 

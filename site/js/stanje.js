@@ -5,7 +5,7 @@ const K=igraci.kljuc,PR=igraci.slikePredmetak,ZAD={v:1,ime:'',lab:'',izgled:{lik
 const klon=x=>JSON.parse(JSON.stringify(x));
 export const prazan=()=>klon(ZAD);
 export class Stanje{
-  constructor(){let d=null;try{d=JSON.parse(localStorage.getItem(K));}catch{}this.d={...klon(ZAD),...(d||{})};this.sl=new Set();this.zad=this.izbori();}
+  constructor(){/** ključ dnevnika koji je učitan */this.k=K;let d=null;try{d=JSON.parse(localStorage.getItem(K));}catch{}this.d={...klon(ZAD),...(d||{})};this.sl=new Set();this.zad=this.izbori();}
   izbori(){return Object.fromEntries([...IZBOR,'pas'].map(k=>[k,JSON.stringify(this.d[k])]));}
   /** svaki izbor (izgled, ime laboratorija, pas) pamti kad je promijenjen, da na drugom uređaju pobijedi noviji */
   spremi(){const t=this.d._t||(this.d._t={}),n=Date.now(),I=this.izbori();for(const k in I)if(I[k]!==this.zad[k])t[k]=n;this.zad=I;t.sve=n;this.zapisi();this.sl.forEach(f=>f(this.d));}

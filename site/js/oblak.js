@@ -14,7 +14,11 @@ const zakljucaj=async(c,t)=>{const iv=crypto.getRandomValues(new Uint8Array(12))
 const otkljucaj=async(c,t)=>{const a=iz64(t);return new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:a.subarray(0,12)},await kljuc(c.kljuc),a.subarray(12)));};
 const zovi=async(m,p,b,o={})=>{const k=new AbortController(),t=setTimeout(()=>k.abort(),o.rok||12000);try{const r=await fetch(adresa+p,{method:m,headers:b?{'Content-Type':'application/json'}:undefined,body:b?JSON.stringify(b):undefined,signal:k.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});let j=null;try{j=await r.json();}catch{}return{s:r.status,j};}finally{clearTimeout(t);}};
 const javi=(s)=>{oblak.stanje=s;if(s==='ok')oblak.kad=Date.now();slus.forEach(f=>f(s));};
+/* u spremište ide samo dnevnik igrača koji je stvarno učitan; dok se igrač mijenja, tuđi napredak ne smije pod novo ime */
+const svoj=()=>{const p=igraci.akt;return p?.c&&p.k===app.st.k?p:null;};
 export const oblak={stanje:'',kad:0,nov:false,get radi(){return!!adresa&&!!S;},
+  /** ima li igra spremište, makar se trenutačno ne javlja */
+  get ima(){return!!adrese.length&&!!S;},
   naPromjenu(f){slus.add(f);return()=>slus.delete(f);},
   async namjesti(a){app=a;let zn='';try{const j=await(await fetch('data/spremiste.json',{cache:'no-cache'})).json();adrese=[j.adrese,j.adresa].flat().filter(Boolean).map(x=>x.replace(/\/$/,''));zn=localStorage.getItem(KS)||'';}catch{}
     slike.daleko=k=>this.radi?this.slika(k):null;if(adrese.includes(zn))adresa=zn;else this.trazi();
@@ -35,8 +39,8 @@ export const oblak={stanje:'',kad:0,nov:false,get radi(){return!!adresa&&!!S;},
     if(slusa)return this.uskladi();slusa=true;app.st.naPromjenu(()=>this.uskoro());document.addEventListener('visibilitychange',()=>{if(document.hidden){if(tm)this.uskladi();}else this.uskladi();});addEventListener('online',()=>this.uskladi());addEventListener('pagehide',()=>{if(tm)this.uskladi();});
     setInterval(()=>{if(!document.hidden)this.uskladi();},120000);const ok=await this.uskladi();if(ok)this.ostali();return ok;},
   uskoro(){const n=Date.now();if(!tm)prvi=n;clearTimeout(tm);if(this.stanje!=='ceka')javi('ceka');tm=setTimeout(()=>this.uskladi(),Math.max(300,Math.min(4000,prvi+15000-n)));},
-  uskladi(){if(!this.radi||!igraci.akt?.c)return Promise.resolve(false);clearTimeout(tm);tm=0;if(uTijeku){opet=true;return uTijeku;}
-    uTijeku=(async()=>{try{do{opet=false;await krug(igraci.akt,app.st.d,()=>{app.st.spojeno();app.osvjezi?.();});}while(opet);javi('ok');slikeGore(igraci.akt,app.st.d,k=>slike.uzmi(k)).catch(()=>{});return true;}catch(e){if(!/abort|fetch|network|load failed/i.test(e.message+e.name))console.warn('oblak',e);javi('bez');return false;}finally{uTijeku=null;}})();return uTijeku;},
+  uskladi(){if(!this.radi||!svoj())return Promise.resolve(false);clearTimeout(tm);tm=0;if(uTijeku){opet=true;return uTijeku;}
+    uTijeku=(async()=>{try{let p;do{opet=false;p=svoj();if(!p)return false;await krug(p,app.st.d,m=>{app.st.spojeno();app.osvjezi?.(m);},()=>app.napredak?.());}while(opet);javi('ok');slikeGore(p,app.st.d,k=>slike.uzmi(k)).catch(()=>{});return true;}catch(e){if(!/abort|fetch|network|load failed/i.test(e.message+e.name))console.warn('oblak',e);javi('bez');return false;}finally{uTijeku=null;}})();return uTijeku;},
   /** ostala djeca na ovom uređaju: i njihovi dnevnici odlaze u spremište i stižu s drugih uređaja */
   async ostali(){if(!this.radi||ostaliRade)return false;ostaliRade=true;let novo=false;try{for(const p of igraci.svi){if(p===igraci.akt)continue;const d={...prazan(),...igraci.stanje(p)};if(!p.c){if(!d.lab&&!d.nalazi.length)continue;p.c=await this.izImena(p.ime,p.ziv);igraci.spremi();}
       await krug(p,d,()=>{novo=true;try{localStorage.setItem(p.k,JSON.stringify(d));}catch{}});await slikeGore(p,d,k=>slike.odIgraca(igraci.predmetak(p),k)).catch(()=>{});}}catch(e){if(!/abort|fetch|network|load failed/i.test(e.message+e.name))console.warn('oblak',e);}finally{ostaliRade=false;}if(novo)slus.forEach(f=>f(this.stanje));return novo;},
@@ -45,8 +49,8 @@ export const oblak={stanje:'',kad:0,nov:false,get radi(){return!!adresa&&!!S;},
   async obrisi(p=igraci.akt){if(!this.radi||!p?.c)return true;const r=await zovi('DELETE',STAZA+p.c.id);return r.s===200;}
 };
 let ostaliRade=false;
-async function krug(p,D,spojeno){let r=await zovi('GET',STAZA+p.c.id);
-  for(let i=0;i<5;i++){let v=0,tamo='';if(r.s===200||r.s===409){v=r.j.v;const b=JSON.parse(await otkljucaj(p.c,r.j.d));tamo=otisak(zaPut(b));const prije=otisak(zaPut(D));spoji(D,b,p.baza);if(otisak(zaPut(D))!==prije)spojeno();}else if(r.s!==404)throw new Error('spremiste '+r.s);
+async function krug(p,D,spojeno,mjera){let r=await zovi('GET',STAZA+p.c.id);
+  for(let i=0;i<5;i++){let v=0,tamo='';if(r.s===200||r.s===409){v=r.j.v;const b=JSON.parse(await otkljucaj(p.c,r.j.d));tamo=otisak(zaPut(b));const prije=otisak(zaPut(D)),m=mjera?.();spoji(D,b,p.baza);if(otisak(zaPut(D))!==prije)spojeno(m);}else if(r.s!==404)throw new Error('spremiste '+r.s);
     const ovdje=zaPut(D),o=otisak(ovdje),V={...D.vjestine};if(o===tamo){p.v=v;p.baza=V;igraci.spremi();return;}
     r=await zovi('PUT',STAZA+p.c.id,{v,d:await zakljucaj(p.c,JSON.stringify(ovdje))});if(r.s===200){p.v=r.j.v;p.baza=V;igraci.spremi();return;}if(r.s!==409)throw new Error('spremiste '+r.s);}
   throw new Error('spremiste: previše sukoba');}
