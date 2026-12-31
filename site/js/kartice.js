@@ -38,6 +38,9 @@ export const KARTICE={
  uho:['Uho za duboke tonove','Duboki se glas u šumi čuje daleko.','zivot'],
  batina:['Batina na repu','Kosti u repu srasle su u čvrst držak.','kost'],
  kapak:['Oklopljeni kapci','Čak su i kapci imali koštanu pločicu.','kost'],
+ oklop:['Ploče u koži','Oklop raste u koži, kao krokodilu na leđima.','kost'],
+ godovi:['Godovi u kosti','Jedna tamna crta, jedna godina života.','kost'],
+ pepeo:['Datum u pepelu','Kristal iz vulkana pamti kad je pepeo pao.','zemlja'],
  trbuh:['Ručak u trbuhu','U mladom gorgosauru nađene su noge manjeg dinosaura.','zivot'],
  /* Morrison */
  siljak:['Šiljak s repa','Stegosaur je njime mahao u visini tuđih bokova.','kost'],
@@ -56,6 +59,8 @@ export const OTKRICA=[
  {id:'pogled',p:'Kako znamo da je Velociraptor imao perje?',d:['kvrzice','rodjaci','jadac'],z:'Kvržice za pera, pernati rođaci i ptičji jadac. Sve vodi do ptica.',m:['Pogled zvijeri','Grabežljivac te se dulje boji napasti.','dalekozor']},
  {id:'krdo',p:'Kako znamo da su centrosauri živjeli u krdu?',d:['rogovi','uzrast','poplava'],z:'Stotine životinja svih uzrasta, u istom sloju. Utopile su se zajedno.',m:['Osluškuješ tlo','Zvečarku i odron čuješ puno prije.','val']},
  {id:'rog',p:'Kako se glasao Parasaurolophus?',d:['cijev','racunalo','uho'],z:'Trubio je dubokim tonom koji se čuo daleko kroz šumu.',m:['Rog od krijeste','U prošlosti dubokim tonom možeš umiriti krdo.','nota']},
+ {id:'oklop',p:'Kako se Euoplocephalus branio?',d:['batina','kapak','oklop'],z:'Oklop od glave do repa, čak i na kapcima. A velika batina mogla je slomiti kost.',m:['Čvrst ruksak','Prvi udarac na terenu ne oduzme ti srce.','stit']},
+ {id:'gorgo',p:'Jesu li mladi i odrasli gorgosauri lovili isto?',d:['godovi','trbuh','pila'],z:'Nisu! Mladi od šest godina lovio je sitan i brz plijen. Tek je velik mogao na krupnog.',m:['Brz oporavak','Srca ti se na terenu vraćaju dvostruko brže.','srce']},
  {id:'korak',p:'Kako znamo da su se alosaur i stegosaur borili?',d:['siljak','rupa','zarasla'],z:'Šiljak pristaje u rupu, a kost je zarasla. Alosaur je preživio udarac!',m:['Siguran korak','Možeš skočiti s veće visine bez ozljede.','sapa']},
  {id:'vrat',p:'Kako je Diplodocus nosio tako dug vrat?',d:['suplja','olovke','paprat'],z:'Kosti su bile šuplje, glava sitna, a hrana posvuda oko njega.',m:['Lagana torba','Trčiš brže, čak i s teretom.','torba']}];
 /** ima li igrač sposobnost iz otkrića */

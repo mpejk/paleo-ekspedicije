@@ -16,6 +16,25 @@ export const IZVORI_K={
   ['Schmitz, L., Motani, R. (2011): očni prsten i lov noću, UC Davis','https://www.ucdavis.edu/news/eyes-have-it-some-dinosaurs-were-nocturnal','Zašto velociraptor vjerojatno lovi u sumrak.'],
   ['University of Calgary: Dinosaur olfaction','https://www.ucalgary.ca/dinosaur-paleontology/research/dino-olfaction','Njuh dromeosaurida.'],
   ['University of Rhode Island: gnijezdo s 15 mladih protoceratopsa','https://www.uri.edu/news/?p=62526','Briga za mladunce.'],
-  ['Yang, T.-R. i suradnici (2019): Reconstruction of oviraptorid clutches. Acta Palaeontologica Polonica 64','https://www.app.pan.pl/archive/published/app64/app004972018.pdf','Jaja u krugu i roditelj na gnijezdu.']]};
+  ['Yang, T.-R. i suradnici (2019): Reconstruction of oviraptorid clutches. Acta Palaeontologica Polonica 64','https://www.app.pan.pl/archive/published/app64/app004972018.pdf','Jaja u krugu i roditelj na gnijezdu.']],
+ k_alberta:[['UNESCO: Dinosaur Provincial Park','https://whc.unesco.org/en/list/71/','Park na popisu svjetske baštine.'],
+  ['Alberta Parks: priroda i povijest parka','https://www.albertaparks.ca/parks/south/dinosaur-pp/information-facilities/nature-history/','Vrste nađene u parku, badlands i dolina.'],
+  ['Alberta Parks: John Ware','https://albertaparks.ca/parks/south/dinosaur-pp/information-facilities/nature-history/john-ware/','Brvnara u parku.'],
+  ['Alberta Parks: sigurnost u parku','https://albertaparks.ca/parks/south/dinosaur-pp/safety-tips/','Zvečarke, škorpioni i nagle bujice.'],
+  ['Starost slojeva parka iz cirkona. Canadian Journal of Earth Sciences (2023)','https://www.dinodata.de/bibliothek/pdf_c/2023/cjes-2023-0037.pdf','Vulkanski pepeo star od 76,7 do 74,3 milijuna godina.'],
+  ['University of Calgary: Bonebed 43','https://ucalgary.scholaris.ca/items/e0c15c09-3526-4023-9e71-6898458ea3fa','Krdo centrosaura i brojenje životinja.'],
+  ['The Canadian Encyclopedia: Hilda mega-bonebed','https://thecanadianencyclopedia.ca/en/article/alberta-hilda-dinosaur-mega-bonebed','Krdo koje je stradalo u poplavi.'],
+  ['Sandia National Laboratories: glas parasaurolofa','https://newsreleases.sandia.gov/scientists-use-digital-paleontology-to-produce-voice-of-parasaurolophus-dinosaur/','Ton izračunat iz šuplje krijeste.'],
+  ['Farke, A. i suradnici (2013): mladunče parasaurolofa. PeerJ 1','https://peerj.com/articles/182','Kako raste krijesta.'],
+  ['Arbour, V. M. (2009): Estimating impact forces of tail club strikes. PLoS ONE 4','https://pmc.ncbi.nlm.nih.gov/articles/PMC2726940','Udarac batinom.'],
+  ['American Museum of Natural History: mladi tiranosauridi','https://www.amnh.org/exhibitions/dinosaurs-ancient-fossils/theropod-biomechanics/the-young-and-the-fast','Mladi su bili brzi i dugih nogu.'],
+  ['Florida State University: godovi u kostima tiranosaurida (2004)','https://www.eurekalert.org/pub_releases/2004-08/fsu-gpt080904.php','Rast gorgosaura.'],
+  ['Therrien, F. i suradnici (2023): zadnji obrok mladog gorgosaura. Science Advances','https://pmc.ncbi.nlm.nih.gov/articles/PMC10846869','Noge malih dinosaura u trbuhu.'],
+  ['University of Reading (2025): lišajevi i dronovi otkrivaju kosti','https://www.reading.ac.uk/news/2025/Research-News/Lichens-and-drones-reveal-dinosaur-bones','Narančasti lišaj na fosilima.'],
+  ['American Museum of Natural History: splav Barnuma Browna','https://research.amnh.org/paleontology/reports/1910.html','Lov na dinosaure niz rijeku.'],
+  ['CBC: vretence iz doba dinosaura (2025)','https://www.cbc.ca/lite/story/1.7617179','Krilo koje je našao student.'],
+  ['Hone, D. W. E., Habib, M. B., Therrien, F. (2019): Cryodrakon boreas gen. et sp. nov. Journal of Vertebrate Paleontology 39','https://complete.bioone.org/journals/journal-of-vertebrate-paleontology/volume-39/issue-3/02724634.2019.1649681/Cryodrakon-boreas-gen-et-sp-nov-a-Late-Cretaceous-Canadian/10.1080/02724634.2019.1649681.full','Pterosaur iz Alberte.'],
+  ['Paleobiology Database: Dinosaur Park Formation','https://paleobiodb.org','Koje su životinje i biljke nađene u ovim slojevima.'],
+  ['GBIF: opažanja životinja i biljaka u parku','https://www.gbif.org','Današnje životinje i biljke.']]};
 /** izvori za ono što je igrač dosad upoznao */
 export const izvoriKrajeva=d=>{const K=Object.keys(IZVORI_K).filter(k=>d.koraci?.[k]?.uvod);return K.length?[...K.flatMap(k=>IZVORI_K[k]),...IZVORI_K.metode]:null;};

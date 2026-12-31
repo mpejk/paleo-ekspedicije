@@ -4,11 +4,8 @@ import {el,ikona,izmijesaj} from './ikone.js';
 import {zvuk} from './zvuk.js';
 import {stil} from './kartice.js';
 import {razM,mojeNagrade,slaviNagrade} from './nagrade.js';
-const PI=Math.PI,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),RAD=PI/180;
-const slucaj=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-const svg=(vb,s)=>{const d=document.createElement('div');d.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb[0]} ${vb[1]}" class="met-s"><svg width="${vb[0]}" height="${vb[1]}" viewBox="0 0 ${vb[0]} ${vb[1]}">${s}</svg></svg>`;return d.firstChild;};
-const tocka=(s,e)=>{const m=s.getScreenCTM();return m?[(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d]:[0,0];};
-const povuci=(s,fn,gore)=>{let id=null;s.style.touchAction='none';s.onpointerdown=e=>{id=e.pointerId;try{s.setPointerCapture(id);}catch{}fn(tocka(s,e),true);};s.onpointermove=e=>{if(e.pointerId===id)fn(tocka(s,e),false);};s.onpointerup=s.onpointercancel=e=>{if(e.pointerId===id){id=null;gore?.();}};};
+import {PI,cl,RAD,slucaj,svg,tocka,povuci} from './met-alat.js';
+import {NOVE} from './metode-b.js';
 const SMJER=['sjever','sjeveroistok','istok','jugoistok','jug','jugozapad','zapad','sjeverozapad'],PREMA=['sjeveru','sjeveroistoku','istoku','jugoistoku','jugu','jugozapadu','zapadu','sjeverozapadu'];
 /** okvir jedne metode: naslov, uputa, pozornica i gumb */
 function okvir(host,M,vj){const p=el('div','met');p.setAttribute('role','dialog');p.setAttribute('aria-label',M.n);const v=el('header','met-v'),i=el('span','met-i'),n=el('div'),x=el('button','okrugli mala-x','×');i.append(ikona(M.ik));n.append(el('b','',M.n),el('small','',M.en));x.type='button';x.setAttribute('aria-label','Odustani');v.append(i,n,x);const t=el('p','met-p');t.setAttribute('role','status');const s=el('div','met-o'),k=el('div','met-k');p.append(v,t,s,k);host.append(p);
@@ -107,6 +104,7 @@ export const METODE={
  srodstvo:{n:'Tko je kome rod',en:'cladistics',ik:'sapa',f:srodstvo,v:'anatomija',ideja:'Rođaci dijele osobine koje su naslijedili od zajedničkog pretka. Tko dijeli više novih osobina, bliži je rod.',kako:['Napravi tablicu osobina.','Spoji dvoje koji dijele najviše.','Ponavljaj dok ne dobiješ stablo.'],zamka:'Slično ne znači uvijek srodno. Kljun imaju i kornjača i papiga. To je konvergencija.',tko:'Tako danas rade svi paleontolozi, a stabla slažu računala.'},
  otisak:{n:'Otisak pijeska',en:'geochemical fingerprint',ik:'munja',f:otisak,v:'zakljucivanje',ideja:'Dok kost leži u zemlji, upija tvari iz vode i pijeska. Zato kosti s istog nalazišta imaju sličan sastav.',kako:['Uređaj obasja kost rendgenskim zrakama.','Svaka tvar zasvijetli na svoj način.','Usporedi otisak s poznatim nalazištima.'],zamka:'Jedan otisak nije dovoljan za sud. Traže se i drugi dokazi, na primjer pijesak u pukotinama.',tko:'U Mongoliji su snimili stotine kostiju i pijesaka da bi ukradene fosile mogli vratiti.'},
  pokus:{n:'Pokus umjesto nagađanja',en:'functional morphology',ik:'oko',f:pokus,v:'zakljucivanje',ideja:'Oblik kosti govori čemu je mogla služiti. Da ne bi samo nagađali, znanstvenici naprave model i isprobaju ga.',kako:['Postavi pitanje na koje pokus može odgovoriti.','Promijeni samo jednu stvar.','Zaključi samo ono što je pokus pokazao.'],zamka:'Pokus kaže što je pandža mogla, a ne što je Velociraptor zaista radio. Zato je važan i fosil dvoboja.',tko:'Godine 2005. napravljena je robotska noga s pandžom. Bola je, ali nije rezala.'}};
+Object.assign(METODE,NOVE);
 export const zna=(d,id)=>!!d.metode?.[id];
 export const naucene=d=>Object.keys(METODE).filter(id=>zna(d,id));
 /** pokreni metodu; host je element preko kojeg se crta. Vraća broj zvjezdica ili 0 ako je igrač odustao. */
