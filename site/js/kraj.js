@@ -19,7 +19,7 @@ export const ravno=(h,x,z,[cx,cz,r,y,R])=>lerp(y,h,smooth(r,R||r*1.8,Math.hypot(
 export async function mrak(w,fn,boja='#0b2229'){w.zamrzni(true);const b=w.q('.bljesak');b.style.background=boja;b.classList.add('pun');await w.cekaj(.5);await fn?.();if(w.igrac)w.kam.skok(w.igrac.pos);await w.cekaj(.15);b.classList.remove('pun');w.zamrzni(false);}
 /** zajednički alat za obje scene jednog kraja */
 function alat(w,K,M,t){/* za provjeru */setTimeout(()=>{w._X=X0;});const X0=alat0(w,K,M,t);return X0;}
-function alat0(w,K,M,t){const st=w.app.st,Z=st.koraci(K.id);for(const k of['vid','vd','skr'])Z[k]||(Z[k]={});return{w,K,M,Z,t,st,S:w.prikaz.scene,y:(x,z)=>t.y(x,z),na:(x,z,d=0)=>new V(x,t.y(x,z)+d,z),kartica:(...a)=>dajKarticu(w,...a),moc:id=>moc(st.d,id),
+export function alat0(w,K,M,t){const st=w.app.st,Z=st.koraci(K.id);for(const k of['vid','vd','skr'])Z[k]||(Z[k]={});return{w,K,M,Z,t,st,S:w.prikaz.scene,y:(x,z)=>t.y(x,z),na:(x,z,d=0)=>new V(x,t.y(x,z)+d,z),kartica:(...a)=>dajKarticu(w,...a),moc:id=>moc(st.d,id),
   mesh(g,m,x,z,o={}){const q=new THREE.Mesh(g,m);q.position.set(x,t.y(x,z)+(o.dy||0),z);q.rotation.set(o.rx||0,o.ry||0,o.rz||0);q.scale.setScalar(o.s||1);q.castShadow=o.cast!==false;q.receiveShadow=true;w.prikaz.scene.add(q);return q;},
   /** nasumično sijanje bilja i kamenja */
   sij(r,n,R,f){const o=[];let q=0;while(o.length<n&&q++<n*16){const x=(r()-.5)*2*R,z=(r()-.5)*2*R,h=t.y(x,z),e=f(x,z,h,t.slope(x,z));if(e){if(e.c?.isColor)e.c=e.c.toArray();o.push({x,z,y:h-(e.dy??.05),ry:r()*6.28,s:1,...e});}}return o;}};}

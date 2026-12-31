@@ -1,12 +1,12 @@
 // Ormar: oprema dobivena znanjem. Lik se odmah vidi u njoj, a svoju karticu igrač može pokazati drugima.
 import {h,ikona,zvuk,poruka,oblik} from './ui.js';
-import {NAGRADE,SLOT,imaNagradu,nosi,obuci,razM,RAZ_IME,bodoviZ,mojeNagrade} from './nagrade.js';
+import {NAGRADE,SLOT,imaNagradu,nosi,obuci,razM,RAZ_IME,bodoviZ,mojeNagrade,zivota} from './nagrade.js';
 import {METODE,radi,zna} from './metode.js';
 import {RAZINE} from './podaci.js';
 import {igraci} from './igraci.js';
 import {stil} from './kartice.js';
 /** što još treba za komad opreme; prazno ako igrač o tome još ne smije znati */
-const kako=(d,q)=>{const[v,a,b]=q.u;if(v==='m')return zna(d,a)?`${RAZ_IME[b]}: ${METODE[a].n}`:'';if(v==='o'){const n=Object.keys(d.spojeno||{}).length;return n||Object.keys(d.kartice||{}).length?`${a} otkrića na ploči (imaš ${n})`:'';}return d.koraci?.[a]?.uvod?'Zlato: Utrka kroz vrijeme':'';};
+const kako=(d,q)=>{const[v,a,b]=q.u;if(v==='m')return zna(d,a)?`${RAZ_IME[b]}: ${METODE[a].n}`:'';if(v==='o'){const n=Object.keys(d.spojeno||{}).length;return n||Object.keys(d.kartice||{}).length?`${a} otkrića na ploči (imaš ${n})`:'';}if(v==='z')return d.koraci?.[a]?.foto?`Postani dinosaur: ${b} zvjezdica (imaš ${zivota(d,a)})`:'';return d.koraci?.[a]?.uvod?'Zlato: Utrka kroz vrijeme':'';};
 export function ormar(_,app){const d=app.st.d,lik=h('div.or-l'),pl=h('div.or-p'),el=h('div.ormar',lik,pl);let P=null,ziv=null;
   const pokazi=async id=>{if(!P?.st)return;const q=nosi(d,'prat');if(ziv?.id!==q){ziv?.z.obj.parent?.remove(ziv.z.obj);ziv=null;if(q){const{pratitelj}=await import('./oprema.js');const z=await pratitelj(q);if(nosi(d,'prat')!==q||!P?.v)return;const az=P.st.az,m=[-.66*Math.cos(az)+.12*Math.sin(az),.66*Math.sin(az)+.12*Math.cos(az)];z.pos.set(m[0],0,m[1]);z.yaw=Math.atan2(-Math.cos(az+.75),Math.sin(az+.75));P.v.obj.parent.add(z.obj);ziv={id:q,z,m};}}void id;};
   const crt=()=>{const M=mojeNagrade(d),bz=bodoviZ(d);/* najprije ono što igrač već ima, zatim ono što može osvojiti */const L=NAGRADE.filter(q=>imaNagradu(d,q)||kako(d,q)).sort((a,b)=>imaNagradu(d,b)-imaNagradu(d,a)||Object.keys(SLOT).indexOf(a.s)-Object.keys(SLOT).indexOf(b.s));const red=[h('div.or-r',L.map(q=>{const ima=imaNagradu(d,q),k=kako(d,q),na=nosi(d,q.s)===q.id;return h('button.or-k'+(ima?'':'.zak'),{type:'button','aria-pressed':ima?String(na):null,onclick:async()=>{zvuk.klik();if(ima){obuci(app,q.id,!na);P?.v?.oboji(app.st.d.izgled);if(P?.v)P.v.mah=.9;await pokazi(q.id);crt();return;}if(q.u[0]==='m'){const z=await radi(app,document.body,q.u[1]);if(z){P?.v?.oboji(app.st.d.izgled);await pokazi();crt();}return;}poruka(k+'.');}},h('img',{src:`img/op/${q.id}.webp`,alt:'',loading:'lazy',width:130,height:130}),h('b',ima?q.n:'Tajna oprema'),h('small',ima?(na?'Nosiš':'Stavi'):k));}))];

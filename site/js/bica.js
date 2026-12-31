@@ -79,7 +79,7 @@ const VRSTE={trex:[Dvonozac,{scale:2.6,bump:.9,cell:.9}],teropod:[Dvonozac,{scal
  velociraptor:[Dvonozac,{scale:9,bump:.45,cell:0}],citipati:[Dvonozac,{scale:8,bump:.45,cell:0}],allosaurus:[Dvonozac,{scale:3.2,bump:.9,cell:.9}],gorgosaurus:[Dvonozac,{scale:3.2,bump:.9,cell:.9}],
  protoceratops:[Cetveronozac,{scale:7,bump:.9,cell:.8}],centrosaurus:[Cetveronozac,{scale:3,bump:1,cell:.75}],parasaurolophus:[Cetveronozac,{scale:3.2,bump:.9,cell:.85}],euoplocephalus:[Cetveronozac,{scale:3,bump:1,cell:.6}],stegosaurus:[Cetveronozac,{scale:2.8,bump:1,cell:.75}],diplodocus:[Cetveronozac,{scale:1.8,bump:1,cell:.6}]};
 export const vrste=Object.keys(VRSTE);
-export async function stvori(ime,o={}){const[C,m,x]=VRSTE[ime];const z=new C(await bice3D(ime,skinMat({...m,prozor:ime!=='pas'})),{...x,...o});z.ime=ime;return z;}
+export async function stvori(ime,o={}){const[C,m,x]=VRSTE[ime];const z=new C(await bice3D(ime,skinMat({...m,...(ime==='protoceratops'&&o.scale<.45?{scale:3,bump:.3,cell:.2}:{}),prozor:ime!=='pas'})),{...x,...o});z.ime=ime;/* krila s pravim perima */if(ime==='citipati'||ime==='velociraptor')(await import('./perje.js')).opernati(z);return z;}
 /** jednostavno lutanje unutar kruga */
 export class Lutanje{
   constructor(z,{cx=0,cz=0,r=20,v=1,pauza=[3,9],moze=null,rnd=Math.random}={}){Object.assign(this,{z,cx,cz,r,vb:v,pauza,moze,rnd});this.c=null;this.p=0;this.v=0;}

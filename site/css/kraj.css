@@ -79,3 +79,15 @@ body>.met,body>.ploca{position:fixed;z-index:120}
 /* tihi gumb na tamnoj podlozi */
 .nova-k .gumb:not(.glavni),.stup .gumb:not(.glavni),.kar-p .gumb:not(.glavni),.ormar .gumb:not(.glavni){color:#fff;border-color:#ffffff8c;background:#ffffff14}
 .utr p{margin:6px 0 0;font:700 16px/1.2 var(--natpis);max-width:min(300px,64vw)}.utr p:empty{display:none}.utr .da{color:#1c7a3f}.utr .ne{color:#b3391c}
+/* postani dinosaur */
+.ziv-i{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;overflow:auto;padding:calc(20px + var(--vrh)) max(16px,var(--de)) calc(20px + var(--dolje)) max(16px,var(--lj));background:#06262ee8;pointer-events:auto}
+.ziv-i h2{margin:0;color:#fff;font:800 32px/1.1 var(--natpis)}
+.ziv-i>.gumb{background:none;color:#fff;border:2px solid #ffffffa6;flex:none}
+.ziv-r{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:14px;width:100%;justify-content:center}
+.ziv-k{display:grid;justify-items:center;gap:4px;padding:12px 10px 14px;border:0;border-radius:20px;background:#14505b;color:#fff;font:inherit;cursor:pointer;text-align:center}
+.ziv-k img{width:100%;height:120px;object-fit:contain}.ziv-k b{font:800 21px/1.15 var(--natpis)}.ziv-k small{font-size:16px;color:#cfe9e9}
+.ziv-k:focus-visible{outline:3px solid #ffc23d;outline-offset:2px}.ziv-k.zak{background:#0d3a43;cursor:default}.ziv-k.zak img{filter:brightness(0);opacity:.45}
+.ziv-z{display:flex;gap:4px;margin-top:4px}.ziv-z svg{width:22px;height:22px;fill:#ffffff2e}.ziv-z svg.da{fill:#ffc23d}
+.utr-m.m0{color:#7fa3a8}
+@media(max-width:620px) and (orientation:portrait){.ziv-r{grid-template-columns:minmax(0,420px);gap:12px}.ziv-k{grid-template-columns:120px 1fr;grid-template-rows:auto auto auto;justify-items:start;text-align:left;column-gap:14px;align-items:center}.ziv-k img{grid-row:1/4;height:92px}}
+@media(max-height:480px){.ziv-i{gap:10px}.ziv-i h2{font-size:24px}.ziv-k img{height:84px}.ziv-k{padding:8px}}

@@ -1,6 +1,7 @@
 // Utrka kroz vrijeme: vozilom kroz vrata s imenima geoloških razdoblja, od najstarijeg do danas.
 import {THREE,rng} from './jezgra.js';
-import {el,ikona} from './svijet.js';
+import {el} from './svijet.js';
+import {medalja} from './medalja.js';
 import {zvuk} from './zvuk.js';
 import {RAZDOBLJA} from './podaci.js';
 import {mojeNagrade,slaviNagrade,RAZ_IME} from './nagrade.js';
@@ -30,6 +31,5 @@ export function utrka(X,{start,kratka,duga}){const{w,Z,st,t,S}=X;const tk=w.tock
       return false;}));
     zvuk.napetost(0);hud.remove();[...G.keys()].forEach(skini);w._utrka=null;X.prisila=null;X.prekid=null;if(w.gotovo)return;X.korak();if(kr!=='cilj')return void w.obavijest('Utrka je prekinuta','Čeka te kod kampa kad poželiš.','vrijeme',{k:'utr'});
     const uk=vr+gr*5,med=dug?(gr===0&&uk<=T?3:2):1,pr=mojeNagrade(st.d).map(n=>n.id),bolje=med>(Z.utrka||0);if(bolje)Z.utrka=med;if(dug)Z.utV=Math.max(Z.utV||0,Math.round(2000-uk));st.spremi();w.app.vjestina('slojevi',gr?1:3);if(w.igrac)w.igrac.v=0;
-    w.zamrzni(true);const p=el('div','nova-k utr-k'),mz=el('div','utr-m m'+med);p.setAttribute('role','dialog');mz.append(ikona('zvijezda'));const r=el('div','red'),b1=el('button','gumb','Dosta za sad'),b2=el('button','gumb glavni',dug?'Još jednom':'Na dugu stazu');b1.type=b2.type='button';r.append(b1,b2);p.append(el('b','nova-k-n',`${RAZ_IME[med]}!`),mz,el('h3','',`${vrijeme(uk)}${gr?`, ${gr===1?'jedna greška':`grešaka: ${gr}`}`:', bez greške'}`),el('p','',med===3?'Znaš cijeli stup vremena napamet!':med===2?`Za zlato: bez greške i ispod ${vrijeme(T)}.`:'Sad možeš na dugu stazu: svih 12 razdoblja.'),r);w.ui.append(p);zvuk.nalaz();b2.focus({preventScroll:true});
-    const op=await new Promise(res=>{b1.onclick=()=>res(0);b2.onclick=()=>res(1);});zvuk.klik();p.remove();if(bolje)await slaviNagrade(w.app,w.ui,pr);w.zamrzni(false);if(op)await pokreni();}
+    w.zamrzni(true);const op=await medalja(w,{med,redak:`${vrijeme(uk)}${gr?`, ${gr===1?'jedna greška':`grešaka: ${gr}`}`:', bez greške'}`,tekst:med===3?'Znaš cijeli stup vremena napamet!':med===2?`Za zlato: bez greške i ispod ${vrijeme(T)}.`:'Sad možeš na dugu stazu: svih 12 razdoblja.',da:dug?'Još jednom':'Na dugu stazu'});if(bolje)await slaviNagrade(w.app,w.ui,pr);w.zamrzni(false);if(op)await pokreni();}
   return tk;}
