@@ -1,6 +1,6 @@
 // Rast: stupnjevi vještina, zadaci koji se sami računaju i sadržaj koji se otključava s razinom.
 import {PITANJA} from './pitanja.js';
-import {RJECNIK,ZADACI,RAZINE} from './podaci.js';
+import {RJECNIK,ZADACI,RAZINE,smije} from './podaci.js';
 import {ZNANJE} from './iskra-znanje.js';
 import {ISTRAZIVANJA} from './istrazivanja.js';
 import {DANI} from './kalendar.js';
@@ -47,7 +47,7 @@ export function ukljuci(p){if(p.ukljucen)return;p.ukljucen=true;const nov=(L,x,k
   for(const t of p.teme||[])if(!nov(ZNANJE,t,'id'))ZNANJE.push(t);}
 export async function ucitajPakete(app){try{const r=await fetch('data/paketi.json',{cache:'no-cache'});const L=(await r.json()).paketi;const P=await Promise.all(L.map(n=>fetch(`data/paketi/${n}.json`,{cache:'no-cache'}).then(r=>r.json()).catch(e=>{console.warn('paket',n,e);return null;})));PAKETI.length=0;PAKETI.push(...P.filter(Boolean));}catch(e){console.warn('paketi',e);}osvjeziPakete(app);}
 /** otključa sve što odgovara razini; vraća novootključene */
-export function osvjeziPakete(app){const r=app.razina(),o=[];for(const p of PAKETI)if((p.razina||0)<=r&&!p.ukljucen){ukljuci(p);o.push(p);}return o;}
+export function osvjeziPakete(app){const r=app.razina(),o=[];for(const p of PAKETI)if((p.razina||0)<=r&&!p.ukljucen&&smije(app.st.d,JSON.stringify(p))){ukljuci(p);o.push(p);}return o;}
 export const otkljucani=()=>PAKETI.filter(p=>p.ukljucen);
 export const iduci=app=>PAKETI.filter(p=>!p.ukljucen).sort((a,b)=>(a.razina||0)-(b.razina||0))[0]||null;
 export const imeRazine=r=>RAZINE[r]?.[0]||RAZINE.at(-1)[0];

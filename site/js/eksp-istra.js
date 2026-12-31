@@ -1,4 +1,6 @@
 // Ekspedicija 1: otisci dinosaura na obali Istre.
+import {otkrijBrzinu} from './brzina.js';
+import {saProjektora} from './bista.js';
 import {THREE,Teren,Voda,U,rng,noise2,fbm2,lerp,smooth,clamp,dijelovi,plantMat,stoneMat,propMat,skinMat,damp,obris} from './jezgra.js';
 import {stvori,Lutanje,brzinaIzKoraka} from './bica.js';
 import {TragPloca,SvjeziTragovi} from './trag.js';
@@ -37,13 +39,12 @@ async function danas(w){
   // ploča s otiscima
   const ploca=new TragPloca({W:13,D:6.5,tragovi:tragovi()});ploca.mesh.position.set(PL.x,.80,PL.z);S.add(ploca.mesh);const st=w.app.st,gotovo=st.d.koraci?.istra||{};if(gotovo.ocisceno)ploca.ocistiSve();
   const base=t.y.bind(t);t.y=(x,z)=>{const u=x-PL.x,v=z-PL.z;if(Math.abs(u)<6.4&&Math.abs(v)<3.15)return Math.max(base(x,z),.80+ploca.h(u,v)*.8);return base(x,z);};
-  const kp=await kamp(w,{sator:[-20,-8.5,.4],stol:[-15.2,-9.6,-.3],sanduk:[-17.6,-4.6,.9],vrata:[-3,-9,Math.PI*.12],zast:[[PL.x-6.9,PL.z-2.2],[PL.x+6.8,PL.z-2.1]]});
+  const kp=await kamp(w,{sator:[-20,-8.5,.4],stol:[-15.2,-9.6,-.3],sanduk:[-17.6,-4.6,.9],vrata:[-3,-9,Math.PI*.12],zast:[[PL.x-6.9,PL.z-2.2],[PL.x+6.8,PL.z-2.1]],iskra:['Istra je tada bila plitko, toplo more s blatnim otocima, kao danas Bahami.','Trag u blatu se osušio, a novo ga je blato prekrilo. Tako je ostao sačuvan.']});
   await w.igracNa(-13,-5.5,-.55);w.kam.pitch=.2;
   const C=new THREE.Vector3(PL.x,.8,PL.z),lok=(x,z)=>new THREE.Vector3(PL.x+x,.8,PL.z+z);
   const Z=st.koraci('istra');
   const tP=w.tocka({pos:C.clone().add(new THREE.Vector3(-3.5,0,-1)),r:5.2,ikona:'mjera',naziv:'Kamena ploča',radnja:'Istraži ploču',uvjet:()=>!Z.izracun,akcija:()=>radi()});
   const tV=w.vremeplov({pos:new THREE.Vector3(-3,2,-9),r:3.2,dy:3.9,spremno:()=>!!Z.izracun,jos:()=>[{t:Z.ocisceno?`Vremeplov još spava. Treba mu brzina dinosaura. Na ploči još moraš ${Z.korak?'izračunati visinu kuka':Z.stopalo?'izmjeriti duljinu koraka':'izmjeriti stopalo i korak'}.`:'Vremeplov još spava. Probudit će ga brzina dinosaura iz otisaka. Prvo očisti ploču kod narančastih zastavica.',gumb:'Idem na ploču'}],kamo:()=>w.scena(proslost,{naslov:'Istra prije 100 milijuna godina',portal:true})});
-  w.tocka({pos:new THREE.Vector3(-15.2,2,-9.6),r:2.6,ikona:'razgovor',naziv:'Razgovor s Iskrom',radnja:'Pitaj Iskru',vidi:12,akcija:()=>w.govor(['Istra je tada bila plitko, toplo more s blatnim otocima, kao danas Bahami.','Trag u blatu se osušio, a novo ga je blato prekrilo. Tako je ostao sačuvan.'])});
   const skup=sakupljanje(w,{K,skup:'istra',predmeti:[['rudist',2.5,12.6],['nerinea',-9,7],['numulit',22,3],['jezinac',30,9.5],['rudist',-24,9],['obican_kamen',-4,4],['konkrecija',17,-3]]});
   async function radi(){
     if(!Z.ocisceno){await w.kadar(C.clone().add(new THREE.Vector3(0,p.cam.aspect<1?13.4:8.6,.02)),C,p.cam.aspect<1?new THREE.Vector3(1,0,0):new THREE.Vector3(0,0,-1));await cisti();await w.cekaj(.6);w.vratiKadar();st.korak('istra','ocisceno');
@@ -54,7 +55,7 @@ async function danas(w){
       const tri=[4,5,6].map(i=>ploca.tr[i]),V3=o=>({x:PL.x+o.x,z:PL.z+o.z}),peta=o=>lok(o.x-.5*FL*Math.cos(o.a),o.z+.5*FL*Math.sin(o.a)),sau=ploca.tr.filter(o=>o.tip!=='troprsti').map(V3);w._pl={sau,tri:tri.map(V3)};
       await mjeri(w.ui,p.cam,new THREE.Plane(new THREE.Vector3(0,1,0),-.8),{ploha:[lok(-5.8,-2.7),lok(5.8,2.7)],mete:[peta(a),peta(b)],oznake:tri.map((o,i)=>({p:lok(o.x,o.z),k:new THREE.Vector3(FL*.8,0,0),t:String(i+1)})),provjeri:provjeraKoraka(tri.map(V3),FL,[{L:sau,r:.55,t:'To je trag sauropoda, velike okrugle stope. Mi mjerimo teropoda, male otiske s tri prsta.'}]),a:lok(a.x+.1,a.z+1),b:lok(a.x+1,a.z+1),cilj:SL*100,tol:.06,naslov:'Duljina koraka',uputa:'Od pete otiska 1 do pete otiska 3.',savjet:'Oba kraja stavi na petu.'});zvuk.tocno();st.korak('istra','korak',210);w.vratiKadar();}
     if(!Z.izracun){await racun(w,{t:'Kuk je visok oko 4 stopala. Koliko je to?',racun:'4 × 31 cm',tocno:124,jedinica:'cm',zasto:'Kuk na 124 cm! Leđa bi mu bila otprilike u visini tvoje glave.',savjet:'4 × 30 je 120. Dodaj još 4 × 1.'});
-      const kmh=V*3.6;await w.govor([{t:`Iz kuka i koraka dobijemo brzinu: ${kmh.toFixed(1).replace('.',',')} km na sat. Pogledaj kako je to izgledalo!`,gumb:'Gledam'}]);await duh();await w.govor([{t:'Za tebe lagani trk, a za njega šetnja! Vremeplov je spreman. Idemo k njemu!',gumb:'Idemo'}]);st.korak('istra','izracun',+kmh.toFixed(1));w.app.vjestina('mjerenje',2);w.app.vjestina('tragovi',3);w.nalaz('otisak_teropod');}
+      const kmh=V*3.6;await w.govor([{t:'Imamo kuk i korak. Iz njih možemo doznati brzinu! Pokazat ću ti na živom teropodu.',gumb:'Pokaži mi'}]);await otkrijBrzinu(w,{kuk:KUK,korak:SL,stopalo:FL});await w.govor([{t:'A sad ga pogledaj na ploči. Stopala mu sjedaju točno u otiske.',gumb:'Gledam'}]);await duh();await w.govor([{t:'Za tebe lagani trk, a za njega šetnja! Vremeplov je spreman. Idemo k njemu!',gumb:'Idemo'}]);st.korak('istra','izracun',+kmh.toFixed(1));w.app.vjestina('mjerenje',2);w.app.vjestina('tragovi',3);w.nalaz('otisak_teropod');}
     korak();
   }
   /** proziran teropod prijeđe ploču izračunatom brzinom, a stopala mu sjedaju točno u otiske */
@@ -71,7 +72,7 @@ async function danas(w){
   w.osvjezi=korak;
   zvuk.ambijent({more:1,vjetar:.35,cvrcci:.8,ptice:1,galebi:1});
   const pas=await sPsom(w,{skup:'istra',dom:[-15.5,-5.2],mjesta:[[-26,4.5],[17.5,12.8],[-7.5,11.2]]});
-  return{cudno:{id:'istra-d',uvod:()=>!!Z.uvod,slob:(x,z)=>slob(x,z,3)&&!gusto.some(([a,b,m])=>Math.hypot(a-x,b-z)<m+2.6)},glazba:'istra',naslov:'Istra, danas',tlo:'stijena',sredina:[3,-4],rub:RUB,tick:dt=>{kp.tick(dt);pas.tick(dt);skup.tick(dt);},pocetak:async()=>{korak();if(!Z.uvod){await w.govor([{t:'Bok! Ja sam Iskra Kremen, voditeljica ekspedicije. Obala Istre puna je tragova dinosaura.',en:'flint = kremen, spark = iskra'},{t:'Kost kaže kako je životinja izgledala. Otisak kaže što je radila.'},{t:'More je noću otkrilo novu ploču. Dođi do narančastih zastavica!',gumb:'Krećem'}]);st.korak('istra','uvod');}}};
+  return{cudno:{id:'istra-d',uvod:()=>!!Z.uvod,slob:(x,z)=>slob(x,z,3)&&!gusto.some(([a,b,m])=>Math.hypot(a-x,b-z)<m+2.6)},glazba:'istra',naslov:'Istra, danas',tlo:'stijena',sredina:[3,-4],rub:RUB,tick:dt=>{kp.tick(dt);pas.tick(dt);skup.tick(dt);},pocetak:async()=>{korak();if(!Z.uvod){await saProjektora(w,kp.iskra,[{t:'Bok! Ja sam Iskra Kremen, voditeljica ekspedicije. Obala Istre puna je tragova dinosaura.',en:'flint = kremen, spark = iskra'},{t:'Kost kaže kako je životinja izgledala. Otisak kaže što je radila.'},{t:'More je noću otkrilo novu ploču. Dođi do narančastih zastavica!'},{t:'Zapneš li, dođi do mog projektora ovdje na stolu i pitaj!',gumb:'Krećem'}]);st.korak('istra','uvod');w.oDnevniku();}}};
 }
 /* ------------------------------------------------------------------ */
 const hP=(x,z)=>{let h=.10+fbm2(x*.05,z*.05,4,5)*.42+fbm2(x*.16,z*.16,2,8)*.05;h=lerp(h,-1.3-(z-20)*.05,smooth(7,27,z+fbm2(x*.05,2,3,4)*9));h=lerp(h,1.25+fbm2(x*.06,z*.06,3,9)*.9,smooth(-16,-30,z+Math.sin(x*.06)*6));{const q=RUBP.d(x,z),k=smooth(-12,-22,z);if(q>-16)h=lerp(lerp(h,-3.2,smooth(-13,1,q)),h+smooth(1,14,q)*2.2,k);}const e=Math.hypot(x+3,z+4);h=lerp(.42,h,smooth(4,8,e));return h;};
@@ -90,7 +91,7 @@ async function proslost(w){
   const pt=[];for(let i=0;i<4;i++){const q=await stvori('pterosaur',{scale:.95+.25*r()});q.k=i;S.add(q.obj);q.pos.set(Math.cos(i*1.7)*26,12+i*2.2,8+Math.sin(i*1.7)*26);q.yaw=i;q.v=8;pt.push(q);}
   const kp=await kamp(w,{vrata:[-3,-4,Math.PI*.1]});kp.otvori();
   await w.igracNa(-3+6.6*Math.cos(Math.PI*.1),-4-6.6*Math.sin(Math.PI*.1)+1.2,.1);w.kam.yaw=-.62;w.igrac.yaw=-.62;w.kam.pitch=.16;w.kam.dT=4.6;
-  const mete=[{q:ter,naziv:'Teropod',id:'teropod',pon:()=>st0>0},...sau.map(q=>({q,naziv:'Sauropod',id:'sauropod',pon:()=>q.graze>.6})),...pt.map(q=>({q,naziv:'Pterosaur',id:'pterosaur',pon:()=>q.jedri}))];const F=Z.fotke||(Z.fotke={});
+  const mete=[{q:ter,naziv:'Teropod',id:'teropod',pon:({gleda})=>st0>0||gleda},...sau.map(q=>({q,naziv:'Sauropod',id:'sauropod',pon:()=>q.graze>.6})),...pt.map(q=>({q,naziv:'Pterosaur',id:'pterosaur',pon:()=>q.jedri}))];const F=Z.fotke||(Z.fotke={});
   const ime={teropod:'teropoda',sauropod:'sauropoda',pterosaur:'pterosaura'};
   const tV=w.vremeplov({pos:new THREE.Vector3(-3,.4,-4),r:2.8,naziv:'Povratak',radnja:'Vrati se u današnjicu',dy:3.7,ostani:()=>!Z.foto&&`Još nam treba snimka: ${Object.keys(ime).filter(k=>!F[k]).map(k=>ime[k]).join(', ')}. Vratiti se ipak u današnjicu? Ovamo možeš doći ponovno.`,kamo:async()=>{await naPovratku(w,[['trag',!!Z.foto,{t:'Teropod je prošao po blatu. Kako njegov trag postane fosil?',o:['Blato se mora osušiti i brzo ga mora prekriti novi sloj','More mora isprati trag','Dinosaur mora stati na isto mjesto još jednom'],tocno:0,zasto:'Suho blato čuva oblik, a novi ga sloj štiti. Slojevi se poslije razdvoje kao stranice knjige.'}]]);return w.scena(danas,{naslov:'Istra, danas',portal:true});}});
   const fb=w.app.gumbFoto(w,async()=>{await snimanje(w,mete,{F,mjesto:'Istra, kreda'});if(Object.keys(ime).every(k=>F[k])&&!Z.foto){st.korak('istra','foto');await slavlje(w);}kor();});
@@ -99,5 +100,5 @@ async function proslost(w){
   return{cudno:{id:'istra-p',uvod:()=>!!Z.uvodP,zvuk:{more:.55,vjetar:.4,kukci:.7,ptice:.6,daleko:1}},zivotinje:{ter,sau,pt},tijela:[ter,...sau],glazba:'istra_p',naslov:'Istra, prije 100 milijuna godina',tlo:'blato',sredina:[-3,-4],rub:RUBP,
     tick:dt=>{kp.tick(dt);const P=w.igrac.pos,d=Math.hypot(ter.pos.x-P.x,ter.pos.z-P.z);if(st0>0){st0-=dt;ter.v=damp(ter.v,0,3,dt);ter.turn=damp(ter.turn,0,3,dt);ter.gledaj({x:P.x,y:P.y+1,z:P.z});}else{const c=pute[pi];ter.skreni(c,dt,1.4,.5);ter.v=damp(ter.v,V,1.2,dt);if(Math.hypot(c.x-ter.pos.x,c.z-ter.pos.z)<2.5)pi=(pi+1)%pute.length;ter.gledaj(d<9?{x:P.x,y:P.y+1,z:P.z}:null);if(d<(w.slob?8:6)&&!ter.vidio){st0=w.slob?5:3.2;ter.vidio=8;ter.jawT=.8;zvuk.dubok(.35,88);setTimeout(()=>ter.jawT=0,1100);}}ter.vidio=Math.max(0,(ter.vidio||0)-dt)||0;ter.tick(dt);
       sl.forEach(l=>l.tick(dt));sau.forEach(q=>q.tick(dt));for(const q of pt){const a=U.uTime.value*.16+q.k*1.6,R=17+q.k*5;const c={x:-6+Math.cos(a)*R,z:4+Math.sin(a)*R};q.skreni(c,dt,1.2,.7);q.pos.y=damp(q.pos.y,7.5+q.k*2.4+Math.sin(a*2)*2,.6,dt);q.v=8;q.tick(dt);}},
-    pocetak:async()=>{kor();if(!Z.uvodP){await w.govor([{t:'Stigli smo u kredu! Isto mjesto, 100 milijuna godina ranije.',en:'Cretaceous = kreda'},{t:'Vidiš teropoda? Hoda baš onom brzinom iz tvog računa.'},{t:'Fotoaparatom snimi teropoda, sauropoda i pterosaura. Pterosaur nije dinosaur, nego leteći rođak.',gumb:'Snimam'}]);st.korak('istra','uvodP');}},dispose:()=>fb.remove()};
+    pocetak:async()=>{kor();if(!Z.uvodP){await w.govor([{t:'Stigli smo u kredu! Isto mjesto, 100 milijuna godina ranije.',en:'Cretaceous = kreda'},{t:'Vidiš teropoda? Hoda baš onom brzinom iz tvog računa.'},{t:'Fotoaparatom snimi teropoda, sauropoda i pterosaura. Pterosaur nije dinosaur, nego leteći rođak.',gumb:'Snimam'}]);st.korak('istra','uvodP');if(w.kam.glava&&!st.d.uvis)w.obavijest('Pogledaj uvis!',matchMedia('(pointer:coarse)').matches?'Povuci prstom po gornjem dijelu zaslona.':'Povuci mišem prema gore.','oko',{traje:9});}},dispose:()=>fb.remove()};
 }

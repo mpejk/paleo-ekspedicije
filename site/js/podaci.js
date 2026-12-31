@@ -1,20 +1,47 @@
 // Sadržaj stranice: ekspedicije, vrste, fosili, nalazišta, rječnik, zadaci. Izvori su popisani u js/roditelji.js.
 export const EKSPEDICIJE=[
  {id:'more',ime:'Zub iz dubine',mjesto:'Atlantik i Zagreb',ma:15,doba:'Miocen',dobaEn:'Miocene',boja:'#ffee3b',uzorak:'lapor',stijena:'lapor i pješčenjak',
-  kratko:'Zaroni po zub megalodona, a onda zaplivaj iznad budućeg Zagreba.',alat:'Mjerenje zuba',
+  kratko:'Na dnu mora leži nešto oštro i veće od tvog dlana.',alat:'Mjerenje zuba',
   koraci:[['zubi','Pronađi pet zuba',z=>popc(z.zubi)>=5],['duljina','Izmjeri zub i izračunaj duljinu'],['foto','Snimi život u Paratethysu']]},
  {id:'cerrejon',ime:'Kost broj 12',mjesto:'Cerrejón, Kolumbija',ma:58,doba:'Paleocen',dobaEn:'Paleocene',boja:'#fda75f',uzorak:'ugljen',stijena:'ugljen i glina',
-  kratko:'Čije su kosti iz rudnika ugljena? Provjeri, pa čamcem u močvaru.',alat:'Usporedba kostiju',
+  kratko:'U rudniku ugljena leže kosti koje nitko ne prepoznaje. Čije su?',alat:'Usporedba kostiju',
   koraci:[['kornj','Pronađi oklop kornjače'],['nad','Skupi tri kralješka',z=>popc(z.nad)>=3],['sirina','Usporedi i izmjeri kralježak'],['duljina','Prošetaj duljinu zmije'],['foto','Snimi Titanobou']]},
  {id:'hellcreek',ime:'Div u brdu',mjesto:'Hell Creek, Montana',ma:66,doba:'Kraj krede',dobaEn:'Late Cretaceous',boja:'#a6d84a',uzorak:'pijesak',stijena:'pješčenjak i muljnjak',
-  kratko:'Iskopaj T. rexa, složi mu kostur i prikradi mu se s fotoaparatom.',alat:'Iskopavanje i slaganje kostura',
+  kratko:'Kiša je isprala brdo i iz njega viri kost. Nečija jako velika.',alat:'Iskopavanje i slaganje kostura',
   koraci:[['kom','Prati komadiće kosti',z=>z.kom>=3],['iskop','Iskopaj bedrenu kost'],['kpg','Pogledaj crnu crtu'],['kostur','Složi kostur'],['masa','Izračunaj težinu'],['foto','Snimi tri dinosaura']]},
  {id:'istra',ime:'Tragovi na obali',mjesto:'Istra, Hrvatska',ma:100,doba:'Sredina krede',dobaEn:'mid-Cretaceous',boja:'#b3de53',uzorak:'vapnenac',stijena:'vapnenac',
-  kratko:'Izmjeri otiske, otkrij koliko je brzo hodao dinosaur, pa ga posjeti.',alat:'Čitanje tragova',
+  kratko:'More je otkrilo ploču punu otisaka. Tko je ovuda prošao?',alat:'Čitanje tragova',
   koraci:[['ocisceno','Očisti ploču s tragovima'],['stopalo','Izmjeri stopalo'],['korak','Izmjeri korak'],['izracun','Izračunaj brzinu'],['foto','Snimi tri životinje']]}
 ];
 const popc=n=>{let c=0;for(n=n||0;n;n&=n-1)c++;return c;};
 export const napredakEksp=(e,Z={})=>{const g=e.koraci.map(([k,,f])=>f?!!f(Z):!!Z[k]);return{g,n:g.filter(Boolean).length,uk:g.length,gotovo:g.every(Boolean)};};
+
+/** redoslijed igre: sljedeća se ekspedicija otkrije kad je u prethodnoj ostala najviše snimka */
+export const RED=['istra','hellcreek','cerrejon','more'];
+const krenuo=(d,i)=>!!d.koraci?.[i]?.uvod||napredakEksp(EKSPEDICIJE.find(e=>e.id===i),d.koraci?.[i]).n>0;
+/** ekspedicije koje igrač poznaje; ostale su u cijeloj igri samo upitnik */
+export const poznate=d=>{let put=true;return RED.filter(i=>{const e=EKSPEDICIJE.find(x=>x.id===i),p=napredakEksp(e,d.koraci?.[i]),da=put||krenuo(d,i);put=put&&p.n>=p.uk-1;return da;});};
+/** je li igrač već bio ondje */
+export const bio=(d,i)=>krenuo(d,i);
+/** slika ekspedicije: mjesto danas, a svijet iz prošlosti tek kad je igrač ondje bio; m = manja */
+export const slikaE=(d,i,m)=>`img/${i}${d.koraci?.[i]?.uvodP?'':'-danas'}${m?'-m':''}.webp`;
+export const gotovaE=(d,i)=>napredakEksp(EKSPEDICIJE.find(e=>e.id===i),d.koraci?.[i]).gotovo;
+export const nadjen=(d,id)=>!!d.nalazi?.some(n=>n.id===id||n.id==='bedrena_trex'&&id==='bedrenaD');
+/* riječi po kojima se prepoznaje sadržaj ekspedicije: dok igrač ondje nije bio, ne spominju se ni u kvizu, ni u rječniku, ni u knjigama */
+const TAJNA=[/* mjesto se smije spomenuti kad igrač onamo stigne, a životinja tek kad je kosti sam prepoznao */
+ ['hellcreek','uvod',/hell ?creek|montan[aiu]\b|sjevern\w+ dakot|\bsue\b/i],['hellcreek','iskop',/\bt\. ?rex|tiranosaur|tyrannosaur/i],['hellcreek','uvodP',/triceratops|edmontosa|champsosa/i],
+ ['cerrejon','uvod',/cerrej|kolumbij|ugljen/i],['cerrejon','kornj',/carbonemys|golema kornjač|kornjača velika/i],['cerrejon','sirina',/titanobo|acherontisuch|anakond|\bbo[aeu]\b/i],
+ ['more','uvod',/paratet|podsused|miocen|medvednic|atlantik|karolin/i],['more','zubi',/megalodon|shark|morsk\w+ p(as|sa|si|se|sima|som|su)\b/i],['more','uvodP',/zagrebačk\w+ kit|\bkit(a|ova|ovi|om|u)?\b/i]];
+/** smije li se tekst pokazati ovom igraču */
+export const smije=(d,...t)=>{const s=t.flat(9).filter(x=>typeof x==='string').join(' ');return TAJNA.every(([e,k,r])=>(k==='uvod'?krenuo(d,e):d.koraci?.[e]?.[k])||!r.test(s))&&(d.koraci?.istra?.uvodP||!/pterosaur|sauropod|numulit|rudist/i.test(s));};
+/* izazovi u muzeju: svaki se otključa novim otkrićem */
+export const IZAZOVI=[['bijeg',d=>nadjen(d,'trex')],['veci',d=>gotovaE(d,'hellcreek')],['stariji',d=>gotovaE(d,'hellcreek')&&['stromatolit','trilobit','amonit','pterosaur','sauropod','trex','numulit'].filter(i=>nadjen(d,i)).length>=4],['munja',d=>gotovaE(d,'cerrejon')]];
+export const izazovi=d=>IZAZOVI.filter(([k,f])=>f(d)||d.izazovi?.[k]).map(x=>x[0]);
+/* alati na radnom stolu: tek kad ih igrač upozna na terenu */
+export const ALATI=[['iskop',d=>!!d.koraci?.hellcreek?.iskop],['trag',d=>!!d.koraci?.istra?.izracun],['tragovi',d=>!!d.koraci?.istra?.izracun],['slagalica',d=>!!d.koraci?.hellcreek?.kostur],['vaga',d=>!!d.koraci?.hellcreek?.masa]];
+export const alati=d=>ALATI.filter(([,f])=>f(d)).map(x=>x[0]);
+/** izbornik se pojavi s prvim nalazom ili snimkom */
+export const imaNesto=d=>!!(d.nalazi?.length||d.zapisi?.length||d.znacke?.length);
 
 export const VJESTINE={trazenje:['Traženje','prospecting'],iskopavanje:['Iskopavanje','excavation'],anatomija:['Anatomija','anatomy'],mjerenje:['Mjerenje','measuring'],slojevi:['Slojevi i vrijeme','strata and time'],tragovi:['Tragovi','tracks'],prepoznavanje:['Prepoznavanje','identification'],promatranje:['Promatranje','observation'],zakljucivanje:['Zaključivanje','reasoning'],jezik:['Jezik struke','scientific language']};
 export const RAZINE=[['Pripravnik','trainee',0],['Preparator','preparator',18],['Terenski asistent','field assistant',45],['Istraživač','researcher',90],['Voditelj ekspedicije','expedition leader',160],['Kustos muzeja','museum curator',260],['Profesor','professor',400],['Otkrivač vrsta','discoverer of species',600]];
@@ -154,6 +181,6 @@ export const ZADACI=[
 {id:'krapina',u:[['a','Životinje koje su živjele uz neandertalce']],n:'Krapina i neandertalci',en:'Neanderthals',v:'zakljucivanje',vr:'izlet',pr:['dobre cipele','bilježnica'],odr:1,k:['Muzej krapinskih neandertalaca nalazi se blizu nalazišta Hušnjakovo.','Nalazište je 1899. počeo istraživati Dragutin Gorjanović-Kramberger, isti znanstvenik koji je proučavao zagrebačkog kita.','Prošetaj do nalazišta i promotri slojeve.','Zapiši koje su životinje živjele uz neandertalce.'],p:'Kako znamo da su neandertalci palili vatru?'},
 {id:'istra',u:[['s','Duljina otiska','cm'],['h','Dvostruki korak','cm'],['k','Teropod ili sauropod?']],r:'brzina4',n:'Pravi tragovi u Istri',en:'real dinosaur tracks',v:'tragovi',vr:'izlet',pr:['metar','fotoaparat','boca vode'],odr:1,k:['Na karti Istre odaberi nalazište. Brijuni i Kamenjak najlakši su za obitelji.','Dođi rano ujutro ili pred večer: u kosom svjetlu otisci se najbolje vide.','Izmjeri stopalo i korak, ali ništa ne čisti alatom i ništa ne nosi kući. Tragovi su zaštićeni zakonom.','Fotografiraj uz metar i zapiši mjesto.'],p:'Je li to bio teropod ili sauropod? Kako znaš?',veza:'#karte-istra'}
 ];
-export const LAB_IMENA=['Baza 66','Postaja Kreda','Laboratorij Femur','Tim Titanoboa','Institut Megalodon','Kamp K–Pg','Postaja Pangea','Ekipa Paratethys'];
+export const LAB_IMENA=['Baza 66','Postaja Kreda','Kuća fosila','Kamena stopa','Kamp Amonit','Tim Trilobit','Ekipa Femur','Postaja Pangea'];
 /* bočne slike za usporedbu veličina: širina i visina u metrima */
 export const BOK={trex:[12.73,5.08],teropod:[5.86,2.49],sauropod:[16.25,4.99],triceratops:[9.23,3.43],edmontosaurus:[10.22,3.71],megalodon:[16.27,6.09],kit:[5.48,1.22],kornjaca:[2.32,.83],krokodil:[5.5,.65],pterosaur:[2.2,1.51],titanoboa:[13.46,.68],dijete:[.42,1.36]};

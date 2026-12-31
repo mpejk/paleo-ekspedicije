@@ -1,5 +1,5 @@
 // Spajanje dvaju dnevnika istog igrača. Ništa se ne gubi: nalazi se zbrajaju, koraci ostaju otključani, a kod izbora vrijedi noviji.
-export const SAMO_OVDJE=['zvuk','glazba','citaj','kvaliteta','mentorPovijest'];
+export const SAMO_OVDJE=['zvuk','glazba','kvaliteta','mentorPovijest'];
 export const IZBOR=['lab','izgled','mentor','ime'];
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x),klon=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 const BITOVI=/^(nad|zubi)$/;

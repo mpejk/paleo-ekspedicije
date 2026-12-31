@@ -4,12 +4,10 @@ import {Stanje,slike} from './stanje.js';
 import {igraci} from './igraci.js';
 import {oblak} from './oblak.js';
 import {zaslon} from './zaslon.js';
-import {h,svg,ikona,poruka,dijalog,zvuk,put} from './ui.js';
+import {h,ikona,poruka,dijalog,zvuk,put} from './ui.js';
 import {ucitajPakete,osvjeziPakete,strogost} from './rast.js';
-import {NALAZI,RAZINE,VJESTINE,ZNACKE,EKSPEDICIJE} from './podaci.js';
+import {NALAZI,RAZINE,VJESTINE,ZNACKE,EKSPEDICIJE,poznate,bio,gotovaE,nadjen,izazovi,alati} from './podaci.js';
 const st=new Stanje();zvuk.set(st.d.zvuk!==false);zvuk.setGlazba(st.d.glazba!==false);
-const IK={ekspedicije:'<path d="m3 18 6-10 4 6 2-3 6 7Z"/><circle cx="17" cy="6" r="2"/>',lab:'<path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/>',atlas:'<path d="M4 5c3-1.500 6-1 8 1 2-2 5-2.500 8-1v14c-3-1.500-6-1-8 1-2-2-5-2.500-8-1ZM12 6v14"/>',karte:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',kviz:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.400-1 .8-1 1.700m0 3v.1"/>',dnevnik:'<path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 3v18M12 8h4M12 12h4"/>'};
-const NAV=[['pocetna','Ekspedicije','ekspedicije'],['lab','Laboratorij','lab'],['atlas','Atlas','atlas'],['karte','Karte','karte'],['kviz','Izazovi','kviz'],['dnevnik','Dnevnik','dnevnik']];
 export const app={st,kvaliteta:st.d.kvaliteta||1.75,
   bodovi(){return Object.values(st.d.vjestine).reduce((a,b)=>a+b,0);},
   razina(){const b=this.bodovi();let i=0;RAZINE.forEach((r,j)=>{if(b>=r[2])i=j;});return i;},
@@ -22,29 +20,52 @@ export const app={st,kvaliteta:st.d.kvaliteta||1.75,
   oblakKreni(){oblak.pokreni().catch(e=>console.warn(e));},
   gumbFoto(w,fn){const b=h('button.gumb-foto',{type:'button','aria-label':'Fotografiraj'},ikona('foto'));b.onclick=()=>{if(!w.zauzet)fn();};w.q('.akcije').append(b);return b;},
   /** poslije spajanja s drugim uređajem ponovno nacrtaj stranicu, ali nikad usred igre, pisanja ili kviza */
-  osvjezi(){igracGore();const r=location.hash.slice(1).split('-')[0]||'pocetna';if(svijet||!window.spremno||document.querySelector('dialog[open],.dolazak')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;if(/^(pocetna|dnevnik|putovnica|cudno|lab)$/.test(r)&&!/crtaj|lab-/.test(location.hash)){const y=scrollY;ruta().then(()=>scrollTo(0,y));}},
-  izadji(kamo){idi(kamo||'#pocetna');}
+  osvjezi(){igracGore();const r=location.hash.slice(1).split('-')[0]||'pocetna';if(svijet||list||!window.spremno||document.querySelector('dialog[open],.dolazak')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;if(/^(pocetna|dnevnik|putovnica|cudno|lab)$/.test(r)&&!/crtaj|lab-/.test(location.hash)){const y=scrollY;ruta().then(()=>scrollTo(0,y));}},
+  izadji(kamo){idi(kamo||'#pocetna');},
+  /** s radnog stola natrag u muzej, za isti stol; list je stranica koju ondje treba otvoriti */
+  uMuzej(mjesto,list){this.povratak={mjesto,list};idi('#teren-muzej');},
+  /** ista stranica ispočetka (na primjer novi krug izazova) */
+  opet(){if(list)uList(list.u,true);else ruta();}
 };
 /* na dodirnim uređajima ekspedicija se otvara preko cijelog zaslona, a izlazak iz nje to poništava */
 const dodir=()=>matchMedia('(pointer:coarse)').matches;addEventListener('click',e=>{if(e.target.closest?.('a[href^="#teren"]')&&dodir())zaslon.udji();},{capture:true});
-export const idi=u=>{if(u.startsWith('#teren')&&dodir())zaslon.udji();if(location.hash===u)ruta();else location.hash=u;};
+export const idi=u=>{if(list){if(!vanigre(u)){uList(u);return;}zatvoriList();}if(u.startsWith('#teren')&&dodir())zaslon.udji();if(location.hash===u)ruta();else location.hash=u;};
 let trenutni=null,svijet=null,red=0;const str=document.getElementById('str'),igra=document.getElementById('igra');
-const nav=document.querySelector('.vrh nav');for(const[r,n,i]of NAV)nav.append(h('a',{href:put(r),'data-r':r},svg(IK[i],{viewBox:'0 0 24 24',class:'ik','aria-hidden':'true'}),n));
-const POD={pocetna:'pocetna',lab:'lab',atlas:'atlas',karte:'karte',kviz:'kviz',dnevnik:'dnevnik',iskra:'iskra',rjecnik:'ostalo',zadaci:'ostalo',novo:'ostalo',istrazivanja:'istrazivanja',roditelji:'ostalo',podijeli:'ostalo',izgled:'pocetna',putovnica:'putovnica',kalendar:'kalendar',cudno:'cudno',igraci:'igraci'};
+const POD={pocetna:'pocetna',lab:'lab',atlas:'atlas',karte:'karte',kviz:'kviz',dnevnik:'dnevnik',iskra:'iskra',rjecnik:'ostalo',zadaci:'ostalo',novo:'ostalo',polica:'ostalo',istrazivanja:'istrazivanja',roditelji:'ostalo',podijeli:'ostalo',izgled:'pocetna',putovnica:'putovnica',kalendar:'kalendar',cudno:'dnevnik',igraci:'igraci'};
 const FUN={igraci:'igraciStr'};
-const RODITELJ={cudno:'dnevnik',putovnica:'dnevnik',kalendar:'pocetna',rjecnik:'atlas',zadaci:'dnevnik',novo:'pocetna',istrazivanja:'dnevnik',izgled:'pocetna',podijeli:'pocetna'};
+/* izbornika nema: svaka stranica pripada dnevniku ili mjestu u muzeju, a strelica vodi natrag */
+const NATRAG={putovnica:['dnevnik','Dnevnik'],karte:['dnevnik','Dnevnik'],zadaci:['dnevnik','Dnevnik'],istrazivanja:['dnevnik','Dnevnik'],atlas:['dnevnik-foto','Životinje'],dnevnik:['pocetna','Početna'],kviz:['pocetna','Početna'],iskra:['pocetna','Početna'],rjecnik:['polica','Polica'],kalendar:['polica','Polica'],polica:['pocetna','Početna'],lab:['pocetna','Početna'],novo:['polica','Polica'],roditelji:['pocetna','Početna'],podijeli:['pocetna','Početna']};
+const razlozi=a=>{const k=a.indexOf('-');return[k<0?a:a.slice(0,k),k<0?'':a.slice(k+1).replace(/-/g,'_')];};
+/** smije li se poveznica vidjeti: ne vodi do mjesta, životinje ili fosila koje igrač još nije otkrio */
+export function otkriveno(u){const[r,p]=razlozi(u.replace(/^#/,'')),d=st.d,A=alati(d);if(r==='teren')return p.startsWith('alat_')?A.includes({alat_opseg:'vaga'}[p]||p.slice(5)):p==='muzej'||poznate(d).includes(p);if(r==='atlas')return!p||nadjen(d,p);if(r==='karte')return p==='mjesta'?true:p.startsWith('mjesta')?EKSPEDICIJE.some(e=>e.id===p.slice(7))&&bio(d,p.slice(7)):!p||p.startsWith('globus')?bio(d,'hellcreek'):p==='istra'?bio(d,'istra'):true;if(r==='kviz')return p?izazovi(d).includes({dnevni:'bijeg',stariji:'stariji',veci:'veci',munja:'munja'}[p]||'bijeg'):izazovi(d).length>0;if(r==='lab')return!p?A.length>0:p==='tragovi'||p==='vaga'?A.includes(p):p==='kostur'?A.includes('slagalica'):nadjen(d,p);if(r==='rjecnik'||r==='kalendar'||r==='polica')return gotovaE(d,'istra');return r!=='pocetna';}
+/** poveznica koja se smije pokazati izvan početnog zaslona i karte u muzeju */
+export const smijeVeza=u=>otkriveno(u)&&!/^#teren-(?!alat)/.test(u);
+/* na teren se ide s početnog zaslona ili s karte u muzeju, a ne iz dnevnika */
+const ocisti=(e,r,p)=>{const vrata=r==='pocetna'||r==='karte'&&p==='put';for(const a of e.querySelectorAll('a[href^="#"]')){const u=a.getAttribute('href');if(vrata||smijeVeza(u))continue;a.matches('.gumb,.alat-r,.alat-k')?a.remove():a.replaceWith(h('span',...a.childNodes));}return e;};
+/** jedna stranica: ista radi i kao zaslon i kao list otvoren usred igre */
+async function stranica(a){let[r0,p]=razlozi(a),r=POD[r0]?r0:'pocetna';if(!st.d.lab){if(!/^(igraci|roditelji|podijeli)$/.test(r)){r='pocetna';p='';}}else if(r!=='pocetna'&&!otkriveno('#'+a)){r='dnevnik';p='';}const m=await import(`./str-${POD[r]}.js`);const v=await m[FUN[r]||r](p,app);ocisti(v.el,r,p);const s=v.el.matches?.('.sir')?v.el:v.el.querySelector?.('.sir'),q=NATRAG[r];if(q&&s&&!v.el.querySelector('.natrag,.igra-str')&&!s.matches('.igra-str'))s.prepend(h('a.natrag',{href:'#'+q[0]},ikona('izlaz'),q[1]));return v;}
+/* ---------- list: dnevnik i ostalo što se otvori usred igre. Svijet stoji, a zatvaranje vraća točno na isto mjesto. ---------- */
+let list=null;const vanigre=u=>/^#(teren|pocetna|igraci|izgled|podijeli|roditelji)/.test(u);
+async function uList(u,natrag){const L=list;if(!L)return;const a=decodeURIComponent(u.replace(/^#/,'')),n=++L.n;let v;try{v=await stranica(a);}catch(e){console.error(e);poruka('Stranica se nije otvorila. Pokušaj ponovno.');return;}if(list!==L||n!==L.n){v?.dispose?.();return;}if(!natrag&&L.u&&L.u!==u)L.stog.push(L.u);L.u=u;L.v?.dispose?.();L.v=v;L.nat.hidden=!L.stog.length;L.el.classList.toggle('igra-u-listu',!!v.el.querySelector?.('.izaz')||!!v.el.matches?.('.igra-str'));L.n1.textContent=v.naslov||'Dnevnik';L.t.replaceChildren(v.el);L.t.scrollTop=0;v.poslije?.();}
+/** otvori stranicu iznad svijeta; završi kad se list zatvori */
+export function otvoriList(w,u,naslov='Dnevnik'){if(list||!w)return Promise.resolve();return new Promise(res=>{const nat=h('button.okrugli',{type:'button','aria-label':'Natrag',onclick:()=>{zvuk.klik();const q=list?.stog.pop();if(q)uList(q,true);}},ikona('izlaz')),t=h('div.svezak-t',{tabindex:'-1'}),n1=h('b',naslov),z=h('button.gumb.glavni.svezak-z',{type:'button',onclick:()=>{zvuk.klik();zatvoriList();}},ikona('igraj'),{muzej:'Natrag u muzej',lab:'Natrag za stol'}[w.exp?.id]||'Natrag na teren'),e=h('div.svezak',{role:'dialog','aria-modal':'true','aria-label':naslov},h('header.svezak-g',nat,n1,z),t);nat.hidden=true;
+    e.addEventListener('click',ev=>{const a=ev.target.closest?.('a[href^="#"]');if(!a)return;ev.preventDefault();ev.stopPropagation();idi(a.getAttribute('href'));},true);w.stani(true);list={el:e,t,nat,n1,stog:[],n:0,u:null,v:null,w,res};document.body.append(e);uList(u);z.focus({preventScroll:true});});}
+export function zatvoriList(){const L=list;if(!L)return;list=null;L.v?.dispose?.();L.el.remove();if(window.w===L.w)L.w.stani(false);L.res();}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&list&&!document.querySelector('dialog[open]'))zatvoriList();});
 /** tko igra: slika i ime u zaglavlju, i znak je li sve spremljeno */
 export function igracGore(){const a=document.querySelector('.igrac-g'),p=igraci.akt;a.hidden=!p&&!igraci.bezImena;a.querySelector('img').src=`img/lice/${p?.ziv||'trex'}.webp`;a.querySelector('span').textContent=p?.ime||'Tko igra?';a.dataset.st=p&&oblak.radi?oblak.stanje||'ceka':'';a.setAttribute('aria-label',p?`Igra ${p.ime}. Promijeni igrača`:'Tko igra?');}
 export function osvjeziIme(){document.querySelector('.vrh .ime').textContent=st.d.lab||'Paleo Ekspedicije';}
-async function teren(id){const moj=red;const m=id.startsWith('alat_')?{default:(await import('./eksp-lab.js')).default(id.slice(5))}:await import(`./eksp-${id}.js`);const{Svijet}=await import('./svijet.js');if(moj!==red)return;document.documentElement.classList.add('u-igri');igra.hidden=false;document.querySelector('.vrh').hidden=str.hidden=document.querySelector('.dno').hidden=true;svijet=window.w=new Svijet(igra,{app,exp:m.default});kliz=zaslon.klizi(igra,svijet.prikaz);await m.default.pocni(svijet);if(moj===red)window.spremno=1;}
-let kliz=null;function zatvoriTeren(){if(!svijet)return;kliz?.();kliz=null;try{svijet.dispose();}catch(e){console.error(e);}svijet=null;window.w=null;igra.replaceChildren();igra.classList.remove('igra');igra.hidden=true;zaslon.izadji();document.documentElement.classList.remove('u-igri');document.querySelector('.vrh').hidden=str.hidden=document.querySelector('.dno').hidden=false;}
-export async function ruta(){const moj=++red;window.spremno=0;let a=decodeURIComponent(location.hash.slice(1)),k=a.indexOf('-'),r=k<0?a:a.slice(0,k),p=k<0?'':a.slice(k+1).replace(/-/g,'_');
-  if(a==='str'){str.focus();return;}zatvoriTeren();trenutni?.dispose?.();trenutni=null;
+async function teren(id){const moj=red;if(!id.startsWith('alat_')&&st.d.gdje!==id){st.d.gdje=id;st.spremi();}const m=id.startsWith('alat_')?{default:(await import('./eksp-lab.js')).default(id.slice(5))}:await import(`./eksp-${id}.js`);const{Svijet}=await import('./svijet.js');if(moj!==red)return;document.documentElement.classList.add('u-igri');igra.hidden=false;document.querySelector('.vrh').hidden=str.hidden=document.querySelector('.dno').hidden=true;svijet=window.w=new Svijet(igra,{app,exp:m.default});kliz=zaslon.klizi(igra,svijet.prikaz);await m.default.pocni(svijet);if(moj===red)window.spremno=1;}
+/** zapamti točno mjesto na kojem je igrač stao */
+function zapamti(){const m=svijet?.mjesto?.();if(m&&m!==st.d.mj&&st.d.gdje===svijet.exp.id){st.d.mj=m;st.spremi();}}
+addEventListener('visibilitychange',()=>{if(document.hidden)zapamti();});
+let kliz=null;function zatvoriTeren(){if(!svijet)return;kliz?.();kliz=null;zapamti();try{svijet.dispose();}catch(e){console.error(e);}svijet=null;window.w=null;igra.replaceChildren();igra.classList.remove('igra');igra.hidden=true;zaslon.izadji();document.documentElement.classList.remove('u-igri');document.querySelector('.vrh').hidden=str.hidden=document.querySelector('.dno').hidden=false;}
+export async function ruta(){const moj=++red;window.spremno=0;const a=decodeURIComponent(location.hash.slice(1));let[r,p]=razlozi(a);
+  if(a==='str'){str.focus();return;}zatvoriList();zatvoriTeren();trenutni?.dispose?.();trenutni=null;
   if(r==='teren'&&(EKSPEDICIJE.some(e=>e.id===p)||p.startsWith('alat_')||p==='muzej')){try{await teren(p);}catch(e){/* igrač je izašao dok se svijet još učitavao */if(moj!==red)return;console.error(e);zatvoriTeren();await dijalog('3D svijet se nije otvorio','Možda uređaj nema dovoljno memorije ili je veza prekinuta. Zatvori druge kartice i pokušaj ponovno.');idi('#pocetna');}return;}
-  if(!POD[r])r='pocetna';if(r==='pocetna'&&igraci.pitaj)r='igraci';const prvi=!st.d.lab&&r==='pocetna';document.body.classList.toggle('prvi',prvi||r==='izgled'||r==='igraci');document.querySelector('.vrh').hidden=document.querySelector('.dno').hidden=prvi||r==='izgled'||r==='igraci';
-  const akt=RODITELJ[r]||r;nav.querySelectorAll('a').forEach(x=>x.dataset.r===akt?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
-  let m;try{m=await import(`./str-${POD[r]}.js`);}catch(e){console.error(e);str.replaceChildren(h('div.sir',h('p.uvod','Stranica se nije učitala. Provjeri vezu pa osvježi.')));return;}if(moj!==red)return;
-  const v=await m[FUN[r]||r](p,app);if(moj!==red){v?.dispose?.();return;}str.replaceChildren(v.el);trenutni=v;document.title=(v.naslov?v.naslov+' · ':'')+'Paleo Ekspedicije';osvjeziIme();igracGore();scrollTo(0,0);v.poslije?.();window.spremno=1;}
+  if(!POD[r])r='pocetna';if(r==='pocetna'&&igraci.pitaj)r='igraci';const prvi=!st.d.lab&&r==='pocetna',bez=prvi||r==='izgled'||r==='igraci';document.body.classList.toggle('prvi',bez);document.querySelector('.vrh').hidden=bez;document.querySelector('.dno').hidden=bez||r!=='pocetna';
+  let v;try{v=await stranica(r==='igraci'||r==='pocetna'?r+(p?'-'+p:''):a);}catch(e){console.error(e);str.replaceChildren(h('div.sir',h('p.uvod','Stranica se nije učitala. Provjeri vezu pa osvježi.')));return;}
+  if(moj!==red){v?.dispose?.();return;}str.replaceChildren(v.el);trenutni=v;document.title=(v.naslov?v.naslov+' · ':'')+'Paleo Ekspedicije';osvjeziIme();igracGore();scrollTo(0,0);v.poslije?.();window.spremno=1;}
 addEventListener('hashchange',ruta);for(const n of['pointerdown','pointerup','click'])addEventListener(n,()=>zvuk.start(),{passive:true});addEventListener('keydown',()=>zvuk.start(),{passive:true,once:true});
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.search==='?sw')&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.app=app;await Promise.all([ucitajPakete(app),oblak.namjesti(app)]);/* prvi put spojeno sa spremištem: javi jednom, ali ne usred ekspedicije */

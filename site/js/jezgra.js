@@ -63,9 +63,9 @@ export const stoneMat=()=>patch(std({envMapIntensity:.5}),{key:'kamen',rough:'ro
 export const propMat=()=>patch(std({envMapIntensity:.7,side:THREE.DoubleSide}),{key:'prop',rough:'roughnessFactor=clamp(vColor.a,.05,1.);'});
 export function plantMat({amp=.12,trans=.55,water=false}={}){
   return patch(std({side:THREE.DoubleSide,roughness:.85,envMapIntensity:.45}),{key:'bilje',noFlip:true,
-    vert:`{vSway=color.a;\n#ifdef USE_INSTANCING\nvec3 ip=vec3(instanceMatrix[3]);\n#else\nvec3 ip=vec3(0.);\n#endif\nfloat ph=uTime*${water?'.9':'1.7'}+ip.x*.35+ip.z*.27;float gu=.55+.45*sin(uTime*.37+ip.x*.05);transformed.x+=(sin(ph)+.35*sin(ph*2.7+position.y*3.))*color.a*${amp.toFixed(3)}*gu*uWind;transformed.z+=(cos(ph*.83)+.3*sin(ph*3.1+position.x*4.))*color.a*${(amp*.8).toFixed(3)}*gu*uWind;}`,
+    vert:`{vSway=color.a;vSklon=0.;\n#ifdef USE_INSTANCING\nvec3 ip=vec3(instanceMatrix[3]);\n/* cijeli grm koji stoji ispred lika se makne, umjesto da se u njemu vidi rupa */\nif(uLik.w>.5){vec3 lk=uLik.xyz-cameraPosition;float ll=length(lk);lk/=max(ll,.001);vec3 cg=(modelMatrix*vec4(ip,1.)).xyz-cameraPosition;cg.y+=.45*length(vec3(instanceMatrix[0]));float lt=dot(cg,lk);if(ll>.6&&lt<ll+.1&&lt>-1.6)vSklon=1.-smoothstep(.95,1.75,length(cg-lk*clamp(lt,0.,ll)));}\n#else\nvec3 ip=vec3(0.);\n#endif\nfloat ph=uTime*${water?'.9':'1.7'}+ip.x*.35+ip.z*.27;float gu=.55+.45*sin(uTime*.37+ip.x*.05);transformed.x+=(sin(ph)+.35*sin(ph*2.7+position.y*3.))*color.a*${amp.toFixed(3)}*gu*uWind;transformed.z+=(cos(ph*.83)+.3*sin(ph*3.1+position.x*4.))*color.a*${(amp*.8).toFixed(3)}*gu*uWind;}`,
     /* grane i debla između kamere i lika postanu prozirni, da se lik uvijek vidi */
-    fragPars:'uniform vec4 uLik;',color:`${PROZOR(.45,1.5)}`+`diffuseColor.rgb*=.86+.3*texture2D(uNoise,vWPos.xz*.013).a;`,
+    vertPars:'uniform vec4 uLik;varying float vSklon;',fragPars:'uniform vec4 uLik;varying float vSklon;',color:`if(vSklon>.02&&vSklon*1.05>fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584)))))discard;${PROZOR(.45,1.5)}`+`diffuseColor.rgb*=.86+.3*texture2D(uNoise,vWPos.xz*.013).a;`,
     emissive:`{vec3 vD=normalize(vWPos-cameraPosition);float tr=pow(max(dot(vD,uSunDir),0.),3.)*${trans.toFixed(2)}*smoothstep(.05,.5,vSway);totalEmissiveRadiance+=diffuseColor.rgb*uSunCol*tr;}`});
 }
 
@@ -164,6 +164,8 @@ export class Unos{
     this._kd=e=>{if(!this.on||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;this.keys.add(e.code);if(/Arrow|Space/.test(e.code))e.preventDefault();};this._ku=e=>this.keys.delete(e.code);this._bl=()=>this.keys.clear();
     addEventListener('keydown',this._kd);addEventListener('keyup',this._ku);addEventListener('blur',this._bl);}
   get move(){const k=this.keys,a=(q,...n)=>n.some(c=>k.has(c))?q:0;let x=this.mx+a(1,'KeyD','ArrowRight')-a(1,'KeyA','ArrowLeft'),z=this.mz+a(1,'KeyS','ArrowDown')-a(1,'KeyW','ArrowUp');const l=Math.hypot(x,z);if(l>1){x/=l;z/=l;}return{x,z,l:Math.min(1,l),run:k.has('ShiftLeft')||k.has('ShiftRight')||l>.93&&!!this.stick};}
+  /** drži li igrač prst na dijelu zaslona kojim se gleda */
+  get gleda(){for(const p of this.pts.values())if(p.mode==='look')return true;return false;}
   /** omjer razmaka dvaju prstiju od zadnjeg pitanja */
   takeOmjer(){const o=this.omjer||1;this.omjer=1;return o;}
   takeLook(){const r=[this.lookX,this.lookY,this.zoom];this.lookX=this.lookY=this.zoom=0;return r;}

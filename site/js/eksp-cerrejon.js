@@ -1,4 +1,5 @@
 // Ekspedicija 3: Cerrejón, Kolumbija. Najveća zmija svih vremena.
+import {saProjektora} from './bista.js';
 import {THREE,Teren,Voda,U,rng,noise2,fbm2,lerp,smooth,clamp,dijelovi,plantMat,stoneMat,skinMat,damp,angDiff} from './jezgra.js';
 import {stvori,Lutanje} from './bica.js';
 import {mjeri,krajnje} from './mjerenje.js';
@@ -21,7 +22,7 @@ async function danas(w){
   p.polje(B.stablo.geometry,pm,sij(40,(x,z,h)=>h>19&&{s:.7+r()*.4}),{far:170,cast:false});p.polje(B.palma.geometry,pm,sij(30,(x,z,h)=>h>19&&{s:.8+r()*.5}),{far:150,cast:false});p.polje(B.trava.geometry,pm,sij(260,(x,z,h,s)=>s<.4&&{s:.6+r()*.8}),{far:50,cast:false});
   const slob=(x,z,m=2)=>Math.hypot(x+8,z-2)>7&&Math.abs(z-1)>1.4+0*m;
   for(const[k,n,a,b,C]of[['kamen1',60,.4,1.5,[.75,.72,.64]],['kamen2',70,.4,1.8,[.8,.76,.66]],['kamen0',60,.3,1.2,[.16,.16,.17]],['kamen3',220,.2,.7,[.7,.68,.6]]])p.polje(K[k].geometry,sm,sij(n,(x,z,h,s)=>s<.8&&slob(x,z)&&{s:a+r()*r()*(b-a),dy:.1,c:C}).map(q=>{if(q.s>1)w.prepreka(q.x,q.z,q.s*.6);return q;}),{far:k==='kamen3'?50:110});
-  const kp=await kamp(w,{sator:[-12,6,.5],stol:[-6.5,3.4,-.2],sanduk:[-9.6,8.4,.7],vrata:[-1,10.5,-Math.PI*.10]});
+  const kp=await kamp(w,{sator:[-12,6,.5],stol:[-6.5,3.4,-.2],sanduk:[-9.6,8.4,.7],vrata:[-1,10.5,-Math.PI*.10],iskra:['Ugljen ispod tebe nekad je bio prašuma. Lišće i drvo tonuli su u močvaru.']});
   const st=w.app.st,Z=st.koraci('cerrejon');await w.igracNa(-6,.2,-.1);w.kam.pitch=.16;
   const fm=skinMat({scale:1.6,bump:.26,cell:.15});fm.color.set('#8a7a66');
   // oklop kornjače u glinjaku
@@ -56,7 +57,7 @@ async function danas(w){
   G.forEach((g,i)=>{const v=!(Z.nad&(1<<(i+1)));g.visible=g.g.visible=v;});if(Z.duljina){await stvoriDuha();duh.obj.traverse(o=>{if(o.isMesh){o.material.transparent=false;o.material.opacity=1;}});}zvuk.ambijent({vjetar:.7,kukci:.4,ptice:.4});
   const pas=await sPsom(w,{skup:'cerrejon',dom:[-9.4,4.6],mjesta:[[-13,-8],[18,8],[2,-22]]});
   return{cudno:{id:'cerrejon-d',uvod:()=>!!Z.uvod,kosti:KO,kamenje:K},glazba:'cerrejon',naslov:'Cerrejón, danas',tlo:'pijesak',sredina:[6,-6],tick:dt=>{kp.tick(dt);pas.tick(dt);const s=U.uTime.value;G.forEach((g,i)=>g.g.scale.setScalar(Z.kornj?.25+.5*Math.max(0,Math.sin(s*2.1+i*2))**6:0));if(duh)duh.tick(dt);if(set){const P=w.igrac.pos,x=Math.hypot(P.x-Bk.x,P.z-Bk.z)<1.2?Bk.x:clamp(P.x,A.x,Bk.x),l=x-A.x;crta.scale.x=Math.max(.01,l);crta.position.set(A.x+l/2,t.y(A.x+l/2,1)+.05,1);w.nas.textContent=`${l.toFixed(1).replace('.',',')} m`;if(l>12.5){w.nas.textContent='Cerrejón, danas';kraj();}}},
-    pocetak:async()=>{w.R=90;korak();if(!Z.uvod){await w.govor([{t:'Ovo je Cerrejón u Kolumbiji, jedan od najvećih rudnika ugljena na svijetu.'},{t:'U glini između ugljena leže kosti stare 58 milijuna godina. Dinosaura više nije bilo. Tko je onda vladao?',gumb:'Saznajmo'}]);st.korak('cerrejon','uvod');}}};
+    pocetak:async()=>{w.R=90;korak();if(!Z.uvod){await saProjektora(w,kp.iskra,[{t:'Ovo je Cerrejón u Kolumbiji, jedan od najvećih rudnika ugljena na svijetu.'},{t:'U glini između ugljena leže kosti stare 58 milijuna godina. Dinosaura više nije bilo. Tko je onda vladao?',gumb:'Saznajmo'}]);st.korak('cerrejon','uvod');}}};
 }
 /* ------------------------------------------------------------------ */
 const OT=[[-14,8,6],[10,-9,7.5],[22,14,8],[-20,-18,9],[2,22,6],[34,-14,9],[-36,6,9],[8,-32,10]];

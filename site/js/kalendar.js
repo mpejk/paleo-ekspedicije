@@ -11,8 +11,8 @@ export const DANI=[
 [2,6,1913,'Rođena je Mary Leakey','Vodila je istraživanje tragova u Laetoliju u Tanzaniji. Naši su preci ondje hodali po vulkanskom pepelu prije oko 3,6 milijuna godina.','#lab-tragovi','Pročitaj trag'],
 [2,11,1905,'Rođen je Zdeněk Burian','Češki slikar koji je naslikao stotine prizora iz davne prošlosti. Njegove su slike i danas među najpoznatijima na svijetu.','#dnevnik-crtaj','Nacrtaj svoj prizor'],
 [2,12,1873,'Rođen je Barnum Brown','Godine 1902. u Hell Creeku pronašao je prvi kostur po kojem je opisan T. rex. Istog je dana, ali 1809., rođen Charles Darwin.','#teren-hellcreek','Kreni u Hell Creek'],
-[2,20,1824,'Prvi dinosaur dobiva ime','William Buckland predstavio je Megalosaurusa. Riječ „dinosaur” tada još nije postojala. Smišljena je osamnaest godina poslije.','#atlas','Otvori atlas'],
-[3,3,null,'Svjetski dan divljih vrsta','Dan za životinje i biljke koje danas žive u prirodi. I one će jednom biti nečija prošlost.','#atlas','Otvori atlas'],
+[2,20,1824,'Prvi dinosaur dobiva ime','William Buckland predstavio je Megalosaurusa. Riječ „dinosaur” tada još nije postojala. Smišljena je osamnaest godina poslije.','#atlas','Životinje koje poznaješ'],
+[3,3,null,'Svjetski dan divljih vrsta','Dan za životinje i biljke koje danas žive u prirodi. I one će jednom biti nečija prošlost.','#atlas','Životinje koje poznaješ'],
 [3,23,1769,'Rođen je William Smith','Kopao je kanale i primijetio da svaki sloj ima svoje fosile. Po tome je nacrtao prvu geološku kartu cijele Engleske i Walesa.','#pocetna','Pogledaj geološki stup'],
 [4,25,1925,'Rođena je Zofia Kielan-Jaworowska','Poljska paleontologinja koja je vodila ekspedicije u Gobi. Njezini su timovi našli dinosaure i sitne sisavce koji su živjeli uz njih.','#kviz','Riješi kviz'],
 [5,12,1905,'London dobiva Dippyja','U Prirodoslovnom muzeju otkriven je odljev kostura diplodoka. Dijelovi su stigli brodom u 36 sanduka.','#lab-kostur','Složi kostur'],
@@ -47,7 +47,7 @@ export const DANI=[
 [12,5,null,'Svjetski dan tla','U tlu žive milijarde sićušnih bića. Od nekadašnjih tala nastale su i stijene u kojima tražimo dinosaure.','#zadaci','Izađi van'],
 [12,8,2016,'Rep u jantaru','Objavljeno je otkriće komadića repa malog dinosaura u jantaru starom oko 99 milijuna godina. Na njemu se i danas vidi perje.','#kviz','Riješi kviz'],
 [12,10,1823,'Mary Anning nalazi plesiosaura','Prvi gotovo potpun kostur bio je tako neobičan da su neki mislili da je krivotvorina. Nije bio.','#iskra','Pitaj Iskru'],
-[12,22,1938,'Živi fosil iz mreže','Marjorie Courtenay-Latimer u ulovu ribara u Južnoj Africi našla je latimeriju. Mislilo se da je ta skupina riba izumrla još s dinosaurima.','#atlas','Otvori atlas'],
+[12,22,1938,'Živi fosil iz mreže','Marjorie Courtenay-Latimer u ulovu ribara u Južnoj Africi našla je latimeriju. Mislilo se da je ta skupina riba izumrla još s dinosaurima.','#atlas','Životinje koje poznaješ'],
 [12,27,1831,'Darwin kreće na put','Brod Beagle isplovio je iz Engleske. Darwin je na putu skupljao i fosile golemih izumrlih ljenivaca.','#teren-istra','Kreni i ti'],
 [12,31,1853,'Večera u iguanodonu','Kipar Benjamin Waterhouse Hawkins pozvao je znanstvenike na novogodišnju večeru. Stol je stajao u kalupu iguanodona prirodne veličine!','#dnevnik-crtaj','Nacrtaj tu večeru']
 ];

@@ -1,5 +1,6 @@
 // Prava karta: slika reljefa s imenima na točnim koordinatama, mjerilom, sjeverom i ravnalom za udaljenosti.
 import {h,br,zvuk} from './ui.js';
+import {MJESTA} from './podaci.js';
 const R=6371,rad=Math.PI/180;
 export const km=(a,b,c,d)=>{const p=(c-a)*rad/2,q=(d-b)*rad/2,s=Math.sin(p)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(q)**2;return 2*R*Math.asin(Math.sqrt(s));};
 export const okruglo=x=>x<10?br(x,1):x<100?String(Math.round(x)):br(Math.round(x/10)*10);
@@ -19,3 +20,11 @@ export function karta({src,g,m=[],pin=null,alt='',ravnalo=true,n=''}){const[w,e,
   el.pl=pl;el.X=X;el.Y=Y;return el;}
 /** globus s putem od Zagreba do ekspedicije */
 export function globusPut(m){const[ax,ay,bx,by,k]=m.globus;return h('figure.gl-put',h('div',h('img',{src:`img/karte/${m.id}-svijet.webp`,alt:`Globus: ${m.drzava}, ${okruglo(k)} kilometara od Zagreba`,width:620,height:620}),k>400&&h('span.zas.mali',{style:`left:${ax}%;top:${ay}%`},h('b','Zagreb')),h('span.zas'+(bx>62?'.li':''),{style:`left:${bx}%;top:${by}%`},h('b',m.ime||m.drzava))));}
+
+/** cijeli svijet s mjestima na kojima je igrač bio; nova je ekspedicija koja tek čeka */
+export function svijetKarta(L,nova=null){const G=73,D=-58,X=lo=>(lo+180)/360*100,Y=la=>(G-la)/(G-D)*100,T=[...L.map(e=>[e,0]),...(nova?[[nova,1]]:[])];
+  const K=h('div',{style:`aspect-ratio:360/${G-D}`},h('img',{src:'img/karte/svijet.webp',alt:'Karta svijeta',style:`top:${-(90-G)/(G-D)*100}%`,width:1600,height:800}),T.map(([e,n],i)=>{const m=MJESTA.find(q=>q.id===e.id),x=X(m.lon);return h('span.zas.mali'+(n?'.nova':'')+(x>62?'.li':''),{style:`left:${x}%;top:${Y(m.lat)}%`},h('b',m.n));}));
+  if(window.ResizeObserver)new ResizeObserver(()=>razmjesti(K)).observe(K);return h('figure.svijet',K);}
+/* natpisi se sami razmjeste oko točaka tako da se ne preklapaju */
+function razmjesti(K){const W=K.clientWidth,H=K.clientHeight;if(!W)return;const T=[...K.querySelectorAll('.zas')].map(e=>({b:e.firstChild,x:e.offsetLeft,y:e.offsetTop,w:e.firstChild.offsetWidth,h:e.firstChild.offsetHeight})),st=[],pre=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  for(const t of [...T].sort((a,b)=>b.w-a.w)){let naj=null;for(const[i,[dx,dy]]of[[11,-t.h/2],[-11-t.w,-t.h/2],[9,2],[9,-2-t.h],[-9-t.w,2],[-9-t.w,-2-t.h],[-t.w/2,-10-t.h],[-t.w/2,10]].entries()){const r=[t.x+dx,t.y+dy,t.x+dx+t.w,t.y+dy+t.h],van=Math.max(0,3-r[0])+Math.max(0,r[2]-W+3)+Math.max(0,3-r[1])+Math.max(0,r[3]-H+3);let c=i*3+van*60;for(const q of st)c+=pre(r,q)*4;for(const q of T)if(q!==t)c+=pre(r,[q.x-8,q.y-8,q.x+8,q.y+8])*5;if(!naj||c<naj[0])naj=[c,dx,dy,r];}st.push(naj[3]);t.b.style.cssText=`left:${naj[1]}px;top:${naj[2]}px;right:auto`;}}

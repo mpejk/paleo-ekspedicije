@@ -1,4 +1,5 @@
 // Ekspedicija 2: Hell Creek, Montana. Od komadića kosti do živog T. rexa.
+import {saProjektora} from './bista.js';
 import {THREE,Teren,Voda,U,rng,noise2,fbm2,lerp,smooth,clamp,dijelovi,plantMat,stoneMat,skinMat,damp,angDiff,obris} from './jezgra.js';
 import {stvori,Lutanje} from './bica.js';
 import {SvjeziTragovi} from './trag.js';
@@ -26,7 +27,7 @@ async function danas(w){
   const suho=()=>[1.25+r()*.2,1.1+r()*.15,.75+r()*.2];
   p.polje(B.kadulja.geometry,pm,sij(330,(x,z,h,s)=>h<2.6&&s<.5&&{s:.5+r()*.8}),{far:85});p.polje(B.trava.geometry,pm,sij(1100,(x,z,h,s)=>h<2.4&&s<.5&&{s:.6+r()*.9,c:suho()}),{far:42,cast:false});
   for(const[k,n,a,b]of[['kamen1',50,.4,1.5],['kamen2',60,.5,1.9],['kamen3',200,.2,.8]])p.polje(K[k].geometry,sm,sij(n,(x,z,h,s)=>s<1&&{s:a+r()*r()*(b-a),dy:.1,c:[.98,.88,.72]}).map(q=>{if(q.s>1)w.prepreka(q.x,q.z,q.s*.6);return q;}),{far:k==='kamen3'?55:110});
-  const kp=await kamp(w,{sator:[-21,10,.3],stol:[-15.5,6.6,-.25],sanduk:[-18.5,12.6,.9],vrata:[-6,15,-Math.PI*.12],zast:[[LED.x-2.3,LED.z+1.8],[LED.x+1.9,LED.z+2.1]]});
+  const kp=await kamp(w,{sator:[-21,10,.3],stol:[-15.5,6.6,-.25],sanduk:[-18.5,12.6,.9],vrata:[-6,15,-Math.PI*.12],zast:[[LED.x-2.3,LED.z+1.8],[LED.x+1.9,LED.z+2.1]],iskra:['Ovdje je prije 66 milijuna godina bila vlažna ravnica s rijekama. Danas je suha i puna kostiju.','Komadići kosti kotrljaju se nizbrdo. Zato kost tražimo uzbrdo od njih.']});
   const st=w.app.st,Z=st.koraci('hellcreek');Z.kom=Z.kom||0;
   await w.igracNa(-12,8,.35);w.kam.pitch=.18;
   // komadići kosti koji vode uzbrdo
@@ -48,7 +49,7 @@ async function danas(w){
   w.osvjezi=korak;
   kom.forEach((k,i)=>k.g.visible=i>=Z.kom);zvuk.ambijent({vjetar:1,cvrcci:.35,ptice:.3});
   const pas=await sPsom(w,{skup:'hellcreek',dom:[-15,9.6],mjesta:[[-24,18],[8,18],[-4,-10]]});
-  return{cudno:{id:'hellcreek-d',uvod:()=>!!Z.uvod,slob:(x,z)=>Math.hypot(x-LED.x,z-LED.z)>5&&Math.hypot(x+17,z-9)>8&&Math.hypot(x+6,z-15)>5},glazba:'hellcreek',naslov:'Hell Creek, danas',tlo:'pijesak',sredina:[0,2],rub:RUB,tick:dt=>{kp.tick(dt);pas.tick(dt);const s=U.uTime.value;kom.forEach((k,i)=>k.g.scale.setScalar(Z.kom===i?.3+.5*Math.max(0,Math.sin(s*2.2+i))**6:0));},pocetak:async()=>{korak();if(!Z.uvod){await w.govor([{t:'Ovo je Hell Creek u Montani. Brda su od mulja starog 66 milijuna godina.'},{t:'Kiša svake godine otkrije nove kosti. Potraži komadiće na tlu!',gumb:'Tražim'}]);st.korak('hellcreek','uvod');}}};
+  return{cudno:{id:'hellcreek-d',uvod:()=>!!Z.uvod,slob:(x,z)=>Math.hypot(x-LED.x,z-LED.z)>5&&Math.hypot(x+17,z-9)>8&&Math.hypot(x+6,z-15)>5},glazba:'hellcreek',naslov:'Hell Creek, danas',tlo:'pijesak',sredina:[0,2],rub:RUB,tick:dt=>{kp.tick(dt);pas.tick(dt);const s=U.uTime.value;kom.forEach((k,i)=>k.g.scale.setScalar(Z.kom===i?.3+.5*Math.max(0,Math.sin(s*2.2+i))**6:0));},pocetak:async()=>{korak();if(!Z.uvod){await saProjektora(w,kp.iskra,[{t:'Ovo je Hell Creek u Montani. Brda su od mulja starog 66 milijuna godina.'},{t:'Kiša svake godine otkrije nove kosti. Potraži komadiće na tlu!',gumb:'Tražim'}]);st.korak('hellcreek','uvod');}}};
 }
 /* ------------------------------------------------------------------ */
 const rijeka=(x)=>22+7*Math.sin(x*.05)+3*Math.sin(x*.013+1);
