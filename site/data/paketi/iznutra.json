@@ -59,7 +59,7 @@
    "t": "Što nam govore crte u presjeku kosti?",
    "o": [
     "Koliko je životinja bila stara",
-    "Koje je boje bila",
+    "Koje je boje bila koža životinje",
     "Koliko je brzo trčala"
    ],
    "z": "Svake godine rast uspori i ostane crta, slično kao god u drvetu."
@@ -70,8 +70,8 @@
    "r": 3,
    "t": "Kako je istraživanje iz 2026. promijenilo sliku o rastu T. rexa?",
    "o": [
-    "Rastao je dulje, do između 35. i 40. godine",
-    "Narastao je za jednu godinu",
+    "Rastao je dulje, gotovo 40 godina",
+    "Narastao je do kraja za samo jednu godinu",
     "Prestao je rasti s pet godina"
    ],
    "z": "Posebno svjetlo otkrilo je crte koje prije nisu bile izbrojene."
@@ -82,9 +82,9 @@
    "r": 3,
    "t": "Razmaci između crta prema rubu kosti sve su manji. Što se događalo?",
    "o": [
-    "Životinja je rasla sve sporije jer je odrasla",
-    "Životinja je bila sve gladnija svaki dan",
-    "Kost se topila"
+    "Životinja je rasla sve sporije",
+    "Životinja je bila sve gladnija",
+    "Kost se polako topila u zemlji"
    ],
    "z": "Uski razmaci na rubu znak su da je životinja bila blizu pune veličine."
   },
@@ -107,7 +107,7 @@
    "t": "Zašto se broj godina ne može uvijek pročitati iz jedne kosti?",
    "o": [
     "Najranije crte s vremenom nestanu",
-    "Kosti nemaju crta",
+    "Kosti velikih životinja nemaju crta",
     "Crte se vide samo ljeti"
    ],
    "z": "Kost se cijeli život iznutra obnavlja. Presjek noge T. rexa čuva samo zadnjih 10 do 20 godina."

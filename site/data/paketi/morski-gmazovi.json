@@ -75,7 +75,7 @@
    "t": "Aigialosaurus s Hvara star je oko 95 do 100 milijuna godina. Tko je tada živio u Istri?",
    "o": [
     "Teropodi i sauropodi",
-    "Mamuti",
+    "Mamuti i špiljski medvjedi",
     "Titanoboa"
    ],
    "z": "Istarski tragovi iz tog doba stari su oko 100 milijuna godina. Dok su dinosauri hodali po blatu, gušteri su učili plivati."
@@ -86,9 +86,9 @@
    "r": 2,
    "t": "Ihtiosaur, tuna i dupin imaju sličan oblik tijela. Zašto?",
    "o": [
-    "Svi brzo plivaju, a taj oblik lako siječe vodu",
-    "Svi su bliski rođaci",
-    "Jeli su istu hranu"
+    "Taj oblik lako siječe vodu",
+    "Svi su vrlo bliski rođaci",
+    "Svi su jeli istu vrstu hrane"
    ],
    "z": "Jedan je gmaz, drugi riba, treći sisavac. Slična rješenja za sličan život zovemo konvergencija."
   },
@@ -98,8 +98,8 @@
    "r": 3,
    "t": "Aigialosaurus je imao prave noge, a većinu je života provodio u vodi. Što to pokazuje?",
    "o": [
-    "Bio je na prijelazu između života na kopnu i u moru",
-    "Bio je bolestan",
+    "Bio je na prijelazu s kopna u more",
+    "Bio je bolestan pa se hladio u vodi",
     "Živio je na drveću"
    ],
    "z": "Takvi prijelazni oblici pokazuju kako su se životinje korak po korak mijenjale."
@@ -134,9 +134,9 @@
    "r": 2,
    "t": "Fosili s Hvara leže u tankim vapnenačkim pločama. Kakvo je to more bilo?",
    "o": [
-    "Mirno, sitan se mulj slagao u tanke slojeve",
-    "S vrlo jakim valovima",
-    "Zaleđeno"
+    "Mirno, s dnom od sitnog mulja",
+    "Nemirno, s vrlo jakim valovima",
+    "Zaleđeno do samog dna"
    ],
    "z": "Na mirnom dnu bez kisika nema valova ni strvinara pa se sačuvaju i najtanje kosti."
   }

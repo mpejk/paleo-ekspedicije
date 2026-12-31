@@ -1,6 +1,6 @@
 // Igrači na ovom uređaju. Svatko ima svoj dnevnik, svoje slike i svojeg istraživača.
 const KI='paleo-igraci-1',PRVI='paleo-ekspedicije-1',SES='paleo-igra';
-export const ZIVOTINJE=[['trex','T. rex'],['triceratops','Triceratops'],['sauropod','Sauropod'],['teropod','Teropod'],['pterosaur','Pterosaur'],['titanoboa','Titanoboa'],['megalodon','Megalodon'],['kornjaca','Kornjača'],['krokodil','Krokodil'],['kit','Kit'],['amonit','Amonit'],['trilobit','Trilobit']];
+export const ZIVOTINJE=[['trex','T. rex'],['triceratops','Triceratops i njegovi rođaci'],['sauropod','Sauropod'],['teropod','Teropod'],['pterosaur','Pterosaur'],['titanoboa','Titanoboa'],['megalodon','Megalodon'],['kornjaca','Kornjača'],['krokodil','Krokodil'],['kit','Kit'],['amonit','Amonit'],['trilobit','Trilobit']];
 const citaj=()=>{try{const d=JSON.parse(localStorage.getItem(KI));if(d&&Array.isArray(d.L))return d;}catch{}return{v:1,akt:null,L:[]};};
 let D=citaj();const pisi=()=>{try{localStorage.setItem(KI,JSON.stringify(D));return true;}catch{return false;}};
 const uLS=k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};

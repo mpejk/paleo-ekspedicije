@@ -81,8 +81,8 @@
    "t": "Na pandžama orla iz Krapine nađeni su zarezi i uglačana mjesta. Što to najvjerojatnije znači?",
    "o": [
     "Netko ih je obradio i nosio",
-    "Orao se borio",
-    "Pandže su stare"
+    "Orao se borio s drugim orlom",
+    "Pandže su jednostavno stare"
    ],
    "z": "Zarezi od kamenog noža i trag trljanja pokazuju da su ih ljudi odvojili i nosili, možda kao ogrlicu."
   },
@@ -104,11 +104,11 @@
    "r": 2,
    "t": "Zašto se u špilji Vindiji sačuvala DNK, a u kostima dinosaura nije?",
    "o": [
-    "DNK se s vremenom raspada, a dinosauri su mnogo stariji",
+    "Dinosauri su mnogo stariji",
     "Dinosauri nisu imali DNK",
-    "U špiljama nema zraka"
+    "U špiljama uopće nema zraka"
    ],
-   "z": "Najstarija pročitana DNK stara je oko dva milijuna godina. Dinosauri su od toga trideset i više puta stariji."
+   "z": "DNK se s vremenom raspada. Najstarija pročitana stara je oko dva milijuna godina. Dinosauri su od toga trideset i više puta stariji."
   },
   {
    "i": "ld5",
@@ -116,11 +116,11 @@
    "r": 1,
    "t": "U špilji si našao staru kost. Što ćeš napraviti?",
    "o": [
-    "Ostaviti je, fotografirati i javiti muzeju",
-    "Ponijeti je kući",
-    "Iskopati ostale"
+    "Fotografirati je i javiti muzeju",
+    "Ponijeti je kući na sigurno",
+    "Iskopati i ostale kosti"
    ],
-   "z": "Kost bez svojeg sloja gubi polovicu priče. Nalazišta u Hrvatskoj zaštićena su zakonom."
+   "z": "Kost ostaje na mjestu. Bez svojeg sloja gubi polovicu priče. Nalazišta u Hrvatskoj zaštićena su zakonom."
   },
   {
    "i": "ld6",
@@ -140,11 +140,11 @@
    "r": 2,
    "t": "U špilji je nađeno tisuće kostiju medvjeda. Koje je objašnjenje najjednostavnije?",
    "o": [
-    "Medvjedi su ondje generacijama prezimljavali, a neki su uginuli",
-    "Svi su došli istog dana",
+    "Ondje su prezimljavali generacijama",
+    "Svi su došli istog dana i ostali zarobljeni",
     "Netko ih je sakupio"
    ],
-   "z": "Nekoliko uginulih svake zime, kroz desetke tisuća godina, daje golem broj kostiju."
+   "z": "Neki se nisu probudili. Nekoliko uginulih svake zime, kroz desetke tisuća godina, daje golem broj kostiju."
   }
  ],
  "teme": [

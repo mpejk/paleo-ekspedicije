@@ -72,8 +72,8 @@
    "r": 2,
    "t": "Što je holotip?",
    "o": [
-    "Primjerak prema kojem je vrsta opisana",
-    "Najveći primjerak",
+    "Primjerak po kojem je vrsta opisana",
+    "Najveći poznati primjerak neke vrste",
     "Crtež dinosaura"
    ],
    "z": "Svatko tko misli da ima istu vrstu mora je usporediti baš s holotipom."
@@ -97,7 +97,7 @@
    "t": "Isti je rod greškom dobio dva imena. Koje vrijedi?",
    "o": [
     "Ono koje je objavljeno prvo",
-    "Ono koje je ljepše",
+    "Ono koje ljudima ljepše zvuči",
     "Ono koje je poznatije"
    ],
    "z": "To je pravilo prvenstva. Zbog njega je Brontosaurus više od sto godina bio Apatosaurus."
@@ -108,9 +108,9 @@
    "r": 3,
    "t": "Našao si zub koji je 10 % veći od svih poznatih zuba T. rexa. Je li to nova vrsta?",
    "o": [
-    "Ne nužno, jedinke iste vrste razlikuju se u veličini",
-    "Da, veličina je dovoljna",
-    "Da, ako je zub crn"
+    "Ne nužno, i jedinke se razlikuju",
+    "Da, veličina je posve dovoljna",
+    "Da, ako je zub i drukčije boje"
    ],
    "z": "Za novu vrstu trebaju razlike u obliku koje se ne mogu objasniti dobi, spolom ili ozljedom."
   },
@@ -135,8 +135,8 @@
    "r": 2,
    "t": "Zašto holotip treba biti u javnoj zbirci?",
    "o": [
-    "Da ga svaki znanstvenik može provjeriti",
-    "Da bude na toplom",
+    "Da ga svatko može provjeriti",
+    "Da bude na toplom i suhom mjestu",
     "Da se može prodati"
    ],
    "z": "Rezultat koji nitko ne može provjeriti nije znanost."

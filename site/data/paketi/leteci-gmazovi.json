@@ -79,11 +79,11 @@
    "r": 2,
    "t": "Zašto rijetko nalazimo cijele kosture pterosaura?",
    "o": [
-    "Kosti su im bile šuplje i tanke pa se lako zdrobe",
-    "Bilo ih je vrlo malo",
+    "Kosti su im bile šuplje i tanke",
+    "Bilo ih je vrlo malo na svijetu",
     "Nisu imali kosti"
    ],
-   "z": "Najbolje su sačuvani oni koji su pali u mirnu vodu i brzo ostali zatrpani."
+   "z": "Takve se kosti lako zdrobe. Najbolje su sačuvani oni koji su pali u mirnu vodu i brzo ostali zatrpani."
   },
   {
    "i": "lg4",
@@ -103,8 +103,8 @@
    "r": 3,
    "t": "Procjena raspona Quetzalcoatlusa pala je s više od 15 na 10 do 11 metara. Što to govori o znanosti?",
    "o": [
-    "Broj se popravlja kad stignu bolji podaci",
-    "Znanstvenici su prvi put lagali",
+    "Broj se popravlja uz bolje podatke",
+    "Znanstvenici su prvi put namjerno lagali",
     "Životinja se smanjila"
    ],
    "z": "Prvi su znanstvenici imali samo nekoliko kostiju krila. Danas se mogu usporediti s cjelovitijim rođacima."
@@ -115,9 +115,9 @@
    "r": 2,
    "t": "Nađeni su fosilni tragovi pterosaura s otiscima i ruku i nogu. Što iz toga zaključujemo?",
    "o": [
-    "Na tlu su hodali na sve četiri",
-    "Nikad nisu sletjeli",
-    "Hodali su na repu"
+    "Hodali su na sve četiri",
+    "Nikad nisu sletjeli na tlo",
+    "Hodali su oslonjeni na rep"
    ],
    "z": "Sklopljena krila su im bila prednje noge. Letjeli su, ali su dobro i hodali."
   },
