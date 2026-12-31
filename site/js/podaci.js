@@ -1,4 +1,5 @@
-// Sadržaj stranice: ekspedicije, vrste, fosili, nalazišta, rječnik, zadaci. Izvori su popisani u js/roditelji.js.
+// Sadržaj stranice: ekspedicije, vrste, fosili, nalazišta, rječnik, zadaci. Izvori su popisani na stranici za roditelje (js/str-ostalo.js).
+import {KRAJEVI,VRSTE_K,FOSILI_K,TAJNA_K,BOK_K,pozvan} from './krajevi.js';
 export const EKSPEDICIJE=[
  {id:'more',ime:'Zub iz dubine',mjesto:'Atlantik i Zagreb',ma:15,doba:'Miocen',dobaEn:'Miocene',boja:'#ffee3b',uzorak:'lapor',stijena:'lapor i pješčenjak',
   kratko:'Na dnu mora leži nešto oštro i veće od tvog dlana.',alat:'Mjerenje zuba',
@@ -17,21 +18,23 @@ const popc=n=>{let c=0;for(n=n||0;n;n&=n-1)c++;return c;};
 export const napredakEksp=(e,Z={})=>{const g=e.koraci.map(([k,,f])=>f?!!f(Z):!!Z[k]);return{g,n:g.filter(Boolean).length,uk:g.length,gotovo:g.every(Boolean)};};
 
 /** redoslijed igre: sljedeća se ekspedicija otkrije kad je u prethodnoj ostala najviše snimka */
+const eksp=i=>EKSPEDICIJE.find(e=>e.id===i)||KRAJEVI.find(e=>e.id===i);
 export const RED=['istra','hellcreek','cerrejon','more'];
-const krenuo=(d,i)=>!!d.koraci?.[i]?.uvod||napredakEksp(EKSPEDICIJE.find(e=>e.id===i),d.koraci?.[i]).n>0;
+const krenuo=(d,i)=>{const e=eksp(i);return!!e&&(!!d.koraci?.[i]?.uvod||napredakEksp(e,d.koraci?.[i]).n>0);};
 /** ekspedicije koje igrač poznaje; ostale su u cijeloj igri samo upitnik */
-export const poznate=d=>{let put=true;return RED.filter(i=>{const e=EKSPEDICIJE.find(x=>x.id===i),p=napredakEksp(e,d.koraci?.[i]),da=put||krenuo(d,i);put=put&&p.n>=p.uk-1;return da;});};
+export const poznate=d=>{let put=true;return[...RED.filter(i=>{const e=EKSPEDICIJE.find(x=>x.id===i),p=napredakEksp(e,d.koraci?.[i]),da=put||krenuo(d,i);put=put&&p.n>=p.uk-1;return da;}),...pozvan(d)];};
 /** je li igrač već bio ondje */
 export const bio=(d,i)=>krenuo(d,i);
 /** slika ekspedicije: mjesto danas, a svijet iz prošlosti tek kad je igrač ondje bio; m = manja */
 export const slikaE=(d,i,m)=>`img/${i}${d.koraci?.[i]?.uvodP?'':'-danas'}${m?'-m':''}.webp`;
-export const gotovaE=(d,i)=>napredakEksp(EKSPEDICIJE.find(e=>e.id===i),d.koraci?.[i]).gotovo;
+export const gotovaE=(d,i)=>{const e=eksp(i);return!!e&&napredakEksp(e,d.koraci?.[i]).gotovo;};
 export const nadjen=(d,id)=>!!d.nalazi?.some(n=>n.id===id||n.id==='bedrena_trex'&&id==='bedrenaD');
 /* riječi po kojima se prepoznaje sadržaj ekspedicije: dok igrač ondje nije bio, ne spominju se ni u kvizu, ni u rječniku, ni u knjigama */
 const TAJNA=[/* mjesto se smije spomenuti kad igrač onamo stigne, a životinja tek kad je kosti sam prepoznao */
  ['hellcreek','uvod',/hell ?creek|montan[aiu]\b|sjevern\w+ dakot|\bsue\b/i],['hellcreek','iskop',/\bt\. ?rex|tiranosaur|tyrannosaur/i],['hellcreek','uvodP',/triceratops|edmontosa|champsosa/i],
  ['cerrejon','uvod',/cerrej|kolumbij|ugljen/i],['cerrejon','kornj',/carbonemys|golema kornjač|kornjača velika/i],['cerrejon','sirina',/titanobo|acherontisuch|anakond|\bbo[aeu]\b/i],
  ['more','uvod',/paratet|podsused|miocen|medvednic|atlantik|karolin/i],['more','zubi',/megalodon|shark|morsk\w+ p(as|sa|si|se|sima|som|su)\b/i],['more','uvodP',/zagrebačk\w+ kit|\bkit(a|ova|ovi|om|u)?\b/i]];
+TAJNA.push(...TAJNA_K);
 /** smije li se tekst pokazati ovom igraču */
 export const smije=(d,...t)=>{const s=t.flat(9).filter(x=>typeof x==='string').join(' ');return TAJNA.every(([e,k,r])=>(k==='uvod'?krenuo(d,e):d.koraci?.[e]?.[k])||!r.test(s))&&(d.koraci?.istra?.uvodP||!/pterosaur|sauropod|numulit|rudist/i.test(s));};
 /* izazovi u muzeju: svaki se otključa novim otkrićem */
@@ -131,6 +134,7 @@ export const FOSILI=[
 {id:'konkrecija',naziv:'Konkrecija',lat:'',en:'concretion',ma:'razne starosti',m:['Širina',18,'cm'],t:'Nije fosil! Minerali su se taložili oko zrnca i stvorili kuglu. Mnogi je zamijene za jaje dinosaura.',g:'Vidiš li ikakav pravilan uzorak? Ako ne, budi sumnjičav.'}
 ];
 // natuknice za sve što se u ekspedicijama može upisati u dnevnik
+VRSTE.push(...VRSTE_K);FOSILI.push(...FOSILI_K);for(const k of KRAJEVI)ZNACKE[k.id]=k.znacka;
 export const NALAZI=(()=>{const o={};for(const v of VRSTE)o[v.id]={naziv:v.naziv,lat:v.lat,en:v.en,ma:v.ma.map(x=>String(x).replace('.',',')).join(' do '),slika:v.id,t:v.t[0]};for(const f of FOSILI)o[f.id]={naziv:f.naziv,lat:f.lat,en:f.en,ma:f.ma,slika:f.id,t:f.t};
  o.otisak_teropod={naziv:'Otisak stopala teropoda',lat:'Theropoda indet.',en:'theropod footprint',ma:'oko 100',slika:'otisak',t:'Otisak dug 31 cm s tri uska prsta. Fosil traga, a ne tijela: pokazuje što je životinja radila.'};
  o.bedrena_trex={naziv:'Bedrena kost tiranosaura',lat:'Tyrannosaurus rex',en:'femur',ma:'68 do 66',slika:'bedrenaD',t:'Duga 1,3 metra. Iskopana iz pješčenjaka i spremljena u gips.'};
@@ -139,6 +143,7 @@ export const NALAZI=(()=>{const o={};for(const v of VRSTE)o[v.id]={naziv:v.naziv
  o.oklop_kornjaca={naziv:'Oklop riječne kornjače',lat:'Carbonemys',en:'turtle shell',ma:'60 do 58',slika:'kornjaca',t:'Dokaz da je na mjestu rudnika nekoć tekla rijeka.'};return o;})();
 export const NALAZ_EKSP={otisak_teropod:'Istra',teropod:'Istra',sauropod:'Istra',pterosaur:'Istra',rudist:'Istra',nerinea:'Istra',numulit:'Istra',jezinac:'Istra',stromatolit:'Istra',pukotine:'Istra',riplovi:'Istra',amonit:'Laboratorij',trilobit:'Laboratorij',bedrena_trex:'Hell Creek',kostur_trex:'Hell Creek',trex:'Hell Creek',edmontosaurus:'Hell Creek',triceratops:'Hell Creek',riblja_ljuska:'Hell Creek',zub_raze:'Hell Creek',kraljezak_champsosaura:'Hell Creek',oklop_kornjaca:'Cerrejón',kraljezak_titanoboa:'Cerrejón',krokodil:'Cerrejón',kornjaca:'Cerrejón',titanoboa:'Cerrejón',list_grickan:'Cerrejón',list_mahunarke:'Cerrejón',ugljen:'Cerrejón',zub_megalodon:'Atlantik',usna_kost:'Atlantik',zub_chubutensis:'Atlantik',rebro_ugriz:'Atlantik',kit:'Paratethys',morska_kornjaca:'Paratethys',megalodon:'Paratethys'};
 
+for(const x of[...VRSTE_K,...FOSILI_K])NALAZ_EKSP[x.id]=KRAJEVI.find(k=>k.id===(x.eksp||x.e)).naziv;
 /* nalazišta: koordinate i starost prema Paleobiology Database */
 export const NALAZISTA=[
 {n:'Kirmenjak',x:13.694,y:45.183,ma:'oko 145',doba:'kraj jure',vrsta:'otisci',t:'Kamenolom u kojem je gotovo tisuću otisaka sauropoda poredanih u 23 staze. Najstariji tragovi dinosaura u Hrvatskoj.'},
@@ -158,6 +163,7 @@ export const NALAZISTA=[
 ];
 /* točke na globusu, prava ploča nalazi se iz same karte */
 export const MJESTA=[{id:'istra',n:'Istra',lat:45.04,lon:13.78,ma:100},{id:'hellcreek',n:'Hell Creek',lat:47.6,lon:-106.9,ma:66},{id:'cerrejon',n:'Cerrejón',lat:11.09,lon:-72.67,ma:58},{id:'more',n:'Sjeverna Karolina',lat:33.7,lon:-77.3,ma:15},{id:'zagreb',n:'Zagreb',lat:45.813,lon:15.977,ma:15}];
+MJESTA.push(...KRAJEVI.map(k=>({id:k.id,n:k.naziv,lat:k.lat,lon:k.lon,ma:k.ma})));
 export const RAZDOBLJA=[['Kambrij','Cambrian',539,'#7fa056','More vrvi životom. Prvi trilobiti dobivaju oči. Kopno je gotovo pusto.'],['Ordovicij','Ordovician',487,'#009270','Velike glavonošce love po moru. Prve sitne biljke, nalik na mahovine, izlaze na kopno.'],['Silur','Silurian',443,'#b3e1b6','Prve ribe s čeljustima. Na kopnu rastu niske biljke bez lišća.'],['Devon','Devonian',420,'#cb8c37','Doba riba. Prvi amoniti, prve šume i prvi četveronošci.'],['Karbon','Carboniferous',359,'#67a599','Močvarne šume iz kojih je nastao ugljen. Divovski rođaci vretenaca, raspona krila kao u goluba.'],['Perm','Permian',299,'#f04028','Gotovo svi kontinenti spojeni su u Pangeu. Na kraju dolazi najveće izumiranje svih vremena.'],['Trijas','Triassic',252,'#812b92','Život se oporavlja. Pojavljuju se prvi dinosauri, pterosauri i sisavci.'],['Jura','Jurassic',201,'#34b2c9','Pangea puca. Sauropodi postaju divovi, a prvi rođaci ptica dobivaju perje.'],['Kreda','Cretaceous',143,'#7fc64e','Otvara se Atlantik. Prvo cvijeće. Istra je plitko, toplo more s blatnim plićacima po kojima hodaju dinosauri.'],['Paleogen','Paleogene',66,'#fd9a52','Nakon asteroida sisavci i zmije postaju veći. Živi Titanoboa.'],['Neogen','Neogene',23,'#ffe619','Megalodon lovi kitove. Nad Zagrebom je more Paratethys.'],['Kvartar','Quaternary',2.6,'#f9f97f','Ledena doba, mamuti, špiljski medvjedi, krapinski neandertalci i mi.']];
 
 /* rječnik: hr, en, izgovor (približno), objašnjenje, skupina */
@@ -184,3 +190,4 @@ export const ZADACI=[
 export const LAB_IMENA=['Baza 66','Postaja Kreda','Kuća fosila','Kamena stopa','Kamp Amonit','Tim Trilobit','Ekipa Femur','Postaja Pangea'];
 /* bočne slike za usporedbu veličina: širina i visina u metrima */
 export const BOK={trex:[12.73,5.08],teropod:[5.86,2.49],sauropod:[16.25,4.99],triceratops:[9.23,3.43],edmontosaurus:[10.22,3.71],megalodon:[16.27,6.09],kit:[5.48,1.22],kornjaca:[2.32,.83],krokodil:[5.5,.65],pterosaur:[2.2,1.51],titanoboa:[13.46,.68],dijete:[.42,1.36]};
+Object.assign(BOK,BOK_K);

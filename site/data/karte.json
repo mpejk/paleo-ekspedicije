@@ -436,6 +436,317 @@
     "Zagreb je nekoć bio pod morem: kod Podsuseda su nađene kosti kita.",
     "Cijeli kostur megalodona nikad nije nađen, pa znanstvenici o obliku njegova tijela još raspravljaju."
    ]
+  },
+  {
+   "id": "k_gobi",
+   "lat": 44.14,
+   "lon": 103.73,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Mongolija",
+     "g": [
+      85.5,
+      121.5,
+      38.2,
+      53.2
+     ],
+     "m": [
+      [
+       "Ulan Bator",
+       47.9077,
+       106.8832,
+       1
+      ],
+      [
+       "Mongolija",
+       46.6,
+       98.6,
+       2
+      ],
+      [
+       "Kina",
+       40.2,
+       113.5,
+       2
+      ],
+      [
+       "Rusija",
+       52.2,
+       100.5,
+       2
+      ],
+      [
+       "Gobi",
+       42.6,
+       107.0,
+       3
+      ]
+     ],
+     "raz": [
+      500,
+      3200,
+      2700
+     ],
+     "rijeke": 4
+    },
+    {
+     "id": "blizu",
+     "n": "Južna Mongolija",
+     "g": [
+      101.6,
+      106.0,
+      42.7,
+      45.2
+     ],
+     "m": [
+      [
+       "Dalanzadgad",
+       43.5708,
+       104.425,
+       1
+      ],
+      [
+       "Gobijski Altaj",
+       43.62,
+       102.75,
+       2
+      ],
+      [
+       "Pustinja Gobi",
+       43.1,
+       105.2,
+       2
+      ]
+     ],
+     "raz": [
+      950,
+      2700,
+      2200
+     ]
+    }
+   ],
+   "drzava": "Mongolija",
+   "ime": "Gobi",
+   "znati": [
+    "Prvo dinosaurovo gnijezdo koje je znanost prepoznala nađeno je ovdje, 1920-ih, u crvenim liticama Bajanzag.",
+    "Slojevi smjera u stijeni, magnetski zapis i zametak u jajetu prave su metode kojima su znanstvenici čitali Gobi.",
+    "Fosili su u Mongoliji državno blago. Iznositi ih iz zemlje je zločin, a ukradeni kosturi vraćaju se kući."
+   ],
+   "globus": [
+    25.98,
+    49.13,
+    74.02,
+    50.87,
+    6531
+   ]
+  },
+  {
+   "id": "k_alberta",
+   "lat": 50.76,
+   "lon": -111.49,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Zapadna Kanada",
+     "g": [
+      -123,
+      -97,
+      44,
+      57.5
+     ],
+     "drzave1": 1,
+     "m": [
+      [
+       "Alberta",
+       54.9,
+       -115.2,
+       3
+      ],
+      [
+       "Calgary",
+       51.0447,
+       -114.0719,
+       4
+      ],
+      [
+       "Edmonton",
+       53.5461,
+       -113.4938,
+       1
+      ],
+      [
+       "Kanada",
+       55.6,
+       -104.5,
+       2
+      ],
+      [
+       "Sjedinjene Američke Države",
+       45.6,
+       -106.0,
+       2
+      ]
+     ],
+     "raz": [
+      150,
+      2900,
+      2700
+     ],
+     "rijeke": 4
+    },
+    {
+     "id": "blizu",
+     "n": "Jug Alberte",
+     "g": [
+      -113.7,
+      -109.9,
+      49.85,
+      51.65
+     ],
+     "m": [
+      [
+       "Brooks",
+       50.5642,
+       -111.8989,
+       1
+      ],
+      [
+       "Drumheller",
+       51.4636,
+       -112.7193,
+       1
+      ],
+      [
+       "Medicine Hat",
+       50.0405,
+       -110.6764,
+       1
+      ]
+     ],
+     "raz": [
+      600,
+      1150,
+      900
+     ],
+     "rijeke": 9
+    }
+   ],
+   "drzava": "Alberta, Kanada",
+   "ime": "Dinosaur Provincial Park",
+   "znati": [
+    "U parku je pronađeno više od 50 vrsta dinosaura, a kiša svake godine otkrije nove kosti.",
+    "Barnum Brown je 1910. rijekom Red Deer plovio na splavi i s nje iskopavao dinosaure.",
+    "U koritu ispod slojeva s kostima leže cijela stada rogatih dinosaura koja je odnijela voda."
+   ],
+   "globus": [
+    79.01,
+    53.82,
+    20.99,
+    46.18,
+    8152
+   ]
+  },
+  {
+   "id": "k_morrison",
+   "lat": 40.44,
+   "lon": -109.3,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Zapad SAD-a",
+     "g": [
+      -121,
+      -98,
+      33.5,
+      45.5
+     ],
+     "drzave1": 1,
+     "m": [
+      [
+       "Utah",
+       38.6,
+       -112.6,
+       3
+      ],
+      [
+       "Salt Lake City",
+       40.7608,
+       -111.891,
+       4
+      ],
+      [
+       "Denver",
+       39.7392,
+       -104.9903,
+       1
+      ],
+      [
+       "Stjenjak",
+       43.9,
+       -109.2,
+       2
+      ],
+      [
+       "Sjedinjene Američke Države",
+       36.6,
+       -103.2,
+       2
+      ]
+     ],
+     "raz": [
+      150,
+      3400,
+      2900
+     ],
+     "rijeke": 4
+    },
+    {
+     "id": "blizu",
+     "n": "Sjeveroistok Utaha",
+     "g": [
+      -111.1,
+      -107.9,
+      39.45,
+      41.25
+     ],
+     "drzave1": 1,
+     "m": [
+      [
+       "Vernal",
+       40.4555,
+       -109.5287,
+       4
+      ],
+      [
+       "Gorje Uinta",
+       40.78,
+       -110.35,
+       2
+      ]
+     ],
+     "raz": [
+      1450,
+      3300,
+      2600
+     ],
+     "rijeke": 9
+    }
+   ],
+   "drzava": "Utah, Sjedinjene Američke Države",
+   "ime": "Morrison",
+   "znati": [
+    "Slojevi Morrison protežu se kroz desetak američkih država i puni su kostiju iz jure.",
+    "Neke su kosti upile uranij, pa ih stručnjaci traže detektorom zračenja.",
+    "U zidu kamenoloma kraj Vernala i danas se vidi oko 1500 kostiju u stijeni."
+   ],
+   "globus": [
+    81.56,
+    46.2,
+    18.44,
+    53.8,
+    8992
+   ]
   }
  ]
 }

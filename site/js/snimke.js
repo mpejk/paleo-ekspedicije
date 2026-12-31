@@ -1,5 +1,6 @@
 // Ocjena snimaka: tri stvari koje ima dobra fotografija životinje. Bez 3D-a, da je mogu čitati i obične stranice.
 import {NALAZI} from './podaci.js';
+import {TREN_K,VRSTE_K} from './krajevi.js';
 /** t: što se dogodilo na snimci, h: što treba pričekati */
 export const TREN={
   teropod:{t:'Gleda ravno u tebe',h:'Priđi mu blizu i pričekaj da te pogleda.'},
@@ -14,6 +15,7 @@ export const TREN={
   kit:{t:'Mladunče i odrasli zajedno',h:'Uhvati mladunče i odraslog zajedno.'},
   morska_kornjaca:{t:'Pliva ravno prema tebi',h:'Pričekaj da okrene glavu prema tebi.'},
   megalodon:{t:'Prošao je tik uz tebe',h:'Pričekaj da ti priđe sasvim blizu.'}};
+Object.assign(TREN,TREN_K);
 export const VRSTE_SNIMKI=Object.keys(TREN);
 /** ocjena 0–3; starije snimke bez ocjene vrijede kao jedna */
 export const ocj=z=>z.oc??1;
@@ -26,5 +28,5 @@ export const savrsene=d=>VRSTE_SNIMKI.filter(id=>ocj(najbolja(d,id)||{oc:0})===3
 /** sljedeća vrsta kojoj nedostaje savršena snimka: ona kojoj fali najmanje */
 export const zaBolju=d=>VRSTE_SNIMKI.map(id=>[id,najbolja(d,id)]).filter(([,z])=>z&&ocj(z)<3).sort((a,b)=>ocj(b[1])-ocj(a[1]))[0]?.[0]||null;
 /** svijet u kojem vrsta živi: po tri u svakom */
-export const svijetVrste=id=>['istra','hellcreek','cerrejon','more'][VRSTE_SNIMKI.indexOf(id)/3|0];
+export const svijetVrste=id=>VRSTE_K.find(v=>v.id===id)?.eksp||['istra','hellcreek','cerrejon','more'][VRSTE_SNIMKI.indexOf(id)/3|0];
 export const imeVrste=id=>NALAZI[id]?.naziv||id;

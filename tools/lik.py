@@ -1,0 +1,53 @@
+"""Portreti javljača (geolozi i čuvari na terenu), istim alatom kao Iskra. python lik.py <izlaz.png> <bolor|tom|elena> [velicina] [uzoraka]"""
+import sys,re,os
+OUT_,KO=sys.argv[1],sys.argv[2]; sys.argv=["iskra.py",OUT_,"smijeh"]+sys.argv[3:]
+T=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"iskra.py")).read()
+def dio(a,b): i=T.index(a); return T[i:T.index(b,i)] if b else T[i:]
+exec(dio("import sys","# kosa: gusta")); exec(dio("def pramen","h=z("))
+import random; R=random.Random(5)
+if KO=="tom":   # čuvar parka: kapa sa štitom, sijeda brada
+    k.ball((.030,1.478,.030),(.045,.030,.045),k=.03,mirror=True)
+    h=z("kosa"); h.tube([(-.040,1.555,0,.080,.050,.078),(-.032,1.610,0,.096,.072,.092),(-.026,1.650,0,.094,.070,.091)],k=.03,up=up); h.tube([(.16,1.45,0,.12,.10,.10),(.158,1.60,0,.115,.079,.079)],k=.02,up=up,n=2.4,cut=True); h.ball((.004,1.562,.094),(.020,.032,.022),k=.008,cut=True,mirror=True)
+    for q in (1,-1): pramen("kosa",[(.040,1.625,.080*q),(.034,1.590,.086*q),(.026,1.555,.084*q)],.012,7,k=.008)
+    b_=z("brada")   # gusta podloga uz čeljust, pa kovrčice po njoj
+    for q in (1,-1): b_.tube([(.020,1.560,.0880*q,.012,.008,.008),(.024,1.530,.0850*q,.020,.013,.013),(.040,1.500,.0700*q,.024,.018,.018),(.066,1.480,.0400*q,.024,.018,.018),(.078,1.473,0,.024,.020,.020)],k=.02)
+    for i in range(240):
+        t=-1+2*R.random(); g_=R.random(); a=abs(t); C_=cr([(.094,1.482,0),(.082,1.486,.040),(.052,1.503,.074),(.028,1.532,.092),(.022,1.566,.094)],41)[int(a*40)]
+        w=(.018 if a<.75 else .010); b_.ball((C_[0]+(R.random()-.5)*.010,C_[1]-w*.6+(g_-.5)*2*w,C_[2]*(1 if t>0 else -1)),(.0085,.011,.0085),k=.005)
+    for q in (1,-1): b_.tube([(.1060,1.5290,.002*q,.007,.0060,.0060),(.1010,1.5270,.022*q,.007,.0065,.0065),(.0860,1.5170,.044*q,.006,.0055,.0055),(.0760,1.5000,.050*q,.007,.006,.006)],k=.005)
+    c=z("kapa"); c.tube([(-.022,1.652,0,.105,.098,.103),(-.024,1.690,0,.101,.092,.099),(-.026,1.722,0,.076,.066,.074)],k=.035,up=up)
+    for q in range(-6,7):
+        u_=q/6; c.tube([(.052-.018*u_*u_,1.664,.070*u_,.012,.0055,.012),(.110-.026*u_*u_,1.660,.074*u_,.012,.0050,.012),(.168-.048*u_*u_,1.648-.008*u_*u_,.066*u_,.010,.0042,.012)],k=.008)
+    c.ball((-.026,1.786,0),(.010,.005,.010),k=.004); z("znak").ball((.0790,1.704,0),(.010,.019,.022),k=.004)
+    BO_=dict(koza="#e2ad8b",usne="#b9675a",kapci="#c98f70",obrve="#8b8178",kosa="#948a80",brada="#b3aaa0",kapa="#35532f",znak="#f0c04a",jakna="#7a6a45",ovratnik="#6a5b39",majica="#efe6d2",marama="#b5452c",dzep="#83734d"); POZ=("#cfe6ee","#7fb2c4","#2f6b80")
+elif KO=="elena":   # paleontologinja iz Utaha: kovrče i crvena marama u kosi
+    h=z("kosa"); h.tube([(-.040,1.545,0,.086,.05,.078),(-.034,1.605,0,.097,.078,.094),(-.026,1.665,0,.095,.084,.092),(-.020,1.705,0,.068,.062,.068)],k=.03,up=up); h.tube([(.16,1.45,0,.12,.10,.10),(.158,1.60,0,.115,.079,.079)],k=.02,up=up,n=2.4,cut=True)
+    for i in range(210):
+        f=i*2.399963; y=1-1.72*(i+.5)/210; r=np.sqrt(max(0,1-y*y)); x,zz=r*np.cos(f),r*np.sin(f); p=np.array([-.030+x*.112,1.632+y*.118,zz*.136])
+        if p[0]>.030 and p[1]<1.672 and abs(p[2])<.088: continue
+        if p[0]>.052 and p[1]<1.70: continue
+        s=.017+R.random()*.010; z("kosa").ball(tuple(p),(s,s*.9,s),k=.006)
+    z("traka").tube([(-.024+.106*np.cos(t),1.690+.020*np.cos(t),.112*np.sin(t),.010,.016,.010) for t in np.linspace(0,2*np.pi,25)],k=.004)
+    for t in np.linspace(0,2*np.pi,17): z("nausnica").ball((.008+.012*np.cos(t),1.508+.012*np.sin(t),.092),(.0028,.0028,.0028),k=.0015,mirror=True)
+    BO_=dict(koza="#b87a52",usne="#a5493f",kapci="#96603f",obrve="#24150f",kosa="#35201a",traka="#d8412c",jakna="#4a78a6",ovratnik="#3f6a95",majica="#f3ead8",marama="#f0b13a",nausnica="#e6b84a",dzep="#5584b2"); POZ=("#ffe0a6","#ef9a55","#a8432b")
+else:   # Bolor: geologinja iz Ulan Batora, ravna crna kosa u debeloj pletenici
+    h=z("kosa"); h.tube([(-.036,1.545,0,.086,.05,.078),(-.030,1.605,0,.097,.074,.092),(-.024,1.665,0,.092,.078,.089),(-.020,1.700,0,.064,.056,.064)],k=.03,up=up); h.tube([(.16,1.45,0,.12,.10,.10),(.158,1.60,0,.115,.079,.079)],k=.02,up=up,n=2.4,cut=True); h.ball((.004,1.562,.094),(.020,.032,.022),k=.008,cut=True,mirror=True)
+    for q in (1,-1):
+        pramen("kosa",[(.050,1.704,.006*q),(.070,1.676,.030*q),(.058,1.640,.068*q),(.026,1.600,.092*q),(-.016,1.560,.094*q),(-.050,1.525,.076*q)],.021,13)
+        pramen("kosa",[(.020,1.722,.008*q),(.030,1.704,.045*q),(.010,1.660,.088*q),(-.030,1.610,.099*q),(-.056,1.555,.082*q)],.023,11)
+        pramen("kosa",[(-.020,1.728,.010*q),(-.026,1.708,.050*q),(-.050,1.660,.086*q),(-.066,1.590,.082*q)],.023,11)
+        pramen("kosa",[(.050,1.640,.074*q),(.044,1.600,.086*q),(.046,1.560,.085*q),(.038,1.525,.080*q)],.0055,9,k=.004)
+    Q=cr([(-.060,1.500,-.050),(-.020,1.435,-.098),(.040,1.372,-.098),(.072,1.290,-.080),(.080,1.200,-.074),(.082,1.110,-.072)],27)
+    for i,p in enumerate(Q): q=1 if i%2 else -1; s=.027*(1-.25*i/26); z("kosa").ball((p[0]+.004,p[1],p[2]+q*.011),(s*.72,s*.78,s*.86),k=.004)
+    for q in (1,-1): z("nausnica").ball((.010,1.514,.0935*q),(.0050,.0060,.0040),k=.0015); z("koralj").ball((.012,1.502,.0940*q),(.0058,.0066,.0050),k=.0015)
+    BO_=dict(koza="#d6a072",usne="#b8584c",kapci="#bb8357",obrve="#1b1311",kosa="#17110f",jakna="#1e6a8f",ovratnik="#e3b04a",majica="#efe6d2",marama="#d8492f",nausnica="#e6b84a",koralj="#d8412c",dzep="#1a5c7d"); POZ=("#ffe2ae","#eeb067","#c0673a")
+exec(dio('z("jakna").tube',"for t in range(26)")); exec(dio('# džepovi',"M=[]")); BO.update(BO_)
+if KO=="tom": P.pop("trep",0)
+for n in P: RES.setdefault(n,dict(brada=(.0022,36000),kapa=(.003,16000)).get(n,(.0012,9000)))
+G=dio("M=[]","# ---- Cycles").replace('.30*smooth(.40,.62',('.18' if KO=="tom" else '0')+'*smooth(.40,.62').replace('n in("kosa","bijeli")','n in("kosa","bijeli","brada")')
+if KO!="tom": G=G.replace('"#c9674f"),.42','"#c0573f"),.26')
+exec(G)
+exec(dio("# ---- Cycles","# velike naočale")); J=dio("def svj(",None)
+for a,b in zip(("#ffd98a","#f0a03c","#b4551f"),POZ): J=J.replace(a,b)
+J=J.replace('Vector((0,-.012,1.592))','Vector((0,-.012,1.600))')
+exec(J)

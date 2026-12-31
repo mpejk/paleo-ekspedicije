@@ -5,7 +5,9 @@ import {svijetKarta} from './karta.js';
 import {ISTRAZIVANJA} from './istrazivanja.js';
 import {cekaju} from './str-putovnica.js';
 import {mojiZadaci} from './str-ostalo.js';
-import {NALAZI,NALAZ_EKSP,VRSTE,FOSILI,VJESTINE,RAZINE,ZNACKE,RED,EKSPEDICIJE,napredakEksp,gotovaE,slikaE} from './podaci.js';
+import {NALAZI,NALAZ_EKSP,VRSTE,FOSILI,VJESTINE,RAZINE,ZNACKE,RED,napredakEksp,gotovaE,slikaE} from './podaci.js';
+import {SVE} from './svi.js';
+import {znanje,imaZnanja} from './str-znanje.js';
 import {stupanj,STUPNJEVI,doSljedeceg,iduci,imeRazine} from './rast.js';
 import {slike,smanji} from './stanje.js';
 import {idi} from './app.js';
@@ -13,12 +15,12 @@ import {ruzno,RUZNO} from './pristojno.js';
 import {oblak} from './oblak.js';
 import {savrsene,VRSTE_SNIMKI,NAJ_VRSTE,TREN,najbolja} from './snimke.js';
 /* Dnevnik nosiš sa sobom. U njemu je samo ono što je igrač prošao, našao i snimio: ništa se ne najavljuje. */
-const KART=[['','Moj put'],['nalazi','Nalazi'],['foto','Životinje'],['cudno','Čudno'],['biljeske','Bilješke'],['napredak','Ja']];
-const okvir=(app,akt,...k)=>h('div.sir.dnev',h('h1','Moj dnevnik'),h('nav.kartice',{'aria-label':'Dijelovi dnevnika'},KART.map(([r,n])=>h('a',{href:put('dnevnik',r),'aria-current':r===akt?'page':null},n))),...k);
-export function dnevnik(p,app){if(p==='nalazi')return nalazi(app);if(p==='foto')return foto(app);if(p==='cudno')return cudnoList(app);if(p==='biljeske')return biljeske(app);if(p==='napredak')return napredak(app);if(p==='crtaj'||p.startsWith('crtaj_'))return crtaj(p.slice(6),app);return moj(app);}
+const KART=[['','Put'],['nalazi','Nalazi'],['foto','Životinje'],['cudno','Čudno'],['znanje','Znanje'],['biljeske','Bilješke'],['napredak','Ja']];
+const okvir=(app,akt,...k)=>h('div.sir.dnev',h('h1','Moj dnevnik'),h('nav.kartice',{'aria-label':'Dijelovi dnevnika'},KART.filter(([r])=>r!=='znanje'||r===akt||imaZnanja(app.st.d,app.mozeKraj)).map(([r,n])=>h('a',{href:put('dnevnik',r),'aria-current':r===akt?'page':null},n))),...k);
+export function dnevnik(p,app){if(p==='nalazi')return nalazi(app);if(p==='foto')return foto(app);if(p==='cudno')return cudnoList(app);if(p==='znanje')return znanje(app,okvir);if(p==='biljeske')return biljeske(app);if(p==='napredak')return napredak(app);if(p==='crtaj'||p.startsWith('crtaj_'))return crtaj(p.slice(6),app);return moj(app);}
 export {cudnoList as cudno};
 function cudnoList(p,app){app=app||p;return{naslov:'Dnevnik',el:okvir(app,'cudno',...cudno(app))};}
-const bio=d=>RED.filter(i=>d.koraci[i]?.uvod).map(i=>EKSPEDICIJE.find(e=>e.id===i));
+const bio=d=>SVE.filter(e=>d.koraci[e.id]?.uvod).sort((a,b)=>red(a)-red(b)),red=e=>{const i=RED.indexOf(e.id);return i<0?RED.length+SVE.indexOf(e):i;};
 const imaFosil=(d,id)=>d.nalazi.some(n=>n.id===id||n.id==='bedrena_trex'&&id==='bedrenaD');
 /** put: karta svijeta s mjestima na kojima je igrač bio i što je ondje napravio */
 function moj(app){const d=app.st.d,B=bio(d),R=d.roditelj||{},pec=cekaju(d),IS=d.istr||{};
@@ -26,7 +28,7 @@ function moj(app){const d=app.st.d,B=bio(d),R=d.roditelj||{},pec=cekaju(d),IS=d.
   if(!B.length)return{naslov:'Dnevnik',el:okvir(app,'',h('div.prazno',h('p','Dnevnik je još prazan. Sam se puni dok istražuješ.')))};
   return{naslov:'Dnevnik',el:okvir(app,'',svijetKarta(B),h('div.put-l',[...B].reverse().map(e=>{const n=napredakEksp(e,d.koraci[e.id]);return h('article.put-e',h('img',{src:slikaE(d,e.id,1),alt:'',loading:'lazy',width:800,height:500}),h('div',h('h3',e.ime),h('p.doba',e.mjesto),h('ul.koraci',e.koraci.map((k,i)=>n.g[i]?h('li.da',h('i',{'aria-hidden':'true'}),k[1]):null)),!n.gotovo&&h('p.sad-k',h('b','Sljedeće: '),e.koraci[n.g.indexOf(false)][1].replace(/^./,x=>x.toLowerCase())),h('a',{href:'#karte-mjesta-'+e.id},'Karta mjesta')));})),
     prva&&h('div.alati.sitni',h('a.alat-r',{href:'#putovnica'},ikona('putovnica'),h('span',h('b','Putovnica'),h('small',pec?`${pec} ${oblik(pec,'pečat čeka','pečata čekaju','pečata čeka')}`:'Pečati s tvojih putovanja'))),zad.length>0&&h('a.alat-r',{href:'#zadaci'},ikona('mjera'),h('span',h('b','Zadaci vani'),h('small',`${zad.filter(z=>R[z.id]).length} od ${zad.length} gotovo`))),zad.length>0&&ist.length>0&&h('a.alat-r',{href:'#istrazivanja'},ikona('oko'),h('span',h('b','Moja istraživanja'),h('small',`${Object.values(IS).filter(x=>x.kad).length} dovršeno`)))))};}
-const U_EKSP={Istra:'istra','Hell Creek':'hellcreek','Cerrejón':'cerrejon',Atlantik:'more',Paratethys:'more'};
+const U_EKSP={Istra:'istra','Hell Creek':'hellcreek','Cerrejón':'cerrejon',Atlantik:'more',Paratethys:'more',...Object.fromEntries(SVE.filter(e=>e.kraj).map(e=>[e.naziv,e.id]))};
 function nalazi(app){const d=app.st.d,N=d.nalazi.filter(n=>!VRSTE.some(v=>v.id===n.id)),ima=new Map(d.nalazi.map(n=>[n.id,n])),kr=app.kratica(),sve=Object.keys(NALAZ_EKSP).filter(i=>!VRSTE.some(v=>v.id===i)),ek=[...new Set(Object.values(NALAZ_EKSP))].filter(e=>d.koraci[U_EKSP[e]]?.uvod);const kar=n=>{const x=NALAZI[n.id];if(!x)return null;const F=FOSILI.find(f=>f.id===(n.id==='bedrena_trex'?'bedrenaD':n.id));return h('article.uzorak',h('div.sl',slicica(x.slika)),h('div.et',h('div.br',h('span',`${kr}-${String(n.br).padStart(3,'0')}`),h('span',{style:'color:#54696d'},datum(n.kad))),h('h3',x.naziv),h('div.lat',x.lat),vise(x.t),h('p',{style:'font-size:15px'},h('b',NALAZ_EKSP[n.id]||'Laboratorij'),/\d/.test(x.ma)?`, ${x.ma} milijuna godina`:''),F&&h('p',{style:'margin:0'},h('a',{href:put('lab',F.id)},'Uzmi u ruke'))));};
   const fali=ek.map(e=>[e,sve.filter(i=>NALAZ_EKSP[i]===e&&!ima.has(i)).length]).filter(x=>x[1]);
   return{naslov:'Dnevnik',el:okvir(app,'nalazi',N.length?h('div.kartoteka',[...N].reverse().map(kar)):h('div.prazno',h('p','Ovdje će stajati sve što nađeš.')),fali.length>0&&h('p.sitno',{style:'margin-top:22px'},'Još skriveno: ',fali.map(([e,n])=>`${e} ${n}`).join(', ')+'.'))};}

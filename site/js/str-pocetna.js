@@ -1,20 +1,23 @@
 // Početni zaslon: slika mjesta na kojem je igra stala i jedan gumb. Uz njega i prvi dolazak.
 import {h,ikona,put,zvuk,poruka} from './ui.js';
-import {EKSPEDICIJE,LAB_IMENA,RED,napredakEksp,poznate,gotovaE,bio,slikaE,imaNesto} from './podaci.js';
+import {LAB_IMENA,RED,napredakEksp,poznate,gotovaE,bio,slikaE,imaNesto} from './podaci.js';
 import {idi,osvjeziIme} from './app.js';
+import {eksp,jeKraj} from './svi.js';
+import {poziv} from './krajevi.js';
 import {BOJE,FRIZURE} from './boje.js';
 import {igraci} from './igraci.js';
 import {obrazacIgraca,provjeri,nastavi} from './str-igraci.js';
 import {naslovna} from './str-naslovna.js';
 import {ruzno,RUZNO} from './pristojno.js';
 /** mjesto na kojem je igra stala: teren ili muzej */
-export function gdjeSam(d){if(d.gdje==='muzej'||poznate(d).includes(d.gdje))return d.gdje;const u=RED.find(i=>{const p=napredakEksp(EKSPEDICIJE.find(e=>e.id===i),d.koraci[i]);return p.n&&!p.gotovo;});return u||(imaNesto(d)?'muzej':RED[0]);}
+export function gdjeSam(d){if(d.gdje==='muzej'||poznate(d).includes(d.gdje))return d.gdje;const u=RED.find(i=>{const p=napredakEksp(eksp(i),d.koraci[i]);return p.n&&!p.gotovo;});return u||(imaNesto(d)?'muzej':RED[0]);}
 /** ono što igrača čeka: prva neotkrivena ili nedovršena ekspedicija */
-export const iducaE=d=>{const i=poznate(d).find(i=>!gotovaE(d,i));return i?EKSPEDICIJE.find(e=>e.id===i):null;};
+export const iducaE=d=>{const i=poznate(d).find(i=>!gotovaE(d,i));return i?eksp(i):null;};
+const zove=d=>poziv(d,RED.filter(i=>gotovaE(d,i)).length);
 /** početni zaslon ima samo jedan gumb i on vodi točno tamo gdje je igra stala */
-export function pocetna(_,app){const st=app.st,d=st.d;if(!d.lab)return dolazak(app,true);const g=gdjeSam(d),m=g==='muzej',e=EKSPEDICIJE.find(x=>x.id===g),prvi=!m&&!d.koraci[g]?.uvod,id=iducaE(d);let gore,ime,op;
-  if(m){gore='Igra te čeka u muzeju';ime=/^muzej/i.test(d.lab)?d.lab:`Muzej ${d.lab}`;op=id?(bio(d,id.id)?`Na terenu te čeka: ${id.ime}.`:'Na karti kraj vrata čeka nova ekspedicija.'):'Sve su ekspedicije istražene. Posjetitelji te čekaju.';}
-  else{const n=napredakEksp(e,d.koraci[g]);gore=prvi?'Prva ekspedicija':'Igra te čeka ovdje';ime=e.ime;op=prvi?e.kratko:n.gotovo?`${e.mjesto}. Sve je istraženo.`:`Sljedeće: ${e.koraci[n.g.indexOf(false)][1].replace(/^./,x=>x.toLowerCase())}.`;}
+export function pocetna(_,app){const st=app.st,d=st.d;if(!d.lab)return dolazak(app,true);const g=gdjeSam(d),m=g==='muzej',e=eksp(g),prvi=!m&&!d.koraci[g]?.uvod,id=iducaE(d);let gore,ime,op;
+  if(m){gore='Igra te čeka u muzeju';ime=/^muzej/i.test(d.lab)?d.lab:`Muzej ${d.lab}`;op=zove(d)?'U muzeju zvoni radio. Netko te treba!':id?(bio(d,id.id)?`Na terenu te čeka: ${id.ime}.`:'Na karti kraj vrata čeka nova ekspedicija.'):'Sve su ekspedicije istražene. Posjetitelji te čekaju.';}
+  else{const n=napredakEksp(e,d.koraci[g]);gore=prvi?jeKraj(g)?'Poziv s terena':'Prva ekspedicija':'Igra te čeka ovdje';ime=e.ime;op=prvi?e.kratko:n.gotovo?`${e.mjesto}. Sve je istraženo.`:`Sljedeće: ${e.koraci[n.g.indexOf(false)][1].replace(/^./,x=>x.toLowerCase())}.`;}
   return{el:h('section.junak.sam',h('img',{src:m?'img/muzej.webp':slikaE(d,g),alt:'',fetchpriority:'high'}),h('div.junak-t',h('p.gdje',gore),h('h1',ime),h('p',op),h('a.gumb.glavni',{href:put('teren',g)},ikona('igraj'),prvi?'Igraj':'Nastavi igru'),igraci.bezImena&&h('p',{style:'margin:14px 0 0'},h('a',{href:'#igraci-moj'},'Upiši svoje ime'))))};}
 export const izgled=(_,app)=>dolazak(app,false);
 function dolazak(app,prvi){const st=app.st,iz={...st.d.izgled};let P=null,korak=0;const tko=h('div.tko'),lik=h('div.lik'),el=h('div.dolazak',lik,tko);

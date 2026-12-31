@@ -1,5 +1,6 @@
 // Karte: globus s pravim položajem ploča kroz 540 milijuna godina i reljef Istre s nalazištima.
 import {h,ikona,zvuk,br,put} from './ui.js';
+import {eksp} from './svi.js';
 import {RAZDOBLJA,MJESTA,NALAZISTA,EKSPEDICIJE,bio,slikaE,poznate,gotovaE,napredakEksp} from './podaci.js';
 import {karta,karte as podaciKarata,globusPut,svijetKarta,km,okruglo,koord} from './karta.js';
 export async function stranica(p,app){return p==='istra'?istra(app):p==='put'?kamo(app):p?.startsWith('mjesta')?mjesta(p.split('_')[1],app):globus(app,+(p||'').split('_')[1]||0);}
@@ -28,13 +29,13 @@ async function istra(app){const M=(await podaciKarata()).istra,K=M.karte.find(k=
   const br0=NALAZISTA.findIndex(n=>n.n==='Brijuni');oda(NALAZISTA[br0],pins[br0]);
   return{naslov:'Istra i dinosauri',el:h('div.sir',h('h1','Istra i dinosauri'),h('p.uvod','Dodirni točku i saznaj što je ondje nađeno.'),h('div.istra',h('div',ka,h('div.legenda',h('span',h('i'),'otisci stopala'),h('span.k',h('i'),'kosti'),h('span.m',h('i'),'nije sigurno'))),h('div',op,h('div.poziv',h('b','Ako ih posjetiš'),h('p','Fotografiraj i crtaj, ali ništa ne nosi kući: nalazišta su zaštićena zakonom.')))),h('p',{style:'font-size:15px;margin-top:20px'},'Reljef: Terrain Tiles na AWS-u (EU-DEM, SRTM). Granice: Natural Earth. Starost i položaj nalazišta: Paleobiology Database, a uvala Kolone, Puntižela, Zlatne stijene i Fantazija prema položaju samog mjesta.'))};}
 /* ---- mjesta ekspedicija ---- */
-async function mjesta(id,app){const S=await podaciKarata(),e=EKSPEDICIJE.find(x=>x.id===id&&bio(app.st.d,id))||EKSPEDICIJE[EKSPEDICIJE.length-1],m=S[e.id],k=m.globus[4];
+async function mjesta(id,app){const S=await podaciKarata(),e=eksp(id)&&bio(app.st.d,id)&&eksp(id)||EKSPEDICIJE[EKSPEDICIJE.length-1],m=S[e.id],k=m.globus[4];
   return{naslov:e.mjesto,el:h('div.sir',    h('div.mjesto',globusPut(m),h('div',h('h1',e.mjesto),h('p.uvod',k>400?`${okruglo(k)} kilometara od Zagreba, zračnom linijom. Avion bi bez stajanja letio oko ${Math.round(k/850)} sati.`:`${okruglo(k)} kilometara od Zagreba, zračnom linijom.`),h('dl.mjere',h('dt','Gdje'),h('dd',m.drzava),h('dt','Položaj'),h('dd',koord(m.lat,m.lon)+(m.r?' (približno)':'')),h('dt','Vrijeme'),h('dd',`prije ${e.ma} milijuna godina, ${e.doba.toLowerCase()}`)),h('div.red',h('a.gumb.glavni',{href:put('teren',e.id)},'Kreni na teren'),h('a.gumb',{href:put('karte','globus-'+e.ma)},'Zemlja u to doba')))),
     h('div.dvije',m.karte.map(q=>karta({src:`img/karte/${m.id}-${q.id}.webp`,g:q.g,m:q.m,n:q.n,alt:`Reljefna karta: ${q.n}`,pin:q.pin||(m.lat<q.g[3]&&m.lat>q.g[2]&&m.lon>q.g[0]&&m.lon<q.g[1]?[m.lat,m.lon,e.mjesto.split(',')[0].replace(' i Zagreb',''),m.r]:null)}))),
     h('section.istina',h('h3','Dobro je znati'),h('ul',m.znati.map(t=>h('li',t)))),
     h('p',{style:'font-size:15px;margin-top:20px'},'Reljef: Terrain Tiles na AWS-u (EU-DEM, SRTM, NED, ETOPO1). Obale, rijeke i granice: Natural Earth.'))};}
 
 /* ---- karta kraj vrata muzeja: odavde se kreće na teren ---- */
-async function kamo(app){const d=app.st.d,S=await podaciKarata(),P=poznate(d).map(i=>EKSPEDICIJE.find(e=>e.id===i)),red=[...P].reverse(),M=P.filter(e=>bio(d,e.id)),nova=P.find(e=>!bio(d,e.id));
+async function kamo(app){const d=app.st.d,S=await podaciKarata(),P=poznate(d).map(eksp),red=[...P].reverse(),M=P.filter(e=>bio(d,e.id)),nova=P.find(e=>!bio(d,e.id));
   const k=e=>{const n=napredakEksp(e,d.koraci[e.id]),nv=e===nova;return h('article.kamo'+(nv?'.nova':''),h('img',{src:slikaE(d,e.id,1),alt:'',width:800,height:500}),h('div',nv&&h('b.zn-n','Nova ekspedicija'),h('h3',e.ime),h('p',nv?`${e.mjesto}. ${e.kratko}`:e.mjesto),h('p.sitno',`${okruglo(S[e.id].globus[4])} km od Zagreba${n.gotovo?'. Istraženo':n.n?`. Napredak: ${n.n} od ${n.uk}`:''}`),h('a.gumb'+(nv||!nova&&!n.gotovo?'.glavni':''),{href:put('teren',e.id)},nv?'Kreni na put':n.gotovo?'Idi opet':'Nastavi')));};
   return{naslov:'Kamo sada?',el:h('div.sir',h('h1','Kamo sada?'),svijetKarta(M,nova),h('div.kamo-l',red.map(k)))};}
