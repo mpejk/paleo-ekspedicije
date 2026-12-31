@@ -11,7 +11,8 @@
     { "tag": "v2", "new_sqlite_classes": ["Dnevnik2"] },
     // svi stari dnevnici trajno obrisani
     { "tag": "v3", "deleted_classes": ["Dnevnik"] },
-    { "tag": "v4", "new_sqlite_classes": ["Dnevnik3"] }
+    { "tag": "v4", "new_sqlite_classes": ["Dnevnik3"] },
+    { "tag": "v5", "deleted_classes": ["Dnevnik2"] }
   ],
   "vars": { "STRANICE": "https://mpejk.github.io" },
   "observability": { "enabled": false }

@@ -25,9 +25,6 @@ export class Dnevnik3 extends DurableObject {
   }
 }
 
-/* prethodno spremište: prazni ga drugi korak, node alati/ispocetka.mjs 2 */
-export class Dnevnik2 extends Dnevnik3 {}
-
 export default {
   async fetch(req, env) {
     const o = req.headers.get('Origin') || '', smije = (env.STRANICE || '').split(',').map(x => x.trim()).includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
