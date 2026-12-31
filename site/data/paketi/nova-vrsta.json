@@ -74,7 +74,9 @@
    "o": [
     "Primjerak po kojem je vrsta opisana",
     "Najveći poznati primjerak neke vrste",
-    "Crtež dinosaura"
+    "Crtež dinosaura",
+    "Kalup od gipsa",
+    "Fotografija nalazišta"
    ],
    "z": "Svatko tko misli da ima istu vrstu mora je usporediti baš s holotipom."
   },
@@ -86,7 +88,9 @@
    "o": [
     "Tyrannosaurus rex",
     "tyrannosaurus Rex",
-    "Tyrannosaurus Rex"
+    "Tyrannosaurus Rex",
+    "Tyrannosaurus-rex",
+    "TYRANNOSAURUS REX"
    ],
    "z": "Rod se piše velikim početnim slovom, a vrsta malim."
   },
@@ -98,7 +102,9 @@
    "o": [
     "Ono koje je objavljeno prvo",
     "Ono koje ljudima ljepše zvuči",
-    "Ono koje je poznatije"
+    "Ono koje je poznatije",
+    "Ono koje je kraće",
+    "Ono koje je objavljeno zadnje"
    ],
    "z": "To je pravilo prvenstva. Zbog njega je Brontosaurus više od sto godina bio Apatosaurus."
   },
@@ -110,7 +116,9 @@
    "o": [
     "Ne nužno, i jedinke se razlikuju",
     "Da, veličina je posve dovoljna",
-    "Da, ako je zub i drukčije boje"
+    "Da, ako je zub i drukčije boje",
+    "Da, svaki je zub nova vrsta",
+    "Ne, takav zub ne može postojati"
    ],
    "z": "Za novu vrstu trebaju razlike u obliku koje se ne mogu objasniti dobi, spolom ili ozljedom."
   },
@@ -137,7 +145,9 @@
    "o": [
     "Da ga svatko može provjeriti",
     "Da bude na toplom i suhom mjestu",
-    "Da se može prodati"
+    "Da se može prodati",
+    "Da ga vidi što više turista",
+    "Da mu se ne promijeni ime"
    ],
    "z": "Rezultat koji nitko ne može provjeriti nije znanost."
   }

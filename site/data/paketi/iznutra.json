@@ -60,7 +60,9 @@
    "o": [
     "Koliko je životinja bila stara",
     "Koje je boje bila koža životinje",
-    "Koliko je brzo trčala"
+    "Koliko je brzo trčala",
+    "Koliko je jaja polagala",
+    "Kakav je glas imala"
    ],
    "z": "Svake godine rast uspori i ostane crta, slično kao god u drvetu."
   },
@@ -72,7 +74,9 @@
    "o": [
     "Rastao je dulje, gotovo 40 godina",
     "Narastao je do kraja za samo jednu godinu",
-    "Prestao je rasti s pet godina"
+    "Prestao je rasti s pet godina",
+    "Rastao je samo zimi",
+    "Rastao je brže nego što se mislilo"
    ],
    "z": "Posebno svjetlo otkrilo je crte koje prije nisu bile izbrojene."
   },
@@ -84,7 +88,9 @@
    "o": [
     "Životinja je rasla sve sporije",
     "Životinja je bila sve gladnija",
-    "Kost se polako topila u zemlji"
+    "Kost se polako topila u zemlji",
+    "Životinja je rasla sve brže",
+    "Životinja se smanjivala"
    ],
    "z": "Uski razmaci na rubu znak su da je životinja bila blizu pune veličine."
   },
@@ -96,7 +102,9 @@
    "o": [
     "200 kg",
     "20 kg",
-    "2000 kg"
+    "2000 kg",
+    "400 kg",
+    "80 kg"
    ],
    "z": "8000 : 40 = 200 kg. U stvarnosti je u nekim godinama rastao mnogo brže, a u drugima sporije."
   },
@@ -108,7 +116,9 @@
    "o": [
     "Najranije crte s vremenom nestanu",
     "Kosti velikih životinja nemaju crta",
-    "Crte se vide samo ljeti"
+    "Crte se vide samo ljeti",
+    "Godine se broje samo na zubima",
+    "Crte nestanu čim se kost dotakne"
    ],
    "z": "Kost se cijeli život iznutra obnavlja. Presjek noge T. rexa čuva samo zadnjih 10 do 20 godina."
   }
