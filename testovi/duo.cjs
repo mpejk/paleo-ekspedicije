@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),fs=require('fs');const D=process.argv[2];
 const OBLICI=[['van-app-u',466,678,{top:20,right:84,bottom:34,left:20}],['van-app-p',678,466,{top:20,right:84,bottom:24,left:20}],['unu-app-u',669,951,{top:84,right:20,bottom:95,left:20}],['unu-app-p',951,669,{top:24,right:84,bottom:24,left:20}],['van-saf-u',382,618,{}],['van-saf-p',594,406,{}],['unu-saf-u',669,902,{}],['unu-saf-p',951,620,{}]];
 /* OBLIK=iphone: obični iPhonei s Islandom, aplikacija s početnog zaslona */
 if(process.env.OBLIK==='iphone')OBLICI.splice(0,99,['max-u',440,956,{top:62,right:0,bottom:34,left:0}],['pro-u',393,852,{top:59,right:0,bottom:34,left:0}],['max-p',956,440,{top:0,right:62,bottom:21,left:62}]);
-const K=(id,z)=>({v:1,lab:'Baza 66',zvuk:false,kvaliteta:.4,pas:{ime:'Rex'},koraci:{[id]:z},nalazi:['otisak_teropod','zub_megalodon','trex'].map((id,i)=>({id,kad:Date.now()-i*1e6,br:i+1}))});
+const K=(id,z)=>({v:1,lab:'Baza 66',zvuk:false,kvaliteta:.4,pas:{ime:'Rex'},koraci:{...require('./stanja.cjs').prije(id),[id]:z},nalazi:['otisak_teropod','zub_megalodon','trex'].map((id,i)=>({id,kad:Date.now()-i*1e6,br:i+1}))});
 const STANJA={
 svijet:['#teren-istra',K('istra',{uvod:1}),async p=>{await p.evaluate(()=>{w.obavijest('Novi nalaz','Pogledaj ga u dnevniku.','torba');});}],
 govor:['#teren-istra',K('istra',{uvod:1}),async p=>{await p.evaluate(()=>{w.govor([{t:'Trag je dug 31 centimetar. Kuk je bio oko četiri puta viši od stopala. Izračunajmo koliko je to!',en:'hip height'}]);});}],

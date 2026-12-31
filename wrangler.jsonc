@@ -4,13 +4,14 @@
   "main": "spremiste/src/index.js",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
-  "durable_objects": { "bindings": [{ "name": "DNEVNICI", "class_name": "Dnevnik2" }] },
+  "durable_objects": { "bindings": [{ "name": "DNEVNICI", "class_name": "Dnevnik3" }] },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["Dnevnik"] },
     // početak ispočetka: novo, prazno spremište
     { "tag": "v2", "new_sqlite_classes": ["Dnevnik2"] },
     // svi stari dnevnici trajno obrisani
-    { "tag": "v3", "deleted_classes": ["Dnevnik"] }
+    { "tag": "v3", "deleted_classes": ["Dnevnik"] },
+    { "tag": "v4", "new_sqlite_classes": ["Dnevnik3"] }
   ],
   "vars": { "STRANICE": "https://mpejk.github.io" },
   "observability": { "enabled": false }

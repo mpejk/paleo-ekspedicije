@@ -1,6 +1,6 @@
 {"datoteke":[
-["css/igra.css",39037,"9e3c23400d"],
-["css/stil.css",77346,"f220558736"],
+["css/igra.css",39764,"d21f764e04"],
+["css/stil.css",77415,"83e8b42165"],
 ["data/istra-reljef.png",383849,"ec9370460f"],
 ["data/karte.json",6710,"9e1ca12f93"],
 ["data/paketi/iznutra.json",5405,"306d220427"],
@@ -162,7 +162,7 @@
 ["js/istrazivac.js",7248,"56ebf0bbcb"],
 ["js/istrazivanja.js",7157,"8a9d41f241"],
 ["js/izazovi-podaci.js",4277,"d366ae174e"],
-["js/izdanje.js",346,"2ae0da5b0c"],
+["js/izdanje.js",345,"05041e8bae"],
 ["js/jezgra.js",29224,"4b866de46d"],
 ["js/kalendar.js",11104,"f1551cf621"],
 ["js/karta.js",6064,"90fcdd44c2"],

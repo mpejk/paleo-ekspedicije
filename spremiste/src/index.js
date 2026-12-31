@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 const ID = /^[A-Za-z0-9_-]{43}$/, SL = /^[A-Za-z0-9_-]{1,40}$/, NAJ = 900_000, NAJ_SLIKA = 300;
 const odg = (x, s = 200) => ({ x, s });
 
-export class Dnevnik2 extends DurableObject {
+export class Dnevnik3 extends DurableObject {
   async radi(m, sto, s, b) {
     const B = this.ctx.storage, sada = Date.now();
     if (!sto) {
@@ -25,6 +25,9 @@ export class Dnevnik2 extends DurableObject {
   }
 }
 
+/* prethodno spremište: prazni ga drugi korak, node alati/ispocetka.mjs 2 */
+export class Dnevnik2 extends Dnevnik3 {}
+
 export default {
   async fetch(req, env) {
     const o = req.headers.get('Origin') || '', smije = (env.STRANICE || '').split(',').map(x => x.trim()).includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
@@ -33,7 +36,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
     const P = new URL(req.url).pathname.split('/').filter(Boolean);
     if (!P.length) return j({ spremiste: 'paleo', radi: true });
-    if (P[0] !== 'v2' || !ID.test(P[1] || '') || P.length > 4 || P[2] && P[2] !== 'slike' || P[3] && !SL.test(P[3])) return j({ greska: 'nepoznato' }, 404);
+    if (P[0] !== 'v3' || !ID.test(P[1] || '') || P.length > 4 || P[2] && P[2] !== 'slike' || P[3] && !SL.test(P[3])) return j({ greska: 'nepoznato' }, 404);
     if (o && !smije) return j({ greska: 'stranica' }, 403);
     const popis = P.length === 3; if (!['GET', 'PUT', 'DELETE'].includes(req.method) || popis && req.method !== 'GET') return j({ greska: 'nepoznato' }, 405);
     let b = null;
