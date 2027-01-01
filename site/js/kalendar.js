@@ -22,7 +22,7 @@ export const DANI=[
 [5,23,1707,'Rođen je Carl Linnaeus','Smislio je da svaka vrsta ima ime od dvije riječi. Zato pišemo Tyrannosaurus rex i Homo sapiens.','#atlas','Čitaj latinska imena'],
 [6,6,1980,'Asteroid pod sumnjom','Luis i Walter Alvarez s kolegama su objavili da u tankom sloju gline ima neobično mnogo iridija. Zaključili su: udario je asteroid.','#pocetna','Pronađi taj sloj'],
 [6,11,1993,'U kina stiže Jurski park','Film je oduševio svijet. Ali velociraptor je bio malen, imao je perje, a većina dinosaura iz filma živjela je u kredi, a ne u juri.','#kviz','Riješi kviz'],
-[6,15,1946,'Rođen je Jack Horner','Proučavao je gnijezda dinosaura i savjetovao autore filma Jurski park. U školi je teško čitao, no to ga nije zaustavilo.','#dnevnik-biljeske','Zapiši svoje pitanje'],
+[6,15,1850,'Rođen je Charles Sternberg','Sa sedamnaest je odlučio da će tražiti fosile. Kad bi naišao na bogato mjesto, pisao je, hodao je po zraku noseći nalaze kući. A kad bi se vratio praznih ruku, jedva je vukao noge.','#dnevnik-biljeske','Zapiši svoj nalaz'],
 [6,16,null,'Svjetski dan morskih kornjača','Morske kornjače plivaju oceanima više od 100 milijuna godina. Preživjele su i asteroid.','#atlas','Pronađi kornjaču'],
 [6,30,1908,'Eksplozija iznad Sibira','Svemirsko tijelo raspalo se iznad rijeke Tunguske i srušilo šumu. Zato je danas Međunarodni dan asteroida.','#karte-globus','Zavrti globus'],
 [7,13,1923,'Gnijezdo u Gobiju','Ekspedicija Roya Chapmana Andrewsa našla je gnijezdo dinosaurovih jaja. Mislili su da su od protoceratopsa. Tek je zametak nađen 1993. pokazao da takva jaja pripadaju oviraptoridima.','#kviz','Riješi kviz'],

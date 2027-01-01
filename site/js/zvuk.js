@@ -20,6 +20,8 @@ export const zvuk={
   setGlazba(v){svira=v;this.glazba(zeljena);},
   /** 0 mir, 1 potjera: glazba dobije bubnjeve i gudala */
   napetost(x){if(x===nap)return;if(x>=.7&&nap<.5)this.udar();nap=x;gl?.napetost(x);},
+  /** k = 0 do 1: glazba i okolina nakratko utihnu, a 1 ih vrati */
+  stisaj(k){if(!C)return;const t=C.currentTime;for(const[g,v]of[[mg,.5*k],[amb?.g,Math.max(k,.4)]])if(g)try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(v,t+(k<1?.4:1.2));}catch{}},
   udar(){if(!C)return;this.ton(82,0,1.5,.34,'sine',38);this.sum(0,.5,.16,240,.7,'lowpass');for(const[f,d]of[[73.4,0],[77.8,.02],[110,.04]])this.ton(f,d,2.4,.05,'sawtooth',f*1.03);},
   buf(sec=2,br=false){const b=C.createBuffer(1,C.sampleRate*sec,C.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(br){l=(l+.02*w)/1.02;d[i]=l*3.2;}else d[i]=w;}return b;},
   ton(f,t=0,d=.25,v=.15,tip='sine',f2=null){if(!C)return;const o=C.createOscillator(),g=C.createGain(),n=C.currentTime+t;o.type=tip;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g);g.connect(master);o.start(n);o.stop(n+d+.05);},

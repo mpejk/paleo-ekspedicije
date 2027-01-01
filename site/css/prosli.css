@@ -1,0 +1,13 @@
+/* pozivi iz prošlosti */
+.prosli{position:absolute;inset:0;pointer-events:none}
+.hud.u-prosli>.obavijesti,.hud.u-prosli>.oblacic,.hud.u-prosli>.usput{visibility:hidden}
+.pros-u{position:absolute;left:calc(50% + var(--sx));bottom:max(16px,var(--dolje));transform:translateX(-50%);width:max-content;max-width:calc(var(--sw) - 28px);box-sizing:border-box;background:var(--more);color:#fff;padding:12px 20px;border-radius:14px;font:700 19px/1.25 var(--natpis);text-align:center;box-shadow:0 4px 16px #06262e66}
+.pros-u[hidden]{display:none}
+.pros-u.nova{animation:pros-u .35s cubic-bezier(.2,1.3,.4,1)}@keyframes pros-u{from{opacity:0;transform:translate(-50%,10px)}}
+.hud .pros-van{position:absolute;right:max(12px,var(--de));top:calc(var(--vrh) + 58px);min-height:44px;padding:0 16px;font-size:16px;background:#f5f6f3e6;pointer-events:auto}
+.pros-van[hidden]{display:none}
+.pros-g{position:absolute;left:calc(50% + var(--sx));bottom:calc(max(16px,var(--dolje)) + 74px);transform:translateX(-50%);display:flex;gap:12px;pointer-events:auto}
+.pros-g .gumb{min-height:52px;padding:0 24px;font-size:18px;white-space:nowrap}
+.pros-k .izvor{font-size:14.5px;color:#4d666c}
+@media(max-height:480px){.pros-g{left:auto;right:max(12px,var(--de));bottom:max(16px,var(--dolje));transform:none}.hud .pros-van{top:calc(var(--vrh) + 52px)}.pros-u{font-size:17px;padding:9px 16px}}
+@media(prefers-reduced-motion:reduce){.pros-u.nova{animation:none}}

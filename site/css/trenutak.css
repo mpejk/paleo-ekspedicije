@@ -1,0 +1,40 @@
+/* trenutak otkrića: dok je tiho, ništa ne stoji pred fosilom */
+.hud.tiho>*:not(.tisina):not(.bljesak){visibility:hidden!important}
+.tisina{position:absolute;inset:0;z-index:40;pointer-events:auto;touch-action:none;cursor:pointer}
+.tren-u{position:absolute;left:calc(50% + var(--sx));bottom:max(16px,var(--dolje));transform:translateX(-50%);width:max-content;max-width:calc(var(--sw) - 28px);background:var(--more);color:#fff;padding:11px 20px;border-radius:14px;font:700 19px/1.25 var(--natpis);text-align:center;pointer-events:none;box-shadow:0 4px 16px #06262e55}
+.tren-i{position:absolute;inset:0;z-index:39;pointer-events:auto;display:flex;align-items:flex-end;justify-content:center;padding:0 16px max(26px,calc(var(--dolje) + 10px))}
+.tren-i>div{background:var(--papir);color:var(--tinta);border-radius:16px;padding:14px 26px 15px;text-align:center;box-shadow:0 10px 34px #06262e80;animation:tren-i .5s cubic-bezier(.2,.8,.3,1)}
+.tren-i b{display:block;font:800 28px/1.15 var(--natpis)}
+.tren-i i{display:block;margin-top:3px;font-size:18px;color:var(--petrol,#0f5661)}
+.tren-i i.en{font-style:normal}
+@keyframes tren-i{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.tren-i>div{animation:none}}
+/* prvo pogodi, pa provjeri */
+.misao-g{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#dcecea;font-size:17.5px;line-height:1.38}
+.misao .odgovor{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.misao .odgovor em{margin-left:auto;font:700 14px/1.2 var(--natpis);color:var(--tirkiz-t);background:#e0efee;border-radius:9px;padding:4px 9px}
+.misao .odgovor.mis{border-color:var(--tirkiz-t);background:#dcecea;font-weight:700}
+.misao .odgovor.blijedo{opacity:.55}
+.misao.sl .pitanje-o{grid-template-columns:1fr 1fr!important}
+.misao.sl .odgovor{flex-direction:column;justify-content:center;text-align:center;padding:10px 8px;gap:4px}
+.misao.sl .odgovor img{width:min(118px,30vw);height:min(104px,26vw);object-fit:contain}
+.misao.sl .odgovor em{margin:0}
+.misao.sl .odgovor.mis{grid-column:1/-1}
+@media(max-height:480px){.misao.sl .pitanje-o{grid-template-columns:repeat(4,1fr)!important}.misao.sl .odgovor img{width:74px;height:62px}}
+/* prazna potraga: litica u presjeku */
+.praz-l{display:grid;border-radius:14px;overflow:hidden;border:2px solid var(--tinta)}
+.praz-s{position:relative;display:flex;align-items:center;gap:10px;min-height:92px;padding:10px 14px;border:0;border-bottom:3px solid #0000002b;font:inherit;text-align:left;cursor:pointer;overflow:hidden;color:var(--tinta)}
+.praz-s:last-child{border-bottom:0}
+.praz-s canvas{position:absolute;inset:0;width:100%;height:100%}
+.praz-s span{position:relative;background:#f5f6f3ee;border-radius:10px;padding:6px 12px 7px}
+.praz-s b{display:block;font:800 18px/1.15 var(--natpis)}
+.praz-s small{display:block;font-size:15.5px;line-height:1.25}
+.praz-s em{position:relative;margin-left:auto;font:700 14px/1.2 var(--natpis);background:var(--more);color:#fff;border-radius:9px;padding:5px 9px}
+.praz-s.crta{min-height:62px;padding-block:6px}
+.praz-s svg{position:absolute;right:16px;top:50%;width:92px;height:50px;margin-top:-25px;fill:#f6ead0;stroke:var(--tinta);stroke-width:2;animation:praz-k .5s cubic-bezier(.2,1.5,.4,1)}
+.praz-s.da{box-shadow:inset 0 0 0 4px var(--zastava)}
+.praz-s.ne{animation:praz-n .3s}
+@keyframes praz-k{from{transform:scale(0) rotate(-40deg)}}
+@keyframes praz-n{30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+@media(max-height:480px){.praz-s{min-height:56px;padding:5px 12px}.praz-s.crta{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.praz-s.ne,.praz-s svg{animation:none}}

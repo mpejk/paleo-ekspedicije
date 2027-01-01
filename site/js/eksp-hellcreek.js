@@ -11,6 +11,8 @@ import {racun,kamp,sjaj,slavlje,naPovratku,pojas} from './eksp-zajednicko.js';
 import {el,ikona} from './svijet.js';
 import {zvuk} from './zvuk.js';
 import {sPsom} from './pas.js';
+import {prvo,opet} from './misao.js';
+import {mjestoPrazne} from './prazna.js';
 const LED={x:9.5,z:-3.5,y:2.5};
 const RUB=obris(0,2,63,.09,4),RUBP=obris(4,-6,61,.07,8);
 function visina(x,z){let h=.35+fbm2(x*.03,z*.03,4,5)*1.3;const zub=(cx,cz,r,H,s)=>{const a=Math.atan2(z-cz,x-cx),e=Math.hypot(x-cx,(z-cz)*1.1),g=1+.16*noise2(a*5.5+s,e*.12,s)+.09*noise2(a*13,e*.2,s+4);const k=smooth(r*g,r*.22*g,e);return H*Math.pow(k,1.25)*(1+.05*Math.sin(k*26));};
@@ -19,6 +21,7 @@ function visina(x,z){let h=.35+fbm2(x*.03,z*.03,4,5)*1.3;const zub=(cx,cz,r,H,s)
 export default{id:'hellcreek',naslov:'Kralj Hell Creeka',
   async pocni(w){await w.scena(danas,{naslov:'Hell Creek, Montana, danas',put:'hellcreek'});},
   async proslost(w){await w.scena(proslost,{naslov:'Hell Creek prije 66 milijuna godina'});}};
+const REP={t:'Kako je živi T. rex držao rep?',o:['Ravno iza sebe, u zraku','Vukao ga je po tlu','Naslonio bi se na njega','Zavio bi ga preko leđa'],dokaz:'glava je teška, a rep je jednako duga protuteža. Leđa su vodoravna.'};
 async function danas(w){
   const p=w.prikaz;p.atmosfera({sunDir:[-.60,.42,.50],sunI:3.5,sunCol:'#ffe2b6',hemiSky:'#b9d2ea',hemiGround:'#b09470',hemiI:.95,fog:'#d8d3c4',fogD:.0042,fogSun:'#ffdca2',exposure:.96,sky:{top:'#2b74b8',mid:'#86b7dc',hor:'#e8dfcc',clouds:.5}});
   const S=p.scene,B1=['#a89a82','#8d8672','#c2ab84','#6f6a60','#b89f7c','#9a9484','#7d7466'].map(c=>new THREE.Color(c)),kpg=new THREE.Color('#33292a'),red=new THREE.Color('#a86f50'),gr=new THREE.Color('#9b9668');
@@ -42,10 +45,11 @@ async function danas(w){
     if(i===0){const g=new THREE.Group();g.add(w.tocke.find(x=>x===kom[0]).o.children[1].clone());const x=g.children[0];x.position.set(0,0,0);x.scale.setScalar(.5);await w.pregled(g,{naslov:'Komadić kosti',tekst:'Sitne rupice, kao spužva. To je fosilna kost!',gumbi:['Bilježim'],fill:1.4});
       await w.pitanje({t:'Komadići leže u podnožju. Gdje je ostatak životinje?',o:['Uzbrdo, odakle su se skotrljali','Nizbrdo, kamo voda teče','Baš ovdje, duboko ispod nogu','U drugoj dolini, odnio ga je vjetar','Nigdje, ovo je sve što postoji'],tocno:0,zasto:'Kiša ispire kosti iz brda, a one se kotrljaju dolje. Zato pratimo komadiće uzbrdo.'});}
     else zvuk.tocno();w.igrac.klekT=0;w.makni(kom[i]);kom[i].g.visible=false;Z.kom=i+1;st.spremi();if(i===2){w.app.vjestina('trazenje',2);await w.govor([{t:'Gle! Iz stijene viri kraj velike kosti!',gumb:'Idem kopati'}]);}korak();}
-  async function kopaj(){const r=await iskopavaj(w,{kost:fem.clone()});st.korak('hellcreek','iskop',r.stanje);viri.visible=false;w.app.vjestina('iskopavanje',r.stanje>88?3:2);w.nalaz('bedrena_trex');await w.govor([{t:'Bedrena kost od 1,3 metra! Ovdje tako golemu ima samo jedan grabežljivac: Tyrannosaurus rex.'},{t:'Muzej je u kamp poslao odljeve ostalih kostiju. Ali prvo pogledaj crnu crtu u brdu!',gumb:'Gledam'}]);korak();}
-  async function slozi(){await w.govor([{t:'Najcjelovitiji T. rex zove se Sue, po Sue Hendrickson koja ju je našla 1990. Ono što nama fali, dopunit ćemo odljevima.'},{t:'Povuci svaku kost na mjesto.',gumb:'Slažem'}]);await slazi(w);st.korak('hellcreek','kostur');w.app.vjestina('anatomija',3);w.nalaz('kostur_trex');korak();await w.govor([{t:'Odlično! Rep drži ravnotežu glavi, a leđa su vodoravna. Rep nije vukao po tlu.'}]);}
+  async function kopaj(){const r=await iskopavaj(w,{kost:fem.clone(),ime:{naslov:'Bedrena kost',en:'femur'}});st.korak('hellcreek','iskop',r.stanje);viri.visible=false;w.app.vjestina('iskopavanje',r.stanje>88?3:2);w.nalaz('bedrena_trex');await w.govor([{t:'Bedrena kost od 1,3 metra! Ovdje tako golemu ima samo jedan grabežljivac: Tyrannosaurus rex.'},{t:'Muzej je u kamp poslao odljeve ostalih kostiju. Ali prvo pogledaj crnu crtu u brdu!',gumb:'Gledam'}]);korak();}
+  async function slozi(){await w.govor([{t:'Najcjelovitiji T. rex zove se Sue, po Sue Hendrickson koja ju je našla 1990. Ono što nama fali, dopunit ćemo odljevima.'},{t:'Povuci svaku kost na mjesto.',gumb:'Slažem'}]);await prvo(w,'hellcreek',REP);await slazi(w);st.korak('hellcreek','kostur');w.app.vjestina('anatomija',3);w.nalaz('kostur_trex');korak();await opet(w,'hellcreek',REP);await w.govor([{t:'Dugo su ga i muzeji držali uspravno, s repom po tlu. U New Yorku su ga ispravili tek 1990-ih.'}]);}
   async function vagni(){await opseg(w,{cilj:58});w.app.vjestina('mjerenje',2);await w.govor([{t:'58 cm, kao kod Sue! Iz opsega bedrene kosti znanstvenici računaju masu.'},{t:'Rezultat: oko 8500 kilograma!',gumb:'Usporedi'}]);await racun(w,{t:'Velik afrički slon ima oko 6000 kg. Koliko je T. rex teži?',racun:'8500 − 6000',tocno:2500,jedinica:'kg',zasto:'Za cijelog nosoroga. A hodao je na samo dvije noge!',savjet:'Oduzmi tisućice: 8 − 6, a pet stotica ostaje.'});st.korak('hellcreek','masa');await w.govor([{t:'Vremeplov je spreman. Oprezno: idemo k živom T. rexu.',gumb:'Idemo'}]);korak();}
-  function korak(){if(Z.kom<3)w.zadatak(Z.kom?'Slijedi komadiće kosti uzbrdo':'Pretraži tlo podno brda',kom[Z.kom]);else if(!Z.iskop)w.zadatak('Popni se do kosti u stijeni',tQ);else if(!Z.kpg)w.zadatak('Pogledaj crnu crtu u brdu',tK);else if(!Z.kostur)w.zadatak('Vrati se u kamp do stola',tS);else if(!Z.masa)w.zadatak('Izračunaj koliko je T. rex težio',tO);else w.zadatak(Z.foto?jos(w,'Slobodno šeći ili se vrati k T. rexu.'):'Uđi u vremeplov',tV);}
+  const praz=await mjestoPrazne(w,S,'hellcreek',{put:()=>Z.iskop||Z.kom?12:60,na:()=>korak()});
+  function korak(){if(praz.treba()&&!Z.kom&&!Z.iskop)w.zadatak(praz.zad,praz.tk);else if(Z.kom<3)w.zadatak(Z.kom?'Slijedi komadiće kosti uzbrdo':'Pretraži tlo podno brda',kom[Z.kom]);else if(!Z.iskop)w.zadatak('Popni se do kosti u stijeni',tQ);else if(!Z.kpg)w.zadatak('Pogledaj crnu crtu u brdu',tK);else if(!Z.kostur)w.zadatak('Vrati se u kamp do stola',tS);else if(!Z.masa)w.zadatak('Izračunaj koliko je T. rex težio',tO);else w.zadatak(Z.foto?jos(w,'Slobodno šeći ili se vrati k T. rexu.'):'Uđi u vremeplov',tV);}
   w.osvjezi=korak;
   kom.forEach((k,i)=>k.g.visible=i>=Z.kom);zvuk.ambijent({vjetar:1,cvrcci:.35,ptice:.3});
   const pas=await sPsom(w,{skup:'hellcreek',dom:[-15,9.6],mjesta:[[-24,18],[8,18],[-4,-10]]});
