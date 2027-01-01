@@ -107,7 +107,7 @@ async function gradiP(w,K,M){const D=M.prije,p=w.prikaz;p.atmosfera(D.nebo);cons
   const F=X.F=Z.fotke||(Z.fotke={});const L=X.L=await D.gradi(X);await zapazanja(X,'prije');const{zivi}=await import('./zivi-svijet.js');await zivi(X,'prije');const ime=D.ime,svi=()=>Object.keys(ime).every(k=>F[k]);
   const tV=w.vremeplov({pos:X.na(D.vrata[0],D.vrata[1]),r:3,naziv:'Povratak',radnja:'Vrati se u današnjicu',dy:3.7,ostani:()=>!Z.foto&&`Još nam treba snimka: ${Object.keys(ime).filter(k=>!F[k]).map(k=>ime[k]).join(', ')}. Vratiti se ipak?`,kamo:()=>w.exp.natrag(w)});
   const kor=X.korak=()=>{const o=Object.keys(ime).filter(k=>!F[k]);w.zadatak(o.length?`Fotografiraj: ${o.map(k=>ime[k]).join(', ')}`:X.posao||'Vrati se kroz vremeplov',o.length?null:X.poslo||tV);};w.osvjezi=kor;
-  const{snimanje}=await import('./foto.js');const fb=w.app.gumbFoto(w,async()=>{await snimanje(w,L.mete,{F,mjesto:D.mjestoF,vazna:D.vazna,nova:L.nova});if(svi()&&!Z.foto){st.korak(K.id,'foto');await L.sve?.();await zavrsi(X);}kor();});
+  const{snimanje}=await import('./foto.js');const fb=w.app.gumbFoto(w,async()=>{await snimanje(w,L.mete,{F,mjesto:D.mjestoF,vazna:D.vazna,nova:L.nova,nisko:!!D.nisko});if(svi()&&!Z.foto){st.korak(K.id,'foto');await L.sve?.();await zavrsi(X);}kor();});
   zvuk.ambijent(D.zvuk||{vjetar:.6});
   return{cudno:null,glazba:D.glazba,naslov:D.naslov,tlo:D.tlo||'pijesak',sredina:[D.rub.sx,D.rub.sz],rub:D.rub,tijela:L.tijela,zivotinje:L.zivotinje,dispose:()=>{fb.remove();sn.T.remove();w.sn=null;X.zivi?.dispose();L.dispose?.();},
     tick:dt=>{kp.tick(dt);sn.tick(dt);L.tick(dt);X.zapT?.tick(dt);X.zivi?.tick(dt);if(X.vani){X.vani=false;w.exp.natrag(w);}},pocetak:async()=>{kor();if(!Z.uvodP){await w.govor(D.uvod);st.korak(K.id,'uvodP');}await L.pocetak?.();}};}

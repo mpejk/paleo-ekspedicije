@@ -945,6 +945,117 @@
     82.77,
     12543
    ]
+  },
+  {
+   "id": "k_solnhofen",
+   "lat": 48.89,
+   "lon": 11.18,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Njemačka i susjedi",
+     "g": [
+      4.5,
+      17.5,
+      45.2,
+      55.2
+     ],
+     "m": [
+      [
+       "Njemačka",
+       51.2,
+       9.6,
+       1
+      ],
+      [
+       "München",
+       48.1372,
+       11.5755,
+       1
+      ],
+      [
+       "Berlin",
+       52.52,
+       13.405,
+       1
+      ],
+      [
+       "Austrija",
+       47.45,
+       14.4,
+       2
+      ],
+      [
+       "Češka",
+       49.85,
+       15.4,
+       2
+      ],
+      [
+       "Zagreb",
+       45.813,
+       15.977,
+       3
+      ]
+     ],
+     "raz": [
+      0,
+      3200,
+      3200
+     ],
+     "rijeke": 5
+    },
+    {
+     "id": "blizu",
+     "n": "Dolina rijeke Altmühl",
+     "g": [
+      10.55,
+      11.95,
+      48.62,
+      49.28
+     ],
+     "m": [
+      [
+       "Eichstätt",
+       48.8919,
+       11.1839,
+       1
+      ],
+      [
+       "Solnhofen",
+       48.8966,
+       10.9939,
+       3
+      ],
+      [
+       "Ingolstadt",
+       48.7665,
+       11.4258,
+       1
+      ]
+     ],
+     "raz": [
+      360,
+      640,
+      1500
+     ],
+     "rijeke": 9
+    }
+   ],
+   "drzava": "Bavarska, Njemačka",
+   "ime": "Solnhofen i Eichstätt",
+   "znati": [
+    "Svi poznati kosturi praptice nađeni su u ovom dijelu Bavarske.",
+    "Od ovdašnjeg kamena rade se podovi, a krovovi starih kuća pokriveni su kamenim pločama.",
+    "U nekim kamenolomima i djeca smiju sama tražiti fosile."
+   ],
+   "globus": [
+    50.0,
+    50.0,
+    47.3,
+    47.29,
+    497
+   ]
   }
  ]
 }
