@@ -98,8 +98,18 @@ def lathe(nm,prof,ro=.85,seg=72,brim=False):
 hd=list(bones).index("head")
 lathe("sesir",[(.0,1.452),(.03,1.453),(.06,1.450),(.085,1.440),(.102,1.420),(.112,1.395),(.119,1.36),(.125,1.325),(.128,1.312),(.140,1.306),(.165,1.303),(.195,1.300),(.222,1.297),(.228,1.293),(.224,1.289),(.195,1.291),(.165,1.294),(.140,1.297),(.120,1.300),(.112,1.33),(.0,1.40)])
 lathe("traka",[(.1165,1.350),(.1225,1.351),(.1275,1.333),(.1300,1.316),(.1265,1.315)],.6)
-ao(M,40,.5)
-for m in M: m["c"][:,:3]*=(.38+.62*m["ao"])[:,None]
+ao(M,40,.5)  # šešir i traka
+TIJELO=["koza","majica","hlace","carape","cizme"]; TERET=TIJELO+["ruksak","deka"]
+def sjene(ime):  # svaka frizura stoji sama, bez šešira i tuđih frizura; majica i koža bez ruksaka, jer se i on skida
+    if ime in TIJELO[:3]: return TIJELO
+    if ime in TERET: return TERET
+    if ime.startswith("kosa"): return [ime]+TERET
+    if ime.startswith("gumice"): return [ime,"kosa"+ime[-2:]]+TERET
+NOVE={}
+for m in M:
+    if sjene(m["name"]):
+        L=[dict(q) for q in M if q["name"] in sjene(m["name"])]; ao(L,64); NOVE[m["name"]]=next(q["ao"] for q in L if q["name"]==m["name"])
+for m in M: m["c"][:,:3]*=((.38+.62*NOVE.get(m["name"],m["ao"]))*(.86 if m["name"].startswith("kosa") else 1))[:,None]
 def add(nm,c,r,col,ro):
     for sg in (1,-1):
         E=trimesh.creation.icosphere(2,1); v=E.vertices*r+np.array(c)*[1,1,sg]; q=np.array([.93,.28,.12*sg]); q/=np.linalg.norm(q); cc=np.tile(hexc(col),(len(v),1)); 

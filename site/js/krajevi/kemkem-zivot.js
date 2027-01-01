@@ -8,6 +8,7 @@ import {izborZivotinje,uloga,mjerac,prah,zivi} from '../zivot.js';
 import {okolis,PNEBO,os,sir,hP} from './kemkem-prije.js';
 import {podvoda} from '../kem-podvoda.js';
 import {stilZ,luk,val,doticaj} from '../zivot-alat.js';
+import {koraMat} from '../kora.js';
 const V=THREE.Vector3,C=x=>new THREE.Color(x),KV=new THREE.Quaternion();
 const MUTNO={...PNEBO,sunDir:[-.52,.50,.69],sunI:3.3,sunCol:'#ffe2ba',fog:'#dccfae'};
 const VECER={...PNEBO,sunDir:[-.70,.24,.46],sunI:3.1,sunCol:'#ffc48a',hemiSky:'#b9c4dc',fog:'#e8cda8',fogSun:'#ffcf94',sky:{top:'#4674ae',mid:'#b5b0c6',hor:'#f6d2a4',clouds:.5,cloudCol:'#ffe3c2'}};
@@ -66,7 +67,7 @@ const bijeg={vrsta:'onchopristis',naslov:'Ispod divova',zad:'Plivaj do mirnog ru
     const L=[];for(let i=0;i<260;i++){const q=tok(lerp(X1-10,X2+14,r()),(r()-.5)*15);L.push({x:q.x,z:q.z,y:t.y(q.x,q.z),s:.10+r()*.34,r:r()*6.28,ry:r()*6.28,c:[.95,.82,.62].map(k=>k*(.8+r()*.5))});}p.polje(KM.kamen3.geometry,sm,L,{far:40,cast:false});},
   async igra(X){await stilZ;const{w,S,t,r}=X,a0=tok(X1,0),q=await uloga(w,X,'onchopristis',{scale:.78,x:a0.x,z:a0.z,yaw:a0.ya,brzina:0}),P=w.igrac,m=mjerac(w),pod=podvoda(w,t,{gust:.062}),sp=await stvori('spinosaurus',{teren:{y:(x,z)=>Math.max(t.y(x,z),-2.35)}});S.add(sp.obj);
     let x=X1,l=0,y=-1.7,vl=0,vy=0,br=0,T=0,hp=3,hrana=0,stit=0,poc=false,kr=false,mx=0,mz=0,sv=0,f1=0,f2=0,f3=0,zad=0,nj=0;const o=tok(x,l),H=[],J=[];
-    /* zapreke: naizmjence odozgo i odozdo, pa stupovi korijenja */const kora=new THREE.MeshStandardMaterial({color:'#6f5638',roughness:.95}),dg=new THREE.CylinderGeometry(.42,.52,1,14).rotateX(Math.PI/2);dg.userData.own=true;
+    /* zapreke: naizmjence odozgo i odozdo, pa stupovi korijenja */const kora=koraMat('#7d6242','z',.47,3.4),dg=new THREE.CylinderGeometry(.42,.52,1,14).rotateX(Math.PI/2);dg.userData.own=true;
     const STAN=[-84,-34,18,70,112];let red=0;for(let s=X1+26;s<X2-12;s+=12.5){if(STAN.some(a=>Math.abs(a+5-s)<11))continue;const v=red++%3,a=tok(s,0);if(v<2){const gy=v?-.62:-2.22,g=new THREE.Mesh(dg,kora);g.userData.own=true;g.position.set(a.x,gy,a.z);g.scale.set(1,1,19);g.rotation.y=a.ya;/* leži poprijeko toka */S.add(g);H.push({s,v,gy});for(let k=0;k<3;k++){const c=new THREE.Mesh(dg,kora),b=tok(s,-5+k*5);c.userData.own=true;c.scale.set(.28,.28,1.1);c.position.set(b.x,gy+(v?.35:.45),b.z);c.rotation.set(1.2,k,0);S.add(c);}}
       else{const ls=r()<.5?[-2.6,1.4]:[-1.4,2.6];for(const k of ls){const b=tok(s+(k>0?1.5:0),k),g=new THREE.Mesh(dg,kora);g.userData.own=true;g.position.set(b.x,-1.35,b.z);g.rotation.set(Math.PI/2+.12*k*.3,0,.08);g.scale.set(.95,.95,3.4);S.add(g);H.push({s:s+(k>0?1.5:0),v:2,l:k});}}}
     /* plijen u mulju: odaje ga slaba struja */const hg=new THREE.RingGeometry(.30,.42,30).rotateX(-Math.PI/2),hk=new THREE.SphereGeometry(.16,12,8).scale(1.3,.55,1);hg.userData.own=hk.userData.own=true;const hm=new THREE.MeshStandardMaterial({color:'#d9a35c',roughness:.6,emissive:'#7a4a10',emissiveIntensity:.7});

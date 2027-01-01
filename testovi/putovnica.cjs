@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [
 const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true});const D=864e5,k=Date.now();
 await c.addInitScript(s=>{if(!localStorage.getItem('paleo-ekspedicije-1'))localStorage.setItem('paleo-ekspedicije-1',JSON.stringify(s));},{v:1,lab:'Baza 66',zvuk:false,izgled:{koza:0,kosa:1,majica:1,sesir:0,bezSesira:false},pas:{ime:'Rudi'},koraci:{istra:{uvod:1,uvodP:1,ocisceno:1,stopalo:31,korak:210,izracun:7.6,foto:1},hellcreek:{uvod:1,uvodP:1},cerrejon:{uvod:1},muzej:{uvod:1}},nalazi:[{id:'otisak_teropod',kad:k-9*D,br:1},{id:'rudist',kad:k-8*D,br:2},{id:'bedrena_trex',kad:k-4*D,br:3}],vjestine:{promatranje:5},znacke:[],zapisi:[],kviz:{},rijeci:{},roditelj:{}});
 const p=await c.newPage();const G=[];p.on('pageerror',e=>G.push(e.message));p.on('console',m=>{if(m.type()==='error')G.push(m.text());});const ok=(u,t)=>{if(!u)G.push('PAO: '+t);else console.log('ok',t);};
-const U='http://localhost:8123/';const sl=(n,f=false)=>p.screenshot({path:`${out}/${n}.png`,fullPage:f});
+const U=(process.env.BAZA||'http://localhost:8123')+'/';const sl=(n,f=false)=>p.screenshot({path:`${out}/${n}.png`,fullPage:f});
 await p.goto(U+'#putovnica');await p.waitForSelector('.korice');await p.waitForTimeout(500);await sl('1-korice');await p.click('.korice');await p.waitForTimeout(1500);
 await p.waitForFunction(()=>document.querySelector('.port')?.src?.startsWith('data:'),null,{timeout:60000}).then(()=>ok(1,'portret')).catch(()=>ok(0,'portret'));await sl('2-otvorena');
 const n=await p.locator('.udari').count();ok(n===6,'ceka 6 pecata, ima '+n);

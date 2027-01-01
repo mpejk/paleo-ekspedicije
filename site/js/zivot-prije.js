@@ -1,4 +1,5 @@
 // Život u prošlosti ide i bez igrača: životinje piju, pokazuju se jedna drugoj, noću spavaju, a tada izlaze noćni lovci.
+import {koraMat} from './kora.js';
 import {THREE,clamp,damp} from './jezgra.js';
 import {zvuk} from './zvuk.js';
 import {Sitna} from './sitnez.js';
@@ -47,5 +48,5 @@ export async function zivot(X,D){const q=KRAJ[X.K.id],L=X.L?.zivotinje;if(!q||!L
   /* ponašanje je i poseban trenutak za fotografiju */for(const m of X.L.mete||[]){const p0=m.pon;if(m.q._z)m.pon=()=>!!p0?.()||!!radi(m.q)&&radi(m.q)!=='spava';}
   /* ---------- balvan kod vremeplova: pričekaj noć ---------- */
   const mjesto=(()=>{for(let e=3.4;e<9;e+=.6)for(let a=0;a<6.28;a+=.4){const x=P0[0]+Math.cos(a)*e,z=P0[1]+Math.sin(a)*e;if(t.y(x,z)>(w.voda?.y??-9)+.7&&t.slope(x,z)<.3&&X.D.rub.d(x,z)<-5&&w.prep.every(p=>Math.hypot(p[0]-x,p[1]-z)>p[2]+1.2)&&(!X.D.vrata||Math.hypot(X.D.vrata[0]-x,X.D.vrata[1]-z)>4.2))return[x,z];}return null;})();
-  if(mjesto){const[x,z]=mjesto,m=new THREE.MeshStandardMaterial({color:'#6b5138',roughness:.95}),b=new THREE.Mesh(new THREE.CylinderGeometry(.21,.25,1.7,14).rotateZ(Math.PI/2),m);b.position.set(x,t.y(x,z)+.19,z);b.rotation.y=.7;b.castShadow=b.receiveShadow=true;b.userData.own=true;S.add(b);osvijetli(b);w.prepreka(x,z,.5);w.tocka({pos:new V(x,t.y(x,z),z),r:2.5,dy:1.3,ikona:'vrijeme',naziv:()=>D.noc>.5?'Balvan: čekaj jutro':'Balvan: čekaj noć',radnja:()=>D.noc>.5?'Čekaj jutro':'Čekaj noć',vidi:11,uvjet:()=>D.spremno()&&!X.prisila,akcija:()=>D.cekaj(D.noc>.5?'jutro':'noc')});}
+  if(mjesto){const[x,z]=mjesto,m=koraMat('#7a5d40','x',.23),god=new THREE.MeshStandardMaterial({color:'#c39a69',roughness:.9}),b=new THREE.Mesh(new THREE.CylinderGeometry(.21,.25,1.7,14).rotateZ(Math.PI/2),[m,god,god]);b.position.set(x,t.y(x,z)+.19,z);b.rotation.y=.7;b.castShadow=b.receiveShadow=true;b.userData.own=true;S.add(b);osvijetli(b);w.prepreka(x,z,.5);w.tocka({pos:new V(x,t.y(x,z),z),r:2.5,dy:1.3,ikona:'vrijeme',naziv:()=>D.noc>.5?'Balvan: čekaj jutro':'Balvan: čekaj noć',radnja:()=>D.noc>.5?'Čekaj jutro':'Čekaj noć',vidi:11,uvjet:()=>D.spremno()&&!X.prisila,akcija:()=>D.cekaj(D.noc>.5?'jutro':'noc')});}
   return O;}

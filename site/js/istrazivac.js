@@ -1,8 +1,14 @@
 // Mali istraživač: hodanje, trčanje, plivanje, kleknuti; boje po izboru.
 import {THREE,bice3D,propMat,patch,damp,lerp,clamp,smooth,angDiff,U} from './jezgra.js';
 import {BOJE,ZADANO,frizura} from './boje.js';export {BOJE,ZADANO};
+/* duga kosa pada preko ruksaka, a ne kroz njega: poslije kostura se, u prostoru prsa, istisne na njegovu površinu */
+const PREKO=`{mat4 kB=bindMatrixInverse*getBoneMatrix(1.)*bindMatrix;vec3 kq=(inverse(kB)*vec4(transformed,1.)).xyz;float kz=abs(kq.z),kh=clamp((kq.y-1.05)/.075,0.,1.);
+float kx=mix(.252,.226,smoothstep(.87,.92,kq.y))-.37*clamp(kq.y-.92,0.,.13);kx*=1.-.28*smoothstep(.07,.125,kz);kx=mix(kx*sqrt(1.-kh*kh),.09,smoothstep(.122,.15,kz));kx+=.02;
+float kd=-kq.x,kw=smoothstep(.02,.09,-position.x)*step(kq.y,1.125);if(kd<kx&&kw>0.){kq.x=-mix(kd,kx-.013*(1.-clamp(kd/kx,0.,1.)),kw);transformed=(kB*vec4(kq,1.)).xyz;}}
+#include <project_vertex>`;
+const kosaMat=()=>{const m=propMat(),f=m.onBeforeCompile,k=m.customProgramCacheKey();m.onBeforeCompile=s=>{f(s);s.vertexShader=s.vertexShader.replace('#include <project_vertex>',PREKO);};m.customProgramCacheKey=()=>'kosa|'+k;return m;};
 export class Istrazivac{
-  static async stvori(izgled=ZADANO){const base=propMat(),m=await bice3D('istrazivac',base),s=new Istrazivac();s.obj=new THREE.Group();s.obj.add(m.obj);s.b=m.bones;s.meshes={};m.obj.traverse(o=>{if(o.isMesh){o.material=propMat();o.material.side=THREE.FrontSide;s.meshes[o.name]=o;}});s.oboji(izgled);s.pos=s.obj.position;s.yaw=0;s.v=0;s.ph=0;s.t=0;s.mod='hod';s.klek=0;s.klekT=0;s.mah=0;for(const k in s.b)s.b[k].userData.p0=s.b[k].position.clone();return s;}
+  static async stvori(izgled=ZADANO){const base=propMat(),m=await bice3D('istrazivac',base),s=new Istrazivac();s.obj=new THREE.Group();s.obj.add(m.obj);s.b=m.bones;s.meshes={};m.obj.traverse(o=>{if(o.isMesh){o.material=/^kosaZ[13]$/.test(o.name)?kosaMat():propMat();o.material.side=THREE.FrontSide;s.meshes[o.name]=o;}});s.oboji(izgled);s.pos=s.obj.position;s.yaw=0;s.v=0;s.ph=0;s.t=0;s.mod='hod';s.klek=0;s.klekT=0;s.mah=0;for(const k in s.b)s.b[k].userData.p0=s.b[k].position.clone();return s;}
   oboji(i){const c=(n,h)=>this.meshes[n]?.material.color.set(h),g=(k)=>BOJE[k][clamp(i[k]??0,0,BOJE[k].length-1)];const fr=frizura(i);c('koza',g('koza'));c('kosa'+fr,g('kosa'));for(const n in this.meshes)if(/^(kosa|gumice)/.test(n))this.meshes[n].visible=n.endsWith(fr);if(this.meshes.trepavice)this.meshes.trepavice.visible=fr[0]==='Z';c('trepavice','#1d120c');c('gumice'+fr,'#ff5a1f');c('majica',g('majica'));c('sesir',g('sesir'));c('traka','#ff5a1f');c('hlace','#8a7650');c('carape','#d8d2c0');c('cizme','#4a3322');c('ruksak','#4d6a4a');c('deka','#c9b483');for(const n of['sesir','traka'])if(this.meshes[n])this.meshes[n].visible=!i.bezSesira;
     /* oprema dobivena znanjem dolazi iz zasebne datoteke */const o=i.op||{};if(this._op||Object.values(o).some(Boolean))import('./oprema.js').then(m=>m.obuci(this,o,i)).catch(e=>console.warn(e));}
   /** maska i boca umjesto šešira i ruksaka */
