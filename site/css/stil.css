@@ -263,6 +263,9 @@ h1[tabindex='-1']:focus{outline:none}
 /* ---------- bez izbornika: početni zaslon, list usred igre, stanka ---------- */
 /* kad je igra na početnom zaslonu, iOS zamuti još 36 točaka ispod sigurnog ruba; bez sigurnog ruba nema ni pojasa */
 html.samo{--magla:min(36px,calc(env(safe-area-inset-top)*4))}.samo .dolazak .lik{--mutno:var(--magla)}.samo .vrh,.samo .svezak-g{padding-top:calc(env(safe-area-inset-top) + var(--magla))}.samo .igra-str{padding-top:calc(10px + env(safe-area-inset-top) + var(--magla))}.samo .izaz{min-height:calc(100dvh - 24px - env(safe-area-inset-top) - var(--magla) - env(safe-area-inset-bottom))}.samo .tko-igra{padding-top:max(28px,calc(env(safe-area-inset-top) + var(--magla) + 6px))}
+/* otvoreno s početnog zaslona nema traka preglednika, pa je visina stalna. 100dvh ondje zna titrati, a s njim i sve što je po sredini */
+.samo body{min-height:100vh}.samo .dolazak{min-height:100vh}.samo .izaz{min-height:calc(100vh - 24px - env(safe-area-inset-top) - var(--magla) - env(safe-area-inset-bottom))}@media(orientation:landscape){.samo .dolazak .lik{height:100vh}}
+.samo .tko-igra{min-height:100vh;justify-content:flex-start;padding-top:max(28px,calc(var(--sat,env(safe-area-inset-top)) + var(--magla) + 3vh))}
 .junak.sam{min-height:calc(100svh - 64px - env(safe-area-inset-top) - var(--magla,0px));align-content:stretch}.junak.sam>img{height:100%;min-height:0;max-height:none;position:absolute;inset:0;object-position:60% 40%}.junak.sam .junak-t{position:relative;z-index:1;padding-bottom:calc(30px + env(safe-area-inset-bottom))}.junak.sam .junak-t a:not(.gumb){color:#fff}
 .junak.sam .gumb.glavni{font-size:22px;min-height:66px;padding:0 34px 0 26px;gap:12px}.junak.sam .gumb .ik{width:28px;height:28px}
 @media(max-width:900px){.junak.sam{min-height:calc(100svh - 56px - env(safe-area-inset-top) - var(--magla,0px))}}
