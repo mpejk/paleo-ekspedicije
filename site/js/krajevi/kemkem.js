@@ -27,6 +27,7 @@ async function kostiK(X){const{w,Z}=X,{kosti}=await import('../kem-kosti.js');co
 /* ================= f: blok niz liticu ================= */
 async function spustK(X,m){const{w,Z,st}=X,{spust}=await import('../kem-spust.js');await w.govor(T0({t:'Kosti su u gipsu, a do njih nema ceste. Spustit ćemo blok dizalicom. Pazi na vjetar!',gumb:'Spuštam!'}));m.blok.visible=false;let r=null;try{for(let i=0;;i++){r=await spust(w,{sjeme:2+i,visina:i>1?20:26,tez:1});if(!r||r.ok||w.gotovo)break;}}finally{m.blok.visible=!r?.ok;}if(!r?.ok)return;Z.fz=Math.max(Z.fz||0,r.zvjezdice||1);st.spremi();w.app.vjestina('iskopavanje',2);await X.gotovo('f');usput(w,T0('Meko kao jastuk! Kosti putuju u muzej.'));}
 /* ---- šator s bazenom i skenerom, štand, dizalica ---- */
+import {krovovi} from '../krovovi.js';
 const KR=[];
 const krugK=(X,x,z,r)=>X.w.prepreka(x,z,r);
 const MJESTA=[
@@ -56,5 +57,5 @@ export default {naslovP:'Maroko prije 95 milijuna godina',
   kamp:{vatra:[-2,90],start:[2,99,1.5],stol:[-5,98,-.9],sanduk:[8,99.5,.5],vrata:[15,110,2.3],zast:[[-9,94],[12,93]]},auto:[-10,104,1.5],vidikovci:[[-30,-84],[66,122]],mjesta:MJESTA,
   skrivena:[['trag_moruzgve',92,26,.2],['zub_pterosaura',-52,24,.14],['ploca_krokodila',-112,92,.18]],zabrana:(x,z)=>Math.hypot(x-KAMP[0],z-KAMP[1])<11||Math.hypot(x-MJ.d[0],z-MJ.d[1])<30||z-litica(x)<30||Math.abs(z-korito(x))<9,
   async sadi(X){KR.length=0;await stilK;await sadi(X);},jos(){},
-  /* kad se kamera nađe pod platnom ili nad njim, nadstrešnica se makne da ne zakloni igrača */tick(X){const c=X.w.prikaz.cam.position;for(const k of KR)k.q.visible=!(Math.abs(c.x-k.x)<k.a/2+.7&&Math.abs(c.z-k.z)<k.b/2+.9);}},
+  /* kad se kamera nađe pod platnom ili nad njim, nadstrešnica se makne da ne zakloni igrača */tick(X){krovovi(KR,X.w);}},
  prije:PRIJE};

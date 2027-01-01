@@ -105,7 +105,7 @@ export class Svijet{
     if(rb){const e=rb.d(nx,nz),m=rb.m??.5;if(rb.struja){if(e>0){const k=smooth(0,5,e),dx=rb.sx-nx,dz=rb.sz-nz,l=Math.hypot(dx,dz)||1,ko=Math.hypot(nx-P.pos.x,nz-P.pos.z)*k*1.02+.012*k;nx+=dx/l*ko;nz+=dz/l*ko;}}else if(e>-m){const dx=nx-rb.sx,dz=nz-rb.sz,l=Math.hypot(dx,dz)||1;nx-=dx/l*(e+m);nz-=dz/l*(e+m);}}
     else{const d=Math.hypot(nx-c[0],nz-c[1]);if(d>this.R){nx=c[0]+(nx-c[0])/d*this.R;nz=c[1]+(nz-c[1])/d*this.R;}}
     const o=this.lvl.okvir;if(o){nx=clamp(nx,o[0],o[1]);nz=clamp(nz,o[2],o[3]);}
-    const oko=()=>{for(const[x,z,r]of this.prep){const e=Math.hypot(nx-x,nz-z);if(e<r&&e>1e-4){nx=x+(nx-x)/e*r;nz=z+(nz-z)/e*r;}}};oko();
+    const oko=()=>{for(const[x0,z0,r,hx,hz]of this.prep){let x=x0,z=z0;if(hx||hz){const k=clamp(((nx-x)*hx+(nz-z)*hz)/(hx*hx+hz*hz),-1,1);x+=hx*k;z+=hz*k;}const e=Math.hypot(nx-x,nz-z);if(e<r&&e>1e-4){nx=x+(nx-x)/e*r;nz=z+(nz-z)/e*r;}}};oko();
     if(this.mod==='hod'&&this.teren){const t=this.teren,w=this.voda?this.voda.y:-99,y0=t.y(P.pos.x,P.pos.z),moze=(x,z)=>{const y=t.y(x,z);return!(y<w-1&&y<y0)&&!(y>y0&&t.slope(x,z)>1.25);};
       if(!moze(nx,nz)){const s=Math.hypot(nx-P.pos.x,nz-P.pos.z),a=Math.atan2(nz-P.pos.z,nx-P.pos.x);let ok=false;for(const q of[.35,.7,1.05,1.4]){for(const z of[1,-1]){const x=P.pos.x+Math.cos(a+q*z)*s*Math.cos(q*.9),v=P.pos.z+Math.sin(a+q*z)*s*Math.cos(q*.9);if(moze(x,v)){nx=x;nz=v;ok=true;break;}}if(ok)break;}if(!ok){P.v*=.5;return;}oko();}}
     P.pos.x=nx;P.pos.z=nz;}

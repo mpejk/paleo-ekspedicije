@@ -1,0 +1,3 @@
+// Nadstrešnice iznad stolova: platno se makne čim bi zaklonilo igrača, bilo da je kamera pod njim ili da stoji između kamere i lica.
+/** KR: [{x,z,a,b,q}] sredina, širina i dubina platna te njegov objekt */
+export function krovovi(KR,w){const c=w.prikaz.cam.position,P=w.igrac.pos;for(const k of KR){const A=k.a/2+.35,B=k.b/2+.45,y0=k.q.parent?.position.y??0;let da=Math.abs(c.x-k.x)<A+.35&&Math.abs(c.z-k.z)<B+.45;if(!da&&!w.slob&&Math.hypot(P.x-k.x,P.z-k.z)<14)for(let i=1;i<12&&!da;i++){const f=i/12,x=c.x+(P.x-c.x)*f,y=c.y+(P.y+1.1-c.y)*f-y0,z=c.z+(P.z-c.z)*f;da=Math.abs(x-k.x)<A&&Math.abs(z-k.z)<B&&y>1.55&&y<3.9;}k.t=da?Math.min(12,(k.t||0)+1):Math.max(0,(k.t||0)-1);if(k.q.visible?k.t>2:k.t<1)k.q.visible=!k.q.visible;}}
