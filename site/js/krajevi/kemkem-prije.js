@@ -9,6 +9,7 @@ import {stilM} from '../mor-stil.js';
 import {stilK,IDIR} from '../kem-stil.js';
 import {vaga,zbroj} from '../kem-vaga.js';
 import {podvoda} from '../kem-podvoda.js';
+import {ulaz} from '../zivot-alat.js';
 const V=THREE.Vector3,C=x=>new THREE.Color(x),C0=C('#fff');
 const RP=obris(0,0,100,.05,21),START=[-58,3,-.1],VR=[-64,5,1.4],GP=[-60,4];
 /* rt: os i pola širine; na istoku prelazi u kopno */
@@ -95,7 +96,7 @@ async function gradi(X){await Promise.all([stilM,stilK]);const{w,t,r,S,Z,st}=X;a
     if(w.gotovo)return;zvuk.napetost(0);zvuk.nalaz();await w.govor([{t:'Stajao je u plićaku, čekao i škljocnuo. Baš kao čaplja!'},{t:'A plivao je repom kao daždevnjak. Kamo ide ovaj dokaz?',gumb:'Na vagu!'}]);if(w.gotovo)return;await vaga(w,Z,'rib');await presuda(X);if(w.gotovo)return;
     w.vratiKadar();await mrak(w,()=>{cut=false;w.ui.classList.remove('studio');w._mir=null;w._gl=null;f.pos.set(f.cx,-.6,f.cz);f.c.set(f.cx,0,f.cz);s1.st='pliva';idi(0);sp.pos.set(PUT[0][0],0,PUT[0][1]);q.pos.set(START[0],t.y(START[0],START[1]),START[1]);q.yaw=w.kam.yaw=START[2];q.v=0;},'#e6ddc4');}
   X._go={s1,k1,sp,ka,ri,M,miruj,idi,PUT,get cut(){return cut;}};
-  return{mete,tijela:[sp,ka,...kr],zivotinje:{sp:[sp],ka:[ka],ri},sve:miruj,pocetak(){},dispose:()=>{hud.remove();w._mir=null;w.podvod=null;w.ui.classList.remove('studio');},
+  return{mete,tijela:[sp,ka,...kr],zivotinje:{sp:[sp],ka:[ka],ri},sve:miruj,pocetak(){ulaz(X,{x:-57,z:-2.5,cut:()=>cut,uvoz:()=>import('./kemkem-zivot.js')});},dispose:()=>{hud.remove();w._mir=null;w.podvod=null;w.ui.classList.remove('studio');},
     tick(dt){valI(dt);pod.tick(dt);if(!cut){spino(dt);kopno(dt);ribe(dt);}ostali(dt);const s=s1.st,k=k1.st,lov=s==='lovi',juri=k==='juri';hb.textContent=cut?'':juri&&k1.rub?'U vodu ne ide. Ne miči se previše!':juri?'Vidi te! Bježi u vodu!':lov?M.v>.2?'Osjeća valove! Stani!':'Miruj… ne zna gdje si':k1.sl>.3?'Nešto je ugledao…':s1.sl>.3?'Osjeća valove! Miruj!':s1.sl>.05?'Šalješ valove kroz vodu':M.d>.3?'U vodi: hodaj polako':'Zasad je mirno';hi.style.width=(juri&&!k1.rub||lov?100:Math.max(k1.sl,s1.sl)*90)+'%';hud.classList.toggle('opasno',juri||lov);hud.hidden=cut||!Z.uvodP;
       zvuk.napetost(cut?.6:juri&&!k1.rub?clamp(1.15-k1.d/60,.5,1):lov?clamp(1.1-s1.L/60,.45,.95):Math.max(k1.sl,s1.sl)>.3?.35:0);}};}
 /** na kraju svi dokazi stoje na vagi; nitko ne zna točan odgovor */

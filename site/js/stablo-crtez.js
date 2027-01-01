@@ -60,6 +60,13 @@ export const CRT={
  siroka:['Straga vrlo široka',f('M27 4Q32 1 37 4L42 28Q56 34 59 50Q56 60 32 61Q8 60 5 50Q8 34 22 28Z','k')+o(22,42,4,6,'p')+o(42,42,4,6,'p')],
  kljun:['Kljun bez zuba',f('M58 26Q50 8 32 12Q16 16 5 38Q18 36 27 42L46 44Q60 40 58 26Z','k')+f('M10 44Q22 44 30 48L48 48 42 56 20 54Z','k')+o(38,26,5,5,'p')],
  kuknatrag:['Kost kuka gleda natrag',KUK+f('M28 36L48 60 54 56 36 36Z','k')+f('M36 36L58 50 61 45 41 34Z')+o(33,30,5.6,5.6,'p')],
+ skrgestrana:['Škrge sa strane',f('M2 33Q16 18 33 20L41 7 46 23Q54 25 62 13L58 33 63 50Q54 41 45 40Q22 49 2 33Z')+o(11,30,2,2,'p')+niz(5,i=>l(`M${17.5+i*5} 26Q${20.5+i*5} 32 ${17.5+i*5} 38`,'pl kp'))],
+ skrgetrbuh:['Škrge s donje strane',f('M30 1H34L36 17Q60 25 62 37Q48 44 37 46L33 63H31L27 46Q16 44 2 37Q4 25 28 17Z')+niz(5,i=>f(`M29 ${4+i*2.8}L25 ${5+i*2.8} 29 ${6+i*2.8}ZM35 ${4+i*2.8}L39 ${5+i*2.8} 35 ${6+i*2.8}Z`))+f('M26 22Q32 26 38 22L38 24.4Q32 28.4 26 24.4Z','p')+niz(5,i=>l(`M${18+i*.8} ${24.5+i*3.9}L27 ${27+i*3.7}M${46-i*.8} ${24.5+i*3.9}L37 ${27+i*3.7}`,'pl kp'))],
+ stozac:['Zub kao stožac',f('M21 44Q24 20 33 2Q42 20 44 44Z','k')+`<path class="pl" d="M28 40Q29 24 33 11M33 41V14M38 40Q37 24 34 11"/>`+f('M21 46H44L41 62H25Z')],
+ nazubljen:['Zub s nazubljenim rubom',f('M14 46Q16 22 42 2Q50 22 46 46Z','k')+niz(8,i=>f(`M${[43,44.6,46,47,47.6,47.6,47.2,46.6][i]} ${8+i*4.8}l4.4 2.2-5.6 2.6Z`,'k'))+niz(8,i=>f(`M${[35,30.5,26.4,23,20,18,16.4,15][i]} ${8+i*4.8}l-4 2.4 2.6 2Z`,'k'))+f('M14 48H46L43 62H19Z')],
+ dugaruka:['Duga ruka',f('M4 8Q4 3 10 4L36 15Q40 18 36 21L9 13Q4 12 4 8Z','k')+f('M36 15Q41 14 41 19L31 39Q28 42 25 38L34 18Z','k')+l('M28 40L60 44M28 41L56 54M27 42L42 60','k d')],
+ rozici:['Roščići iznad očiju',LUB+f('M20 26L25 7 35 17Z','k')],
+ nabori:['Nabori na zubu',f('M12 48Q15 22 38 2Q52 22 49 48Z')+niz(5,i=>l(`M${[20,17.6,15.6,14.4,13.6][i]} ${20+i*6}Q${32+i*.3} ${26.5+i*6} ${[46,47.6,48.8,49.2,49.2][i]} ${20+i*6}`,'pl kp'))+f('M12 50H49L45 62H17Z')],
  srp:['Srpasta pandža',f('M34 4H44L42 30 58 52V59H26L30 32Z')+f('M31 32Q8 22 5 48Q14 36 30 44Z','k')],
  kratkirep:['Kratak srastao rep',f('M4 20H10V32H4ZM13 19H19V33H13ZM22 18H28V34H22Z')+f('M31 16Q48 12 50 22L46 40 31 36Z','k')+l('M48 20L62 12M49 27L63 27M48 34L62 42','t')]};
 /** crtež obilježja kao svg element; isticano ostaje samo na znaku grane */

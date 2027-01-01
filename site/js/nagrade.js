@@ -21,6 +21,8 @@ export const NAGRADE=[
  {id:'citi',s:'prat',n:'Mali Citipes',t:'Brz je kao ti. Možda i brži.',u:['z','k_alberta',9]},
  {id:'ploce',s:'leda',n:'Ploče stegosaura',t:'Zacrvene se dok trčiš.',u:['z','k_morrison',3]},
  {id:'diplo',s:'prat',n:'Mladi diplodocus',t:'Najduži vrat među pratiteljima.',u:['z','k_morrison',9]},
+ {id:'jedro',s:'leda',n:'Jedro spinosaura',t:'Trči i jedro će se raširiti.',u:['z','k_kemkem',3]},
+ {id:'spinko',s:'prat',n:'Mladi spinosaurus',t:'Jedro mu tek raste.',u:['z','k_kemkem',9]},
  {id:'ovratnik',s:'leda',n:'Ovratnik centrosaura',t:'Koštani štit sa šiljcima.',u:['m','broj',1]},
  {id:'rogovi',s:'glava',n:'Kaciga centrosaurus',t:'Lubanja s rogom na nosu.',u:['m','broj',3]},
  {id:'cijev',s:'glava',n:'Krijesta truba',t:'Duga i šuplja, kao u parasaurolofa.',u:['m','truba',1]},
