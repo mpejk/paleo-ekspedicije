@@ -17,3 +17,8 @@
 .pros-b b{display:block;font:700 17px/1.2 var(--natpis)}
 .pros-b span span{font-size:15.5px;color:#4d666c}
 @media(min-width:620px){.pros-l{grid-template-columns:1fr 1fr}}
+.pos-l{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+.pos-b{display:grid;justify-items:center;gap:6px;padding:10px 8px;border:2px solid #c9d6d4;border-radius:16px;background:#fff;color:var(--tinta,#132b31);font:700 16px/1.2 var(--natpis);cursor:pointer}
+.pos-b img{width:100%;height:84px;object-fit:contain}
+@media(min-width:620px) and (min-height:600px){.pos-l{grid-template-columns:repeat(4,1fr)}}
+@media(max-height:520px){.pos-b{padding:6px;gap:3px}.pos-b img{height:58px}}
