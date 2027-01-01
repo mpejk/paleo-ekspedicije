@@ -7,13 +7,14 @@ import {usput} from '../usput.js';
 import {stvori,Lutanje} from '../bica.js';
 import {moc} from '../kartice.js';
 import {stilM,bezLijana} from '../mor-stil.js';
+import {ulaz} from '../zivot-alat.js';
 const V=THREE.Vector3,C=x=>new THREE.Color(x),C0=C('#fff');
 const RP=obris(0,-6,98,.06,14),START=[-40,18,.45],VR=[-46,21,.9],GP=[-46,21];
 export const rj=x=>50+8*Math.sin(x*.028+2.1)+5*noise2(x*.03,9,6);
 export function hP(x,z){const u=rj(x)-z;let y=1.6+.7*fbm2(x*.024,z*.024,3,12)+1.2*smooth(24,8,Math.abs(u))+5*smooth(72,122,Math.hypot(x,z+6))+.10*noise2(x*.3,z*.3,2);
   /* plitko pojilo i suhi jarak */y=lerp(-.5,y,smooth(5,14,Math.hypot(x-58,(z+18)*1.15)));const d=Math.abs(z+44+7*Math.sin(x*.05)+3*noise2(x*.05,3,4));y-=1.1*smooth(6,1.5,d)*smooth(70,50,Math.abs(x));y=ravno(y,x,z,[-43,19,8,1.9,16]);return lerp(-2.2,y,smooth(7.5,15,Math.abs(u)+1.4*noise2(x*.1,z*.1,3)));}
-const PNEBO={sunDir:[-.46,.50,-.50],sunI:3.4,sunCol:'#ffe7bd',hemiSky:'#c3d4d8',hemiGround:'#96805a',hemiI:1.0,fog:'#e2dac2',fogD:.0062,fogSun:'#ffe6b4',exposure:.97,sky:{top:'#3b86b8',mid:'#9ac7d3',hor:'#ece3cb',clouds:.40,cloudCol:'#fffaf0'}};
-async function okolis(X){const{w,t,r,KM,pm,sm,S}=X,B={...X.B,stablo:{geometry:bezLijana(X.B.stablo.geometry)}},p=w.prikaz;w.voda=new Voda({teren:t,y:0,shallow:'#a08f63',deep:'#4f5f4a',murk:.75,sky:'#b9cfcb',amp:.3,foam:.10});S.add(w.voda.mesh);w.voda.u.uFogC.value.set(PNEBO.fog);w.voda.u.uFogD.value=PNEBO.fogD;
+export const PNEBO={sunDir:[-.46,.50,-.50],sunI:3.4,sunCol:'#ffe7bd',hemiSky:'#c3d4d8',hemiGround:'#96805a',hemiI:1.0,fog:'#e2dac2',fogD:.0062,fogSun:'#ffe6b4',exposure:.97,sky:{top:'#3b86b8',mid:'#9ac7d3',hor:'#ece3cb',clouds:.40,cloudCol:'#fffaf0'}};
+export async function okolis(X){const{w,t,r,KM,pm,sm,S}=X,B={...X.B,stablo:{geometry:bezLijana(X.B.stablo.geometry)}},p=w.prikaz;w.voda=new Voda({teren:t,y:0,shallow:'#a08f63',deep:'#4f5f4a',murk:.75,sky:'#b9cfcb',amp:.3,foam:.10});S.add(w.voda.mesh);w.voda.u.uFogC.value.set(PNEBO.fog);w.voda.u.uFogD.value=PNEBO.fogD;
   const cist=(x,z,d=0)=>Math.hypot(x-GP[0],z-GP[1])>8+d,uz=(x,z)=>Math.abs(rj(x)-z),bar=(x,z)=>Math.hypot(x-58,z+18),sad=(k,n,R,f,o)=>{const L=X.sij(r,n,R,f);p.polje(B[k].geometry,pm,L,o);return L;},zel=(a,b,k)=>C(a).lerp(C(b),r()).multiplyScalar(k);
   /* paprati su tada bile ono što je danas trava: niske i u mrljama, a između njih golo tlo */
   sad('paprat',2700,104,(x,z,h,s)=>h>.35&&s<.6&&Math.hypot(x-GP[0],z-GP[1])>5&&(fbm2(x*.05,z*.05,3,9)>-.06||uz(x,z)<22||bar(x,z)<20)&&{s:.45+r()*.9,c:zel('#8fa05a','#b3a662',1.5)},{far:60,cast:false});
@@ -71,7 +72,7 @@ async function gradi(X){await stilM;const{w,t,r,S,Z,st}=X,slob=await okolis(X),d
     await new Promise(res=>w.anim.push(()=>{if(w.gotovo||T.f==='bijeg'){res();return true;}return false;}));red.remove();if(w.gotovo)return;await w.cekaj(2.8);inf.remove();zvuk.napetost(0);zvuk.nalaz();await w.govor([{t:'Šepa, ali pobjeći će! Tako je mogla nastati rupa u kralješku koji smo našli.'},{t:'A rub joj je zarastao. Zato znamo da je alosaur preživio.',gumb:'Sve se slaže!'}]);
     w.ui.classList.remove('mor-borba');w.vratiKadar();await mrak(w,()=>{cut=false;w._bor=null;S.remove(pr);pr.geometry.dispose();pr.material.dispose();g.model.rotation.x=0;g.pos.set(60,0,-44);L.st='luta';L.sl=0;L.cekaj=10;idi(1);s.pos.set(SG[0],0,SG[1]);di.forEach((q,i)=>{q.pos.set([12,30,20][i],0,[4,-8,12][i]);ld[i].p=0;ld[i].c=null;});ls.forEach(l=>{l.p=0;l.c=null;});const q=P();q.pos.set(START[0],t.y(START[0],START[1]),START[1]);q.yaw=w.kam.yaw=START[2];q.v=0;},'#e2dac2');}
   X._go={L,g,di,sg,vj,miris,borba,uzDiva};idi(1);
-  return{mete,tijela:[g,...di,...sg],zivotinje:{di,sg,al:[g]},sve:borba,dispose:()=>{hud.remove();vh.remove();w._bor=null;},
+  return{mete,tijela:[g,...di,...sg],zivotinje:{di,sg,al:[g]},sve:borba,pocetak(){ulaz(X,{x:-41.5,z:24.5,cut:()=>cut,uvoz:()=>import('./morrison-zivot.js')});},dispose:()=>{hud.remove();vh.remove();w._bor=null;},
     tick(dt){vjetar(dt);if(!cut){lovac(dt);if(L.nj<=0&&L.st!=='slijedi'&&L.st!=='juri'&&L.st!=='odbijen')g.lookPT=0;g.tick(dt);stego(dt);}divovi(dt);
       const s=L.st,N=L.N||miris(),op=s==='juri'||s==='slijedi';hb.textContent=cut?'':s==='juri'?'Juri za tobom! Stani uz diva!':s==='slijedi'?'Slijedi tvoj miris! Makni se s vjetra.':s==='odbijen'?'Div te čuva!':L.sl>.3?'Nešto je nanjušio…':L.sl>.05?'Vjetar nosi tvoj miris':L.uz?'Uz diva je sigurno':'Zasad je mirno';hi.style.width=(s==='juri'?100:s==='slijedi'?80:L.sl*75)+'%';hud.classList.toggle('opasno',op);hud.hidden=cut||!Z.uvodP;
       vh.hidden=cut||!Z.uvodP;vh.classList.toggle('miris',N.k>.02);const e=N.d>56?'Alosaur je daleko':N.k>.02?'Miris ide prema njemu!':N.c<-.3?'Ne može te nanjušiti':'Vjetar puše ukoso';if(ve.textContent!==e)ve.textContent=e;

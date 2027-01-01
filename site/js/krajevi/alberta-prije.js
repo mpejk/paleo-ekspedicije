@@ -7,6 +7,7 @@ import {jurnjava} from '../jurnjava.js';
 import {usput} from '../usput.js';
 import {stvori,Lutanje} from '../bica.js';
 import {moc} from '../kartice.js';
+import {ulaz} from '../zivot-alat.js';
 const V=THREE.Vector3,C=x=>new THREE.Color(x),C0=C('#fff');
 export const RP=obris(0,-4,94,.06,11),START=[-34,14,.35],VR=[-40,17,.9],GP=[-40,17];
 export const rj=x=>47+9*Math.sin(x*.031+.8)+5*noise2(x*.03,4,6);
@@ -57,7 +58,7 @@ async function gradi(X){const{w,t,r,S,Z,st}=X,p=w.prikaz,slob=await okolis(X),da
     for(let i=0;i<5;i++){const k=await jurnjava(w,{vrsta:'splav',nebo:{...PNEBO,sunI:1.7,hemiI:.9,fog:'#9aa79c',fogD:.0085,sky:{top:'#5a6d70',mid:'#87979a',hor:'#aab5aa',clouds:.95,cloudCol:'#a3aeb0'}},boje:{tlo:'#7f7650',strana:'#66633f',sloj:'#8f8a5c',voda:'#8a7650'},duljina:i>1?320:420,sjeme:23+i,tez:1,tovar:false,progoni:{boja:'#7d6a48',val:true},bilje:[['paprat',240,.7,1.7,1.6,9],['cempres',46,.6,1.1,5,12]],rijec:{uputa:'Povuci lijevo i desno. Bujica je iza tebe!',ok:'Na suhom!',sav:'Bez ijedne ogrebotine!',ne:'Val te preplavio!'}});if(k.ok||k.odustao)break;}
     w.vratiKadar();zvuk.napetost(0);await mrak(w,()=>{w.voda.mesh.position.y=y0;kr.forEach((c,i)=>{const a=i*2.1;c.pos.set(KR[0]+Math.cos(a)*7,0,KR[1]+Math.sin(a)*7);lk[i].c=null;lk[i].p=0;});g.pos.set(56,0,-34);L.st='luta';L.sl=0;idi(0);q.pos.set(START[0],t.y(START[0],START[1]),START[1]);q.yaw=w.kam.yaw=START[2];q.v=0;cut=false;},'#8a7650');kraj=true;usput(w,['Dio krda ipak je prešao. A one druge našli smo mi, 76 milijuna godina poslije.']);}
   X._go={L,g,kr,pa,eu,get nerv(){return nerv;},set nerv(v){nerv=v;},skriven,uKrdu,poplava};
-  return{mete,tijela:[g,eu,...pa,...kr.filter(q=>q.s>.55)],zivotinje:{kr,pa,eu:[eu],g:[g]},sve:poplava,dispose:()=>{hud.remove();gr?.remove();},
+  return{mete,tijela:[g,eu,...pa,...kr.filter(q=>q.s>.55)],zivotinje:{kr,pa,eu:[eu],g:[g]},sve:poplava,pocetak(){ulaz(X,{x:-35.5,z:20.5,cut:()=>cut,uvoz:()=>import('./alberta-zivot.js')});},dispose:()=>{hud.remove();gr?.remove();},
     tick(dt){lovac(dt);g.tick(dt);if(!cut)krdo(dt);if(rogT>0&&(rogT-=dt)<=0&&gr)gr.disabled=false;
       lp.forEach(l=>{const c=l.z,d=dal(c.pos,g.pos);if(c._d>0){c._d-=dt;c.v=damp(c.v,0,3,dt);c.turn=damp(c.turn,0,3,dt);c.grazeT=0;c.jawT=.5;c.lookPT=.45;}else{c.jawT=0;c.lookPT=0;if(d<17){/* bježe od lovca */l.p=0;l.vb=3.2;const a=Math.atan2(c.pos.z-g.pos.z,c.pos.x-g.pos.x);l.c=new V(clamp(c.pos.x+Math.cos(a)*9,-26,26),0,clamp(c.pos.z+Math.sin(a)*9,14,31));}else l.vb=damp(l.vb,.9,.5,dt);l.tick(dt);}if(rj(c.pos.x)-c.pos.z<11)c.pos.z-=2*dt;c.tick(dt);});
       /* zov kroz krijestu */if((truT-=dt)<0&&!w.zauzet){truT=15+r()*12;tru^=1;const c=pa[tru],d=dal(c.pos,P().pos);c._d=2.8;zov(clamp(1.1-d/85,.12,1)*.8,tru?2.1:1);}
