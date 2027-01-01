@@ -154,6 +154,6 @@ if __name__=="__main__":
     for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem"):
         M=globals()[e]()+globals()[e+'_mali'](); x=0
         for m in M: m["at"]=[round(x,3),0,0]; x+=1.4
-        ao(M,24)
+        ao1(M,24)
         for m in M: m["c"][:,:3]*=(.40+.60*m["ao"])[:,None]
         print(e,glb(f"../site/models/sitno-{e}.glb",M),[(m["name"],len(m["f"])) for m in M])

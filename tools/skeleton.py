@@ -97,7 +97,7 @@ def study():
         v=cl.v; en=np.tile(hexc("#5f6b70"),(len(v),1)); en=mix(en,hexc("#2d3436"),smooth(-.2,.8,fbm(v*[9,1.6,9],3,3))*.6); en=mix(en,hexc("#a98a5c"),smooth(.3,.8,fbm(v*3,3,8))*.4); rt=mix(np.tile(hexc("#7d674a"),(len(v),1)),hexc("#40331f"),smooth(-.2,.7,fbm(v*7,4,4))); line=.17-.22*np.exp(-(v[:,0]/.30)**2)*1-0; b=line-.05; c=mix(en,hexc("#1b1a18"),smooth(b-.03,b+.01,v[:,1])); return mix(c,rt,smooth(line,line+.03,v[:,1]))
     m=part("zub_megalodon",T,.0115,9000,paint=tp); m["c"][:,3]=np.where(m["v"][:,1]<.05,.18,.75); m["v"]*=1.0; m["at"]=[0,0,3]; ms.append(m)
     X=Clay(); X.tube([(0,1.1,0,.17,.24,.24),(.0,.45,0,.18,.25,.25),(-.03,-.1,0,.15,.21,.21),(-.14,-.6,0,.09,.13,.13),(-.3,-.95,0,.015,.02,.02)],k=.03,up=(1,0,0),seg=30); m=part("zub_trex",X,.012,3600,paint=lambda cl:mix(mix(np.tile(hexc("#7a4a22"),(len(cl.v),1)),hexc("#2f1f12"),smooth(-.3,.7,fbm(cl.v*[8,2,8],3,3))),hexc("#b59a6a"),smooth(.2,.4,cl.v[:,1]))); m["c"][:,3]=np.where(m["v"][:,1]<.3,.2,.7); m["at"]=[2.2,0,3]; ms.append(m)
-    ao(ms[:0] or ms,40)
+    ao1(ms,40)
     for q in ms: q["c"][:,:3]*=(.35+.65*q["ao"])[:,None]
     print("study",glb("../site/models/kosti.glb",ms))
 if __name__=="__main__":

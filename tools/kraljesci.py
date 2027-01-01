@@ -41,6 +41,6 @@ if __name__=="__main__":
     M=[rep_teropoda("zagonetka",("#9a6a45","#5f3d28","#c79c6c"),1),rep_teropoda("teropod",SIVA),riba(),krokodil(),pleziosaur()]
     x=0
     for m in M: m["at"]=[round(x,3),0,0]; x+=1.4
-    ao(M,24)
+    ao1(M,24)
     for m in M: m["c"][:,:3]*=(.40+.60*m["ao"])[:,None]
     print(glb("../site/models/kraljesci.glb",M),[(m["name"],len(m["f"])) for m in M])

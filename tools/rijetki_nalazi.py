@@ -108,11 +108,12 @@ def kemkem():
     for t,l in ((-.56,.50),(.02,.62),(.60,.50)):
         c0,s0=np.cos(t),np.sin(t); O.tube([(-.20,.035,0,.075,.07,.07),(-.20+c0*l*.45,.045,s0*l*.45,.072,.075,.07),(-.20+c0*l*.82,.035,s0*l*.82,.052,.055,.05),(-.20+c0*l*1.05,.01,s0*l*1.05,.008,.012,.012)],k=.05)
     d=fin("otisak_kemkem",O,.0088,9500,("#b0613f","#7c3a28","#d99d6f"),.85,lambda p,n:.005*fbm(p*11,3,3))
+    d["c"][:,:3]*=(.55+.45*smooth(.035,.085,d["v"][:,1]))[:,None]   # ploča tamnija od odljeva, da se trag vidi
     return [a,b,d]
 if __name__=="__main__":
     for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem"):
         M=globals()[e](); x=0
         for m in M: m["at"]=[round(x,3),0,0]; x+=1.4
-        ao(M,24)
+        ao1(M,24)
         for m in M: q=m.pop("sj",.60); m["c"][:,:3]*=(1-q+q*m["ao"])[:,None]
         print(e,glb(f"../site/models/rijetko-{e}.glb",M),[(m["name"],len(m["f"])) for m in M])

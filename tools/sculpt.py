@@ -146,6 +146,9 @@ def ao(meshes,rays=48,dist=1.5):
     a=1-occ/rays; o=0
     for m in meshes: m["ao"]=a[o:o+len(m["v"])];o+=len(m["v"])
 
+def ao1(meshes,rays=48):
+    """za odvojene predmete koji svi stoje u ishodištu: svaki dobije samo svoje udubine, a ne i sjenu susjeda"""
+    for m in meshes: ao([m],rays)
 def skin(part,bones,power=4):
     """bones: name->(head,tail). uses each tube's meta bones list."""
     names=list(bones); H=np.array([bones[n][0] for n in names],float); T=np.array([bones[n][1] for n in names],float)

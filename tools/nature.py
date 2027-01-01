@@ -131,20 +131,74 @@ def relief(name,half,f,cols,ro,n=150):
     import fast_simplification as fs; t=trimesh.Trimesh(V,F,process=True); vv,ff=fs.simplify(t.vertices.astype(np.float32),t.faces,target_reduction=1-min(1,9000/len(t.faces))); t=trimesh.Trimesh(vv,ff,process=False); nn=t.vertex_normals.copy(); up=nn[:,1]*np.sign(vv[:,1]+1e-9); 
     if np.mean((nn[:,1]*(vv[:,1]>.01)))<0: ff=ff[:,::-1]; nn=-nn
     c=mix(np.tile(hexc(cols[0]),(len(vv),1)),hexc(cols[1]),smooth(-.3,.6,fbm(vv*6,4,3))); return dict(name=name,v=vv,n=nn,f=ff,c=np.c_[c,np.full(len(vv),ro)])
+def kolut(name,rr,kut,f,ro,dno):
+    """okrugao fosil: mreža prstena i zraka koja prati uzorak. rr: polumjeri, kut(r)->kutevi, f(r,a)->(visina,boja); dno(r)->donja strana"""
+    V=[];C=[];F=[];n=None
+    for r in rr:
+        a=kut(r); n=len(a); h,c=f(r,a); V+=list(np.c_[np.cos(a)*r,h,-np.sin(a)*r]); C+=list(c)
+    k=len(rr)
+    for i in range(k-1):
+        for j in range(n): a=i*n+j; b=i*n+(j+1)%n; F+=[[a,a+n,b],[b,a+n,b+n]]
+    o=len(V); rb=np.linspace(rr[-1],0,7)
+    for r in rb[1:-1]: a=kut(rr[-1]); V+=list(np.c_[np.cos(a)*r,np.full(n,dno(r)),-np.sin(a)*r]); C+=[C[(k-1)*n]*.8]*n
+    ok=[(k-1)*n]+[o+i*n for i in range(5)]
+    for p,q in zip(ok[:-1],ok[1:]):
+        for j in range(n): a=p+j; b=p+(j+1)%n; c=q+j; d=q+(j+1)%n; F+=[[a,c,b],[b,c,d]]
+    h0,c0=f(rr[0],kut(rr[0])); V.append([0,float(np.mean(h0)),0]); C.append(c0[0]); F+=[[len(V)-1,j,(j+1)%n] for j in range(n)]
+    V.append([0,dno(0),0]); C.append(C[(k-1)*n]*.8)
+    for j in range(n): F.append([ok[-1]+j,len(V)-1,ok[-1]+(j+1)%n])
+    t=trimesh.Trimesh(A(V,float),F,process=False); c=A(C); return dict(name=name,v=A(V,float),n=t.vertex_normals.copy(),f=A(F),c=np.c_[np.clip(c,0,1),np.full(len(c),ro)])
+def jezinac():
+    """nepravilni ježinac: pet ambulakralnih latica s po dva reda pora, vršni štitić, ploče između latica"""
+    S=2*np.pi/5; R0=.345; L0,L1=.036,.262
+    w=lambda r:.040*np.sin(np.pi*np.clip((r-.012)/(.300-.012),0,1)**.80)**.75+.004   # poluširina latice
+    por,dno_,sv,tam,sred=[hexc(q) for q in("#3c2a17","#b99d6c","#ecdfbd","#8d7246","#dcc795")]
+    def zrake(r):
+        h=np.arcsin(min(.95,w(r)/max(r,.012))); h=min(h,S*.40); d=min(h*.30,.0115/max(r,.02)); g=S/2
+        q=[-h-d,-h-d*.5,-h,-h+d*.55,-h*.45,0,h*.45,h-d*.55,h,h+d*.5,h+d]; m=g-h-d; e=[h+d+m*t for t in(.26,.52,.78,1.0,1.22,1.48,1.74)]
+        return np.concatenate([np.pi/2+k*S+A(q+e) for k in range(5)])
+    V=18; rr=np.r_[.004,.011,.018,.024,.030,np.arange(L0,L1+.001,.0052),np.linspace(L1+.010,R0*.985,9),R0]
+    def f(r,a):
+        n=len(a); u=np.arange(n)%V; i=int(round((r-L0)/.0052)); pet=L0-.001<=r<=L1+.001; H=.172*np.sqrt(max(0,1-(r/R0)**2.3))**.86; h=np.full(n,H); c=np.tile(sred,(n,1)).astype(float)
+        if pet:
+            k=smooth(L0-.01,L0+.02,r)*smooth(L1+.012,L1-.03,r); red=(u==1)|(u==2)|(u==7)|(u==8)|(u==9); red=np.isin(u,(1,2,8,9)); un=np.isin(u,(4,5,6))
+            h+=np.where(red,-.0085*k*(1.0 if i%2==0 else .35),0)+np.where(un,.0060*k,0)+np.where(np.isin(u,(3,7)),.0026*k,0)
+            c[red]=por if i%2==0 else mix(tam[None],por[None],A([.45]))[0]; c[un]=sv; c[np.isin(u,(3,7))]=sv*.96; c[u==5]=sv*.90
+            if k<.35: c[red]=c[red]*(.35+k)+sred*(.65-k)
+        if r>.05:                                             # ploče: šav svakih nekoliko prstena, krivudavi šav po sredini
+            sav=(i%7==0) if pet else False; iz=np.isin(u,(11,12,13,14,15,16,17)); 
+            if sav: h[iz]-=.0042; c[iz]=tam*1.05
+            m=u==14; h[m]-=.0036; c[m]=mix(tam[None],sred[None],A([.25]))[0]
+            if not sav and i%7==3 and pet: t=np.isin(u,(12,16)); h[t]+=.0042; c[t]=sv
+        if r<.031:                                            # vršni štitić s četiri rupice
+            h+=.0050*smooth(.033,.018,r); c[:]=sv*.93
+            if .017<r<.025: g=np.isin(np.arange(n)//V,(0,1,3,4))&(u==14); c[g]=por; h[g]-=.006
+        x=np.c_[np.cos(a)*r,h,np.sin(a)*r]; c=c*(1+.10*fbm(x*9,3,4))[:,None]; rub=smooth(.27,.345,r); return h,c*(1-.16*rub)
+    return kolut("jezinac",rr,zrake,f,.72,lambda r:-.016*np.sqrt(max(0,1-(r/R0)**4))+.012*max(0,1-r/.06))
+def numulit():
+    """numulit: izbočen novčić; valovite pruge pregrada vide se kroz vapnenac, po rubu teče zavojnica"""
+    R0=.275; N=130; tam,sred,sv=[hexc(q) for q in("#6b5130","#cdb588","#eadcb9")]; G=30
+    rr=np.r_[.004,np.linspace(.012,.262,40),.270,R0]
+    kut=lambda r:np.linspace(0,2*np.pi,N,endpoint=False)+1.05*(r/R0)**1.2+.10*np.sin(r*46)*smooth(.03,.10,r)
+    def f(r,a):
+        j=np.arange(N)%5; H=.056*np.sqrt(max(0,1-(r/R0)**2))**1.1+.008*np.exp(-(r/.045)**2); h=np.full(N,H); c=np.tile(sred,(N,1)).astype(float); k=smooth(.03,.07,r)*smooth(R0,.255,r)
+        g=np.ones(N,bool) if r>.13 else (np.arange(N)//5)%2==0                        # prema sredini pola pregrada nestane
+        h+=np.where((j==0)&g,-.0042*k,0)+np.where(((j==2)|(j==3))&g,.0016*k,0); c=np.where(((j==0)&g)[:,None],tam*k+sred*(1-k),c); c=np.where(((j==2)|(j==3))[:,None],mix(c,np.tile(sv,(N,1)),np.full(N,.6*k)),c)
+        if r<.03: c[:]=sv
+        if r>.262: c[:]=tam*1.5
+        x=np.c_[np.cos(a)*r,h,np.sin(a)*r]; return h,c*(1+.10*fbm(x*11,3,7))[:,None]
+    return kolut("numulit",rr,kut,f,.7,lambda r:-.046*np.sqrt(max(0,1-(r/R0)**2)))
 def fossils():
     M=[]; F=lambda n,cl,h,t,col,r=.7,d=None: M.append(solid(n,cl,h,t,col,r,d))
     st=lambda a,b,f=6:(lambda cl:mix(np.tile(hexc(a),(len(cl.v),1)),hexc(b),smooth(-.3,.7,fbm(cl.v*f,4,3))))
     C=Clay(); th=np.linspace(.3,8.2*np.pi/1.6,120); rr=.045*np.exp(.135*th); rows=[(np.cos(t)*r,np.sin(t)*r,0,r*.36,r*.42,r*.42) for t,r in zip(th,rr)]; sc=1/rr[-1]*.36; C.tube([[q*sc for q in x] for x in rows],k=.012,up=(0,0,1),seg=240); F("amonit",C,.011,6500,st("#9a7f56","#5c4427"),.55,lambda p,n:.012*np.cos(np.arctan2(p[:,1],p[:,0])*34)*smooth(.06,.3,np.hypot(p[:,0],p[:,1])))
     C=Clay(); C.tube([(0,-.5,0,.05,.05,.05),(0,-.2,0,.13,.13,.13),(.02,.15,0,.19,.19,.19),(.02,.34,0,.21,.21,.21)],k=.03,up=(1,0,0)); C.tube([(.02,.36,0,.2,.2,.2),(.02,.43,0,.16,.16,.16),(.05,.46,0,.06,.06,.06)],k=.02,up=(1,0,0)); F("rudist",C,.011,4200,st("#c9b896","#8d7550"),.8,lambda p,n:(.012*np.cos(np.arctan2(p[:,2],p[:,0]-.01)*22)+.005*np.cos(p[:,1]*90))*(p[:,1]<.35))
     C=Clay(); t=np.linspace(0,9*2*np.pi,190); y=np.linspace(.42,-.42,190); q=.02+.13*(np.linspace(0,1,190)); C.tube([(np.cos(a)*r*.55,b,np.sin(a)*r*.55,r*.62,r*.36,r*.36) for a,b,r in zip(t,y,q)],k=.006,up=(0,1,0),seg=230); C.tube([(0,.42,0,.012,.012,.012),(0,-.42,0,.10,.10,.10)],k=.02,up=(1,0,0)); F("nerinea",C,.0085,4600,st("#d3c3a0","#97805a"),.75)
-    def jz(x,z,e):
-        r=np.hypot(x,z); a=np.arctan2(z,x); d=np.abs(((a/(2*np.pi/5))%1)-.5); w=.5-d; pet=smooth(.13,.09,w)*smooth(.02,.05,r)*smooth(.30,.24,r)
-        return .175*np.sqrt(np.clip(1-(r/.345)**2,0,1))**.9-.010*pet+.0055*pet*np.cos(r*2*np.pi/.014)+.0035*np.cos(a*60)*np.cos(r*150)*(1-pet)*smooth(.05,.1,r)
-    M.append(relief("jezinac",[(.34*np.cos(a)*(1+.03*np.cos(a)),.33*np.sin(a)) for a in np.linspace(0,np.pi,30)],jz,("#d9caa4","#ab9266"),.7))
+    M.append(jezinac())
     M.append(relief("trilobit",[(.47,.0),(.44,.13),(.36,.225),(.24,.275),(.16,.285),(.02,.262),(-.14,.225),(-.28,.18),(-.38,.125),(-.445,.06),(-.46,.0)],trilo,("#8a6d47","#5a4329"),.55))
-    M.append(relief("numulit",[(.27*np.cos(a),.27*np.sin(a)) for a in np.linspace(0,np.pi,24)],lambda x,z,e:(lambda r,a:.050*np.sqrt(np.clip(1-(r/.275)**2,0,1))+.0042*np.cos((r/.27*7.2-a/(2*np.pi))*2*np.pi)*smooth(.02,.06,r)+.0022*(np.cos(a*46)>.72)*smooth(.05,.12,r))(np.hypot(x,z),np.arctan2(z,x)),("#dccda8","#a78c60"),.75))
+    M.append(numulit())
     C=Clay(); C.ball((0,0,0),(.3,.2,.24),k=.05); F("obican_kamen",C,.016,700,st("#a9a598","#77736a",3),.95,lambda p,n:.03*fbm(p*4,3,5)); C=Clay(); C.ball((0,0,0),(.26,.16,.3),k=.05); F("konkrecija",C,.016,900,st("#b08a5a","#7d5a34",3),.9,lambda p,n:.018*fbm(p*3,3,8))
-    ao(M,32)
+    ao1(M,32)
     for m in M: m["c"][:,:3]*=(.35+.65*m["ao"])[:,None]
     return M
 def box(C,c,h,k=.004,n=9.,up=(0,1,0),axis=0):

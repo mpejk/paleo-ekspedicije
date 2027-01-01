@@ -99,6 +99,6 @@ C=Clay(); t=np.linspace(-.55,.55,12); y=-.32*(t/.55)**2*.55; C.tube([(a,b+.10,0,
 O=A([(-.262,.075),(0,.150),(.262,.075)])
 def oz(p): d=np.hypot((p[:,None,0]-O[None,:,0])/1.0,(p[:,None,1]-O[None,:,1])/.8); return d.min(1)*np.where(p[:,2]>0,1,9)+np.where(p[:,2]>0,0,1)
 F("rebro_ugriz",C,.0095,7000,lambda c:mix(mix(mix(np.tile(hexc("#8b7a60"),(len(c.v),1)),hexc("#5a4c3a"),smooth(-.3,.6,fbm(c.v*[3,9,9],3,3))),hexc("#c9b68f"),smooth(.115,.075,oz(c.v))),hexc("#4a3b2b"),smooth(.030,.014,oz(c.v))*.8),.7,lambda p,n:.024*smooth(.110,.045,oz(p))-.026*smooth(.032,.010,oz(p))+(.010*np.abs(fbm(p*26,2,9)))*smooth(.30,.12,oz(p))+.004*np.cos(np.arctan2(p[:,2],p[:,1])*30+p[:,0]*3)+smooth(.50,.55,np.abs(p[:,0]))*.018*fbm(p*14,2,4))
-ao(M,32)
+ao1(M,32)
 for m in M: m["c"][:,:3]*=(.42+.58*m["ao"])[:,None]
 for i,e in enumerate(("istra","hellcreek","cerrejon","more")): print(e,glb(f"../site/models/sitno-{e}.glb",M[i*3:i*3+3]))
