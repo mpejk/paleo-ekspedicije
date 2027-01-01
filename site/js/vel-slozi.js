@@ -1,0 +1,63 @@
+// Sastavljanje kostura kost po kost, zrcalni 3D ispis strane koja nedostaje i izbor poze za dvoranu.
+import {izmijesaj,el} from './ikone.js';
+import {THREE,clamp,lerp} from './jezgra.js';
+import {Studio} from './studio.js';
+import {zvuk} from './zvuk.js';
+import {stilV} from './vel-stil.js';
+import {kostur,kostMat,DIO,UDOVI} from './vel-kostur.js';
+import {slikar} from './vel-slika.js';
+const V3=THREE.Vector3;
+/** na što se koja kost naslanja; slaže se od zdjelice prema van, kao i pravi kostur */
+const NA={leda:'zdjelica',rebra:'leda',vrat:'leda',glava:'vrat',celjust:'glava',rep1:'zdjelica',rep2:'rep1',bedrenaD:'zdjelica',goljenicaD:'bedrenaD',stopaloD:'goljenicaD',lopaticaD:'rebra',nadlakticaD:'lopaticaD',podlakticaD:'nadlakticaD',sakaD:'podlakticaD'};
+const ime=k=>DIO[k.replace(/[DL]$/,'')]||DIO[k];
+const KAZI={leda:'Na leđa sjeda sve ostalo.',rebra:'Rebra čuvaju srce i pluća.',rep1:'Rep drži ravnotežu, kao motka hodaču na žici.',bedrenaD:'Glava kosti ušla je u rupu na zdjelici. Zato noge stoje ravno ispod tijela!',lopaticaD:'Lopaticu su držali samo mišići. Nije vezana za rebra!',celjust:'Čeljust se zglobom drži za lubanju.',stopaloD:'Stoji na prstima, kao mačka.',glava:'Lubanja je na mjestu!'};
+/** boja dijelova s pisača: u muzeju se mora vidjeti što je prava kost */
+export const ispisMat=v=>{const m=kostMat(v);m.color.lerp(new THREE.Color('#9fb4bd'),.72);return m;};
+/** veličina „1,1,0” → brojke; poza se u dnevniku čuva kao jedan tekst */
+export const izPoze=s=>{const[g=0,r=0,k=0]=String(s||'0,0,0').split(',').map(Number);return[g,r,k].map(x=>clamp(x||0,-1,1));};
+const OPS={protoceratops:{vg:.34,vd:-.42,g:.18,rg:-.30,rd:.62},parasaurolophus:{vg:.42,vd:-.95,g:.55,rg:-.24,rd:.52}};
+/** glava −1…1 (dolje…gore), rep −1…1 (dolje…gore), korak −1…1 */
+export function namjesti(K,[g,r,k]){const o=OPS[K.v],v=g>0?g*o.vg:-g*o.vd;return K.poza({vrat:v,glava:g>0?-v*.35:-v*o.g,rep:r>0?r*o.rg:-r*o.rd,korak:k});}
+/** najniža točka dijela iznad poda, u metrima kostura */
+function niz(K,ks){let n=9;const v=new V3(),inv=K.G.matrixWorld.clone().invert();for(const k of ks){const m=K.K[k];if(!m)continue;const p=m.geometry.attributes.position,q=Math.max(1,p.count/260|0);for(let i=0;i<p.count;i+=q){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld).applyMatrix4(inv);if(v.y<n)n=v.y;}}return n;}
+/** studio preko cijelog zaslona, s uputom gore i mjestom za gumbe dolje */
+async function studijo(w,G,o,fn){await stilV;const p=w.prikaz,st=new Studio(p,{bg:'#1a4f58',bg2:'#0c2f38'}),ui=el('div','slag vel-s'),msg=el('p','iskop-p'),van=el('button','okrugli mala-x vel-van','×');msg.setAttribute('role','status');van.type='button';van.setAttribute('aria-label','Odustani');ui.append(msg,van);p.alt=st;w.zauzet=true;w.ui.classList.add('studio');st.postavi(G,o);st.azM=.5;p.resize();st.fit();w.studio=st;st.tick(0);w.ui.append(ui);
+  const off=G.position.clone(),v=new V3(),pr=q=>{v.copy(q).add(off).project(st.cam);return[(v.x*.5+.5)*p.canvas.clientWidth,(-v.y*.5+.5)*p.canvas.clientHeight];};let gotov=false;
+  try{return await Promise.race([fn({st,ui,msg,pr,off,kazi:t=>{msg.textContent=t;msg.classList.remove('puls');void msg.offsetWidth;msg.classList.add('puls');},get ziv(){return!gotov;}}),new Promise(r=>{van.onclick=()=>{zvuk.klik();r(null);};})]);}
+  finally{gotov=true;ui.remove();p.alt=null;w.studio=null;w.ui.classList.remove('studio');w.zauzet=false;w.unos.on=true;p.resize();}}
+/** slaže se srednja linija i desna strana; lijeva izlazi iz pisača */
+export async function sloziV(w,V){
+  const K=await kostur(V.vrsta),G=new THREE.Group();G.add(K.G);G.updateMatrixWorld(true);const ks=Object.keys(NA),D={},gm=new THREE.MeshBasicMaterial({color:'#7fd0d2',transparent:true,opacity:.13,depthWrite:false}),b=new THREE.Box3();
+  for(const k of ks){const m=K.K[k],g=new THREE.Mesh(m.geometry,gm.clone());g.position.copy(m.position);m.parent.add(g);b.setFromObject(m);D[k]={m,g,p0:m.position.clone(),c:b.getCenter(new V3()),s:b.getSize(new V3())};}
+  const sl=slikar(w.prikaz,110,92);for(const k of ks){const o=new THREE.Mesh(K.K[k].geometry,K.mat);D[k].im=sl.slikaj(o,{az:.3,el:.08}).toDataURL();}sl.kraj();for(const k of ks)K.K[k].visible=false;for(const u of UDOVI)if(K.K[u+'L'])K.K[u+'L'].visible=false;
+  const r=await studijo(w,G,{az:.12,el:.05,auto:false,fill:1.12},({st,ui,pr,kazi,msg})=>new Promise(res=>{
+    const red=el('div','slag-red');ui.append(red);kazi('Zdjelica je na stalku. Kreni od nje i dodaj kost po kost!');const ost=new Set(ks);let kv=0;const im={};
+    const ray=new THREE.Raycaster(),n2=new THREE.Vector2(),pl=new THREE.Plane(),poz=(x,y,c)=>{const W=w.prikaz.canvas.clientWidth,H=w.prikaz.canvas.clientHeight;n2.set(x/W*2-1,-(y/H*2-1));ray.setFromCamera(n2,st.cam);pl.setFromNormalAndCoplanarPoint(st.cam.getWorldDirection(new V3()),c.clone().add(G.position));return ray.ray.intersectPlane(pl,new V3())?.sub(G.position);};
+    const meta=(k,c)=>{const a=pr(c),q=pr(D[k].c),s=pr(D[k].c.clone().add(new V3(D[k].s.x/2,0,0))),t=Math.max(50,Math.min(105,Math.abs(s[0]-q[0])*.7));return Math.hypot(a[0]-q[0],a[1]-q[1])<t;};
+    const stavi=(k,od)=>{const q=D[k];q.m.visible=true;q.g.visible=false;if(od){const a=od.clone();w.kroz(.25,f=>q.m.position.lerpVectors(a,q.p0,f*(2-f)));}else q.m.position.copy(q.p0);ost.delete(k);im[k]?.remove();zvuk.snap();kazi(KAZI[k]||`${ime(k)[0]}: na mjestu!`);if(!ost.size)setTimeout(ispis,900);};
+    const nema=k=>{const n=NA[k];return n!=='zdjelica'&&ost.has(n)?n:null;},pulsiraj=k=>w.kroz(2.4,q=>{if(ost.has(k))D[k].g.material.opacity=.13+(q<1?.5*Math.abs(Math.sin(q*9)):0);});
+    for(const k of izmijesaj(ks)){const q=D[k],bt=el('button','kost');bt.type='button';bt.dataset.k=k;const i=el('img');i.src=q.im;i.alt='';bt.append(i,el('span','',ime(k)[0]));red.append(bt);im[k]=bt;
+      bt.addEventListener('pointerdown',e=>{const x0=e.clientX,y0=e.clientY;let on=false,c=null;const mv=ev=>{if(ev.pointerId!==e.pointerId)return;if(!on&&(y0-ev.clientY>12||(ev.pointerType==='mouse'&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>6))){on=true;bt.classList.add('drzim');q.m.visible=true;red.style.overflowX='hidden';}if(!on)return;ev.preventDefault();const R=w.prikaz.canvas.getBoundingClientRect();c=poz(ev.clientX-R.left,ev.clientY-R.top-(ev.pointerType==='touch'?52:0),q.c);if(c)q.m.position.copy(q.p0).add(c).sub(q.c);},up=ev=>{if(ev.pointerId!==e.pointerId)return;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);red.style.overflowX='';bt.classList.remove('drzim');if(!on||!c)return;if(!ost.has(k))return;const n=nema(k);if(meta(k,c)&&!n){stavi(k,q.m.position);return;}q.m.visible=false;zvuk.netocno();if(meta(k,c)&&n){kazi(`Nema se za što uhvatiti! Prvo ide: ${ime(n)[0].toLowerCase()}.`);im[n]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});return;}if(++kv%3===0){kazi(`Pogledaj gdje svijetli: ${ime(k)[0].toLowerCase()}.`);pulsiraj(k);}else kazi('Ne pristaje ovdje. Usporedi oblik sa sjenom.');};addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);});
+      bt.onclick=ev=>{if(ev.detail!==0)return;const n=nema(k);if(n)kazi(`Prvo ide: ${ime(n)[0].toLowerCase()}.`);else stavi(k);};}
+    st.uz(red,{gore:64});
+    /* ------ lijeva strana: desnu zrcalimo i ispišemo ------ */
+    let isp=false;async function ispis(){if(isp)return;isp=true;red.remove();st.azM=null;st.az0=st.az;const g=el('div','vel-g'),bt=el('button','gumb glavni','Ispiši lijevu stranu');bt.type='button';g.append(bt);ui.append(g);st.uz(g,{gore:64});kazi('Lijeva strana nije nađena. Zrcalimo desnu i ispišemo je na 3D pisaču!');w._slag={dalje:()=>bt.click()};await new Promise(r=>{bt.onclick=()=>{zvuk.klik();r();};});w._slag=null;g.remove();st.ploca=null;st.auto=true;st.fit();st.auto=false;
+      const mt=ispisMat(V.vrsta),r3=w.prikaz.r,bilo=r3.localClippingEnabled,pn=new THREE.Plane(new V3(0,-1,0),0);r3.localClippingEnabled=true;mt.clippingPlanes=[pn];const B=new THREE.Box3().setFromObject(G),s=B.getSize(new V3()),cr=new THREE.Mesh(new THREE.BoxGeometry(s.x*.66,.012*s.y,.02*s.y),new THREE.MeshBasicMaterial({color:'#ff8a3c'}));G.add(cr);for(const u of UDOVI){const m=K.K[u+'L'];if(m){m.material=mt;m.visible=true;}}const a0=st.az;zvuk.ton(180,0,2.6,.05,'sawtooth',420);await w.kroz(3,f=>{const y=lerp(B.min.y,B.min.y+s.y*.8,f);pn.constant=y;cr.position.set((B.min.x+B.max.x)/2-G.position.x,y-G.position.y,-.1*s.y);st.az=a0+(Math.PI-.6)*f*f*(3-2*f);if(Math.random()<.10)zvuk.ton(300+Math.random()*300,0,.05,.03,'square');});G.remove(cr);mt.clippingPlanes=null;mt.needsUpdate=true;r3.localClippingEnabled=bilo;
+      zvuk.nalaz();kazi('Siva je kopija, svijetla je prava kost. Tako posjetitelj uvijek zna što je što!');st.auto=true;await w.cekaj(4.2);res({K,G});}
+    msg.onclick=null;w._slag={K,D,ost,stavi:k=>stavi(k),sve(){for(const k of[...ost])stavi(k);},pr:k=>pr(D[k].c),nema};}));w._slag=null;return r;}
+const OPIS=(g,r,k)=>{const h=Math.abs(k)>.55,a=g>.45,d=g<-.45;return h?(a?'Korača i gleda u daljinu':d?'Korača i njuši tlo':'Korača'):a?'Stoji i osluškuje':d?'Pase':r>.5?'Stoji, rep visoko':'Mirno stoji';};
+/** poza: povuci glavu, rep i stopalo; u muzej ide samo ono što je životinja zaista mogla */
+export async function pozaV(w,V,pocetna){
+  const K=await kostur(V.vrsta),G=new THREE.Group(),mt=ispisMat(V.vrsta);for(const u of UDOVI)if(K.K[u+'L'])K.K[u+'L'].material=mt;G.add(K.G);const P=pocetna?izPoze(pocetna):[0,-.95,0];namjesti(K,[0,0,0]);
+  const r=await studijo(w,G,{az:.16,el:.05,auto:false,fill:1.3},({st,ui,kazi,pr,off})=>new Promise(res=>{
+    st.azM=1.2;const pod=new THREE.Mesh(new THREE.BoxGeometry(st.size.x*1.25,.03*st.size.y,st.size.z*1.9),new THREE.MeshStandardMaterial({color:'#123f49',roughness:.5}));pod.receiveShadow=true;pod.position.set(-off.x,-st.size.y/2-off.y-.016*st.size.y,-off.z);G.add(pod);
+    const g=el('div','vel-g'),op=el('b','vel-op'),bt=el('button','gumb glavni','Ova poza!');bt.type='button';g.append(op,bt);ui.append(g);st.uz(g,{gore:70});
+    kazi(pocetna?'Povuci glavu, rep ili stopalo.':'Ovako su ih slagali prije sto godina. Nešto ne valja! Povuci glavu, rep i stopalo.');
+    const H=[['glava',0,1],['rep',1,1],['korak',2,0]].map(([n,i,os])=>{const h=el('button','vel-d'+(os?' gd':' ld'));h.type='button';h.setAttribute('aria-label',{glava:'Glava',rep:'Rep',korak:'Korak'}[n]);h.innerHTML=os?'<svg viewBox="0 0 24 24"><path d="M12 3l6 7H6zM12 21l6-7H6z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 12l7-6v12zM21 12l-7-6v12z"/></svg>';ui.append(h);let id=null,s=0,v0=0;h.onpointerdown=e=>{id=e.pointerId;h.setPointerCapture(id);s=os?e.clientY:e.clientX;v0=P[i];zvuk.klik();h.classList.add('drzim');};h.onpointermove=e=>{if(e.pointerId!==id)return;const d=(os?s-e.clientY:e.clientX-s)/(os?120:110);P[i]=clamp(v0+d,-1,1);crtaj();};h.onpointerup=h.onpointercancel=()=>{id=null;h.classList.remove('drzim');};h.onkeydown=e=>{const d={ArrowUp:.15,ArrowRight:.15,ArrowDown:-.15,ArrowLeft:-.15}[e.key];if(d){e.preventDefault();P[i]=clamp(P[i]+d,-1,1);crtaj();}};return{n,h};});
+    const v=new V3(),vis=K.z.kuk[1];namjesti(K,[0,0,0]);G.updateMatrixWorld(true);let rep=0,gl=0;const mj=()=>{G.updateMatrixWorld(true);const d=niz(K,['stopaloD','stopaloL','sakaD','sakaL']);rep=(niz(K,['rep1','rep2'])-d)/vis;gl=(niz(K,['glava','celjust'])-d)/vis;};
+    const crtaj=()=>{namjesti(K,P);mj();op.textContent=OPIS(...P);const lr=rep<.16,lg=gl<.01;H[1].h.classList.toggle('lose',lr);H[0].h.classList.toggle('lose',lg);op.classList.toggle('lose',lr||lg);if(lr)op.textContent='Rep se vuče po podu';else if(lg)op.textContent='Kljun je u podu';};
+    const mjesta=()=>{for(const{n,h}of H){const m=n==='glava'?K.K.glava:n==='rep'?K.K.rep2:K.K.stopaloD;v.copy(n==='rep'?vrhRepa:sredina(m)).applyMatrix4(m.matrixWorld).sub(G.position);const[x,y]=pr(v);h.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;}};const sredina=m=>{const g=m.geometry;if(!g.boundingBox)g.computeBoundingBox();return g.boundingBox.getCenter(new V3());},g2=K.K.rep2.geometry;if(!g2.boundingBox)g2.computeBoundingBox();const vrhRepa=new V3(lerp(g2.boundingBox.min.x,g2.boundingBox.max.x,.25),(g2.boundingBox.min.y+g2.boundingBox.max.y)/2,0);
+    let on=true;(function k(){if(!on||!ui.isConnected)return;mjesta();requestAnimationFrame(k);})();crtaj();
+    bt.onclick=()=>{if(rep<.16){zvuk.netocno();kazi('Među tisućama tragova dinosaura traga repa gotovo nema. Podigni rep!');return;}if(gl<.01){zvuk.netocno();kazi('Kljun je prošao kroz pod. Podigni glavu!');return;}on=false;zvuk.nalaz();res(P.map(x=>+x.toFixed(2)).join(','));};
+    w._poza={P,crtaj,ok:()=>bt.click(),get rep(){return rep;},get gl(){return gl;},H};}));w._poza=null;return r;}
+export const opisPoze=s=>OPIS(...izPoze(s));

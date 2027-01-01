@@ -1,0 +1,8 @@
+// Mali živi kostur: nagrada za kostur složen u dvorani. Hoda na istim zglobovima kao i izložak.
+import {THREE,clamp,skinMat} from './jezgra.js';
+import {kostur} from './vel-kostur.js';
+const KOJI={kosko:['protoceratops',.52,.62],kospar:['parasaurolophus',.125,1.5]};
+export async function kosturko(id,teren){const[v,s,dk]=KOJI[id],m=skinMat({scale:2,bump:.05,cell:0});m.color.set(id==='kosko'?'#fff0d2':'#ffe6c4').multiplyScalar(id==='kosko'?1.15:2.1);const K=await kostur(v,{mat:m,mini:true}),obj=new THREE.Group();K.G.scale.setScalar(s);obj.add(K.G);
+  /* dvije iskre u očnim dupljama */const gl=K.K.glava.geometry;gl.computeBoundingBox();const b=gl.boundingBox,h=b.max.y-b.min.y,oc=new THREE.MeshBasicMaterial({color:'#7dfcff'}),og=new THREE.SphereGeometry(h*.055,10,8);for(const q of[1,-1]){const o=new THREE.Mesh(og,oc);o.position.set(b.min.x+(b.max.x-b.min.x)*(id==='kosko'?.62:.74),b.min.y+h*(id==='kosko'?.45:.34),q*b.max.z*(id==='kosko'?.42:.55));o.userData.own=true;K.K.glava.add(o);}
+  const z={obj,pos:obj.position,yaw:0,v:0,t:0,f:0,tik:3,tick(dt){z.t+=dt;const b=clamp(z.v/2.2,0,1);z.f+=dt*clamp(z.v/(dk*s),0,16);const n=k=>{const a=z.f+k*Math.PI;return[Math.cos(a)*b*.95,Math.max(0,-Math.sin(a))*b*.42];};if((z.tik-=dt)<-.5)z.tik=5+Math.random()*6;const zub=z.tik<0?Math.abs(Math.sin(z.t*26))*.22:0;
+    K.poza({noge:[n(0),n(1),n(1.1),n(.1)],vrat:.05*Math.sin(z.t*1.7)+.04*Math.sin(z.f*2)*b,glava:.05*Math.sin(z.t*1.1+1),celjust:-zub,rep:-.05+.05*Math.sin(z.f*2)*b,repS:.28*Math.sin(z.t*(1.6+2*b)),strana:b<.1?.5*Math.sin(z.t*.6):0});K.G.position.y=Math.abs(Math.sin(z.f))*b*.03;obj.rotation.y=z.yaw;}};z.tick(0);return z;}
