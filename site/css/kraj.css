@@ -148,3 +148,14 @@ body>.nova-k{position:fixed;z-index:60;background:#06262ef2}
 @media(prefers-reduced-motion:reduce){.zr-vr,.zr-p::before{animation:none}}
 .radi .hud-gore,.radi .obavijesti,.radi .cilj{visibility:hidden}
 .bilj-n.spr{background:#fff0dc;border-left:5px solid #ff6a2b;border-radius:12px;padding:10px 14px;font-weight:700}
+/* ---- živi svijet: svjetiljka, oluja ---- */
+.akcije .gumb-lampa{order:-1}.gumb-lampa[data-n="uv"]{background:#5b32d6;color:#fff;box-shadow:0 0 0 4px #5b32d655,0 4px 16px #06262e66}.gumb-lampa[data-n="mrak"]{background:#173c46;color:#cfe0e2}.gumb-lampa[hidden]{display:none}
+.gumb-lampa.puls{animation:lampa-p 1s ease-in-out infinite}@keyframes lampa-p{50%{transform:scale(1.14);box-shadow:0 0 0 12px #ffe9b055,0 4px 16px #06262e66}}
+.vrij-b{position:absolute;left:calc(50% + var(--sx));transform:translateX(-50%);top:calc(var(--vrh) + 116px);width:min(390px,calc(var(--sw) - 32px));background:#0f3a46f2;color:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;pointer-events:auto;z-index:6}.vrij-b[hidden]{display:none}.vrij-b b{font-size:19px;line-height:1.25}.vrij-b .gumb{min-height:56px;min-width:190px;font-size:20px}.vrij-b .gumb.puls{animation:lampa-p .6s ease-in-out infinite}
+.vrij-s{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:36px}.vrij-1{width:32px;height:36px;border-radius:9px;background:#ffd166;color:#132b31;font-weight:800;font-size:18px;display:grid;place-items:center;animation:vrij-u .25s ease-out}.vrij-k{display:flex;gap:4px;align-items:center;position:relative;padding:6px 6px 24px;border-radius:12px;background:#ffffff22}.vrij-k i{position:absolute;left:0;right:0;bottom:3px;font-style:normal;font-weight:800;font-size:15px}@keyframes vrij-u{from{transform:scale(.3)}}
+.vrij-b.sklon{pointer-events:none;background:#8c2f16f2}.vrij-b.sklon.dobro{background:#1c6b47f2}.vrij-b .traka{width:100%;height:10px;border-radius:6px;background:#ffffff33;overflow:hidden}.vrij-b .traka i{display:block;height:100%;background:#fff;border-radius:6px}
+.grom-v{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 #fff0;animation:grom .9s ease-out}@keyframes grom{15%{box-shadow:inset 0 0 90px 18px #e6f0ffcc}100%{box-shadow:inset 0 0 20px 0 #e6f0ff00}}
+.studio .vrij-b,.foto .vrij-b,.zauzet .vrij-b.sklon,.studio .gumb-lampa{display:none}
+@media(min-height:481px){.hud:has(.vrij-b:not([hidden])) .obavijesti{top:calc(var(--vrh) + 300px)}}
+@media(max-height:480px){.vrij-b{top:calc(var(--vrh) + 54px);padding:8px 14px;gap:6px}.vrij-b .gumb{min-height:46px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.gumb-lampa.puls,.grom-v{animation:none}}
