@@ -1,4 +1,4 @@
-"""Fosili novih krajeva: python kosti_krajeva.py [gobi|alberta|morrison]  ->  ../site/models/sitno-<kraj>.glb
+"""Fosili novih krajeva: python kosti_krajeva.py [gobi|alberta|morrison|kemkem]  ->  ../site/models/sitno-<kraj>.glb
 Mjere: najdulja strana oko 1; u igri svaki predmet dobiva stvarnu veličinu."""
 from skeleton import *
 def col(a,b,c,f=3.,s=1): return lambda cl: mix(mix(np.tile(hexc(a),(len(cl.v),1)),hexc(b),smooth(-.25,.6,fbm(cl.v*f,4,s))),hexc(c),smooth(.25,.85,fbm(cl.v*f*2.3,3,s+4))*.55)
@@ -105,8 +105,53 @@ def morrison_mali():
     Z=Clay(); Z.tube([(0,-.50,0,.062,.066,.066),(0,-.20,0,.072,.078,.078),(.0,.12,0,.075,.082,.082),(.012,.34,0,.066,.072,.072),(.03,.47,0,.040,.044,.044),(.04,.50,0,.014,.016,.016)],k=.02,up=(1,0,0),seg=26); Z.ball((.12,.47,0),(.08,.10,.10),k=.02,cut=True)
     def zd(cl): v=cl.v; return mix(col("#8a7a66","#5b4b3c","#b3a288")(cl),mix(np.tile(hexc("#4b3222"),(len(v),1)),hexc("#7a5638"),smooth(-.2,.6,fbm(v*[9,3,9],3,2))),smooth(-.02,.08,v[:,1]))
     return [fin("gastrolit",G,.0105,2600,("#7d5a4a","#4d3a38","#a98a72"),.18),fin("list_ginka",L,.0072,15000,li,.8,lambda p,n:.004*fbm(p*13,3,3)),fin("zub_diplodocus",Z,.0085,2600,zd,.35)]
+SAND=("#b98a62","#7d4f38","#e0bf92")
+def kemkem():
+    """rijeka Kem Kem: zubi i kosti boje crvenog pješčenjaka"""
+    up=(1,0,0)
+    def caklina(y0,a="#5a3320",b="#2c1a14",f=(10,2,10)): return lambda cl: mix(mix(np.tile(hexc(a),(len(cl.v),1)),hexc(b),smooth(-.3,.6,fbm(cl.v*list(f),3,3))),col("#c39a6c","#8a5f40","#e4c79c",f=5.)(cl),smooth(y0-.03,y0+.05,cl.v[:,1]))
+    # zub spinosaura: stožast i ravan kao u krokodila, s uzdužnim žljebovima, bez nazubljenog ruba
+    Z=Clay(); Z.tube([(-.02,.50,0,.135,.15,.15),(-.02,.30,0,.150,.165,.165),(-.01,.08,0,.138,.150,.150),(.01,-.16,0,.100,.108,.108),(.045,-.38,0,.050,.053,.053),(.07,-.50,0,.006,.007,.007)],k=.02,up=up,seg=40); Z.ball((-.02,.60,0),(.09,.13,.09),k=.03,cut=True)
+    z=fin("zub_spinosaurus",Z,.0078,6500,caklina(.14,"#7a4526","#3b2116"),.22,lambda p,n:-.0075*np.clip(np.sin(np.arctan2(p[:,2],p[:,0]-.045*smooth(.1,-.5,p[:,1]))*15),0,1)*smooth(.14,.08,p[:,1])*smooth(-.50,-.30,p[:,1])+.003*fbm(p*[18,5,18],2,4)*(p[:,1]>.12))
+    # zub karharodontosaura: plosnat kao list, nazubljen, naborana caklina uz rub
+    K=Clay(); K.tube([(0,.50,0,.085,.22,.22),(0,.28,0,.098,.235,.245),(-.005,.04,0,.080,.225,.235),(-.03,-.20,0,.052,.150,.165),(-.08,-.40,0,.026,.062,.075),(-.115,-.50,0,.005,.008,.008)],k=.02,up=up,seg=44,n=1.75); K.ball((0,.60,0),(.15,.13,.06),k=.03,cut=True)
+    c0=lambda y:np.interp(y,[-.50,-.40,-.20,.04,.28],[-.115,-.08,-.03,-.005,0]); hw=lambda y:np.interp(y,[-.50,-.40,-.20,.04,.28],[.008,.068,.157,.230,.240])
+    rub=lambda p:np.abs(p[:,0]-c0(p[:,1]))/np.maximum(hw(p[:,1]),.01)
+    k=fin("zub_karharodontosaurus",K,.0070,9500,caklina(.10,"#4a3226","#241815",(6,6,6)),.24,lambda p,n:(.012*np.sign(np.sin(p[:,1]*135))*smooth(.90,.97,rub(p))*smooth(.10,.06,p[:,1])+.0050*np.sin(p[:,1]*52+np.abs(p[:,0]-c0(p[:,1]))*34)*smooth(.55,.80,rub(p))*smooth(.97,.90,rub(p))*smooth(.10,.05,p[:,1])))
+    # zubac s njuške ribe Onchopristis: široka brazdasta osnova, sjajna krunica i kuka na kraju
+    O=Clay(); O.tube([(-.50,0,0,.115,.17,.17),(-.36,.0,0,.100,.145,.145),(-.20,.005,0,.066,.105,.105)],k=.03,n=2.4,part="baza"); O.tube([(-.26,.005,0,.056,.090,.085),(.0,.035,0,.045,.075,.065),(.26,.045,0,.034,.055,.050),(.44,.010,0,.018,.028,.028),(.50,-.012,0,.004,.006,.006)],k=.03); O.tube([(.28,.01,0,.026,.045,.040),(.21,-.08,0,.020,.030,.030),(.12,-.135,0,.005,.007,.007)],k=.035); O.ball((-.58,0,0),(.13,.13,.07),k=.03,cut=True)
+    o=fin("zubac_onchopristis",O,.0072,5200,lambda cl: mix(mix(np.tile(hexc("#a8622f"),(len(cl.v),1)),hexc("#5b2f1a"),smooth(-.3,.6,fbm(cl.v*[4,9,9],3,2))),col("#d0aa7c","#93694a","#ecd6ae",f=5.)(cl),smooth(-.20,-.28,cl.v[:,0])),.26,lambda p,n:-.010*np.clip(np.sin(p[:,1]*70),0,1)*smooth(-.24,-.32,p[:,0]))
+    # repni kralježak s visokim trnom i kosti ispod: iz takvih je bio rep kao veslo
+    V=Clay(); V.tube([(-.115,-.16,0,.072,.072,.072),(-.06,-.16,0,.058,.060,.060),(0,-.155,0,.050,.052,.052),(.06,-.16,0,.058,.060,.060),(.115,-.16,0,.072,.072,.072)],k=.012,n=2.3,seg=26); V.ball((.185,-.16,0),(.085,.10,.10),k=.012,cut=True); V.ball((-.185,-.16,0),(.085,.10,.10),k=.012,cut=True)
+    V.tube([(0,-.12,0,.040,.055,.060),(-.012,-.05,0,.026,.036,.044),(-.040,.16,0,.016,.024,.026),(-.085,.40,0,.015,.026,.026),(-.108,.50,0,.012,.028,.024)],k=.025,up=up,seg=40); V.tube([(.03,-.075,.018,.014,.016,.016),(.12,-.045,.026,.010,.014,.014)],k=.02,mirror=True); V.tube([(-.04,-.06,.014,.012,.014,.014),(-.12,-.04,.018,.008,.012,.012)],k=.02,mirror=True); V.tube([(0,-.15,.05,.014,.030,.030),(-.02,-.14,.13,.010,.024,.022)],k=.025,up=up,mirror=True)
+    V.tube([(-.105,-.225,.026,.012,.016,.016),(-.125,-.30,.014,.011,.016,.016),(-.165,-.42,0,.012,.018,.018),(-.195,-.50,0,.009,.016,.014)],k=.02,up=up,mirror=True)
+    v=fin("kraljezak_spinosaurus",V,.0062,9500,SAND,.7,lambda p,n:.0022*fbm(p*[26,8,26],3,3))
+    # bedrena kost prerezana popola: na prerezu se vidi da je gotovo puna
+    B=Clay(); B.tube([(-.50,.02,0,.155,.125,.125),(-.38,.01,0,.135,.110,.110),(-.16,.0,0,.090,.085,.085),(.10,.0,0,.080,.078,.078),(.34,.005,0,.092,.088,.088),(.52,.01,0,.100,.096,.096)],k=.04,seg=40); B.tube([(-.44,.05,.08,.07,.07,.07),(-.48,.07,.20,.07,.075,.075)],k=.05); B.tube([(-.16,-.06,-.01,.05,.03,.05),(-.02,-.085,-.01,.02,.02,.02)],k=.05); B.ball((.60,.01,0),(.12,.20,.20),k=.004,cut=True)
+    def pc(cl):
+        v=cl.v; c=col(*SAND)(cl); r=np.hypot((v[:,1]-.01)/.092,v[:,2]/.096); m=smooth(.468,.474,v[:,0])*(cl.n[:,0]>.6); q=mix(np.tile(hexc("#7a4b34"),(len(v),1)),hexc("#e2bd90"),smooth(.0,.5,fbm(v*[3,60,60],3,5)+.25)); q=mix(q,hexc("#3a2018"),smooth(.22,.12,r)); q=mix(q,hexc("#9d6a48"),.5*(np.sin(r*46)>.6)); return mix(c,q,m)
+    b=fin("bedrena_spinosaurus",B,.0078,8000,pc,.6,lambda p,n:.003*fbm(p*[6,24,24],3,3)*(p[:,0]<.46))
+    return [z,k,o,v,b]
+def kemkem_mali():
+    up=(1,0,0)
+    # zub pterosaura: dug, tanak i svinut
+    P=Clay(); P.tube([(-.10,.50,0,.052,.060,.060),(-.045,.28,0,.056,.066,.066),(.0,.02,0,.047,.054,.054),(.0,-.24,0,.032,.036,.036),(-.055,-.43,0,.015,.017,.017),(-.095,-.50,0,.003,.004,.004)],k=.02,up=up,seg=40); P.ball((-.12,.56,0),(.035,.10,.035),k=.02,cut=True)
+    pz=fin("zub_pterosaura",P,.0070,3200,lambda cl: mix(mix(np.tile(hexc("#6b3f26"),(len(cl.v),1)),hexc("#2e1b14"),smooth(-.2,.7,fbm(cl.v*[12,2,12],3,3))),hexc("#b98f66"),smooth(.18,.26,cl.v[:,1])),.2)
+    # koštana ploča krokodila: četvrtasta, s jamicama i grebenom
+    K=Clay(); K.tube([(-.48,-.03,0,.34,.075,.06),(-.2,.0,0,.39,.085,.065),(.15,.0,0,.39,.085,.065),(.48,-.03,0,.33,.07,.06)],k=.03,n=3.6); K.tube([(-.42,.05,0,.03,.03,.03),(-.05,.12,0,.040,.055,.05),(.34,.07,0,.03,.03,.03)],k=.06)
+    rs=np.random.RandomState(5)
+    for i in range(-4,5):
+        for j in range(-3,4):
+            x,z=(i+.5*(j%2))*.108+rs.uniform(-.012,.012),j*.105+rs.uniform(-.012,.012)
+            if abs(x)>.44 or abs(j)<1: continue
+            r=rs.uniform(.030,.041); K.ball((x,np.interp(x,[-.48,-.2,.15,.48],[.045,.085,.085,.04])*(1-.55*(abs(z)/.39)**3.4)+.012,z),(r,.040,r),k=.012,cut=True)
+    kz=fin("ploca_krokodila",K,.0080,11000,SAND,.7,lambda p,n:.004*fbm(p*16,3,3))
+    # trag moruzgve: čep pijeska u obliku stošca, ispunio je udubinu u kojoj je sjedila
+    M=Clay(); M.tube([(0,.34,0,.40,.40,.40),(0,.27,0,.42,.42,.42),(0,.05,0,.335,.335,.335),(0,-.20,0,.215,.215,.215),(0,-.38,0,.105,.105,.105),(0,-.46,0,.03,.03,.03)],k=.03,up=up,seg=40); M.ball((0,.47,0),(.28,.15,.28),k=.05,cut=True)
+    mz=fin("trag_moruzgve",M,.0095,6500,("#b4623f","#7d3b28","#dba070"),.85,lambda p,n:.011*np.sin(p[:,1]*46+2*fbm(p*3,2,2))*(np.abs(n[:,1])<.8)+.006*fbm(p*12,3,3))
+    return [pz,kz,mz]
 if __name__=="__main__":
-    for e in sys.argv[1:] or ("gobi","alberta","morrison"):
+    for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem"):
         M=globals()[e]()+globals()[e+'_mali'](); x=0
         for m in M: m["at"]=[round(x,3),0,0]; x+=1.4
         ao(M,24)

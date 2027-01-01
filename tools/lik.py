@@ -1,4 +1,4 @@
-"""Portreti javljača (geolozi i čuvari na terenu), istim alatom kao Iskra. python lik.py <izlaz.png> <bolor|tom|elena> [velicina] [uzoraka]"""
+"""Portreti javljača (geolozi i čuvari na terenu), istim alatom kao Iskra. python lik.py <izlaz.png> <bolor|tom|elena|idir> [velicina] [uzoraka]"""
 import sys,re,os
 OUT_,KO=sys.argv[1],sys.argv[2]; sys.argv=["iskra.py",OUT_,"smijeh"]+sys.argv[3:]
 T=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"iskra.py")).read()
@@ -30,6 +30,22 @@ elif KO=="elena":   # paleontologinja iz Utaha: kovrče i crvena marama u kosi
     z("traka").tube([(-.024+.106*np.cos(t),1.690+.020*np.cos(t),.112*np.sin(t),.010,.016,.010) for t in np.linspace(0,2*np.pi,25)],k=.004)
     for t in np.linspace(0,2*np.pi,17): z("nausnica").ball((.008+.012*np.cos(t),1.508+.012*np.sin(t),.092),(.0028,.0028,.0028),k=.0015,mirror=True)
     BO_=dict(koza="#b87a52",usne="#a5493f",kapci="#96603f",obrve="#24150f",kosa="#35201a",traka="#d8412c",jakna="#4a78a6",ovratnik="#3f6a95",majica="#f3ead8",marama="#f0b13a",nausnica="#e6b84a",dzep="#5584b2"); POZ=("#ffe0a6","#ef9a55","#a8432b")
+elif KO=="idir":   # geolog iz Maroka: kratke tamne kovrče, uredna brada i modra marama
+    h=z("kosa"); h.tube([(-.040,1.560,0,.084,.050,.078),(-.034,1.612,0,.095,.072,.091),(-.026,1.662,0,.091,.076,.087),(-.020,1.694,0,.064,.054,.064)],k=.03,up=up); h.tube([(.16,1.45,0,.12,.10,.10),(.158,1.60,0,.115,.079,.079)],k=.02,up=up,n=2.4,cut=True); h.ball((.004,1.562,.094),(.020,.032,.022),k=.008,cut=True,mirror=True)
+    h.tube([(-.02,1.722,0,.066,.016,.060),(.030,1.712,0,.056,.016,.014),(.060,1.694,0,.046,.012,.012)],k=.02)
+    for i in range(440):
+        f=i*2.399963; y=1-1.30*(i+.5)/440; r=np.sqrt(max(0,1-y*y)); x,zz=r*np.cos(f),r*np.sin(f); p=np.array([-.022+x*.106,1.634+y*.102,zz*.101])
+        if p[0]>.030 and p[1]<1.684-.25*max(0,abs(p[2])-.05) and abs(p[2])<.084: continue
+        if p[0]>.054 and p[1]<1.686: continue
+        if abs(p[2])>.080 and p[1]<1.60 and p[0]>-.02: continue
+        s=.0090+R.random()*.0045; z("kosa").ball(tuple(p),(s,s*.9,s),k=.004)
+    b_=z("brada")
+    for q in (1,-1): b_.tube([(.020,1.560,.0872*q,.010,.006,.006),(.024,1.530,.0838*q,.016,.010,.010),(.040,1.500,.0688*q,.019,.014,.014),(.066,1.480,.0390*q,.019,.014,.014),(.078,1.474,0,.019,.016,.016)],k=.018)
+    for i in range(300):
+        t=-1+2*R.random(); g_=R.random(); a=abs(t); C_=cr([(.092,1.483,0),(.080,1.487,.039),(.050,1.504,.072),(.027,1.532,.090),(.021,1.568,.092)],41)[int(a*40)]
+        w=(.014 if a<.75 else .008); b_.ball((C_[0]+(R.random()-.5)*.008,C_[1]-w*.5+(g_-.5)*2*w,C_[2]*(1 if t>0 else -1)),(.0062,.0078,.0062),k=.004)
+    for q in (1,-1): b_.tube([(.1050,1.5285,.002*q,.005,.0042,.0042),(.1002,1.5265,.022*q,.005,.0046,.0046),(.0862,1.5165,.043*q,.005,.0042,.0042),(.0762,1.5000,.049*q,.006,.005,.005)],k=.005)
+    BO_=dict(koza="#b57d53",usne="#a2564a",kapci="#936340",obrve="#1d1512",kosa="#211814",brada="#2a1f1a",jakna="#c2a06c",ovratnik="#a98852",majica="#f2ead9",marama="#2450a0",dzep="#b2905b"); POZ=("#ffdca8","#e88a4c","#9c3d22")
 else:   # Bolor: geologinja iz Ulan Batora, ravna crna kosa u debeloj pletenici
     h=z("kosa"); h.tube([(-.036,1.545,0,.086,.05,.078),(-.030,1.605,0,.097,.074,.092),(-.024,1.665,0,.092,.078,.089),(-.020,1.700,0,.064,.056,.064)],k=.03,up=up); h.tube([(.16,1.45,0,.12,.10,.10),(.158,1.60,0,.115,.079,.079)],k=.02,up=up,n=2.4,cut=True); h.ball((.004,1.562,.094),(.020,.032,.022),k=.008,cut=True,mirror=True)
     for q in (1,-1):
@@ -42,10 +58,10 @@ else:   # Bolor: geologinja iz Ulan Batora, ravna crna kosa u debeloj pletenici
     for q in (1,-1): z("nausnica").ball((.010,1.514,.0935*q),(.0050,.0060,.0040),k=.0015); z("koralj").ball((.012,1.502,.0940*q),(.0058,.0066,.0050),k=.0015)
     BO_=dict(koza="#d6a072",usne="#b8584c",kapci="#bb8357",obrve="#1b1311",kosa="#17110f",jakna="#1e6a8f",ovratnik="#e3b04a",majica="#efe6d2",marama="#d8492f",nausnica="#e6b84a",koralj="#d8412c",dzep="#1a5c7d"); POZ=("#ffe2ae","#eeb067","#c0673a")
 exec(dio('z("jakna").tube',"for t in range(26)")); exec(dio('# džepovi',"M=[]")); BO.update(BO_)
-if KO=="tom": P.pop("trep",0)
+if KO in("tom","idir"): P.pop("trep",0)
 for n in P: RES.setdefault(n,dict(brada=(.0022,36000),kapa=(.003,16000)).get(n,(.0012,9000)))
-G=dio("M=[]","# ---- Cycles").replace('.30*smooth(.40,.62',('.18' if KO=="tom" else '0')+'*smooth(.40,.62').replace('n in("kosa","bijeli")','n in("kosa","bijeli","brada")')
-if KO!="tom": G=G.replace('"#c9674f"),.42','"#c0573f"),.26')
+G=dio("M=[]","# ---- Cycles").replace('.30*smooth(.40,.62',('.18' if KO in("tom","idir") else '0')+'*smooth(.40,.62').replace('n in("kosa","bijeli")','n in("kosa","bijeli","brada")')
+if KO not in("tom","idir"): G=G.replace('"#c9674f"),.42','"#c0573f"),.26')
 exec(G)
 exec(dio("# ---- Cycles","# velike naočale")); J=dio("def svj(",None)
 for a,b in zip(("#ffd98a","#f0a03c","#b4551f"),POZ): J=J.replace(a,b)

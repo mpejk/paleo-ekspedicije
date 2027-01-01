@@ -49,7 +49,15 @@ export const KARTICE={
  suplja:['Šuplji kralješci','Zračne komore čine dugi vrat lakim.','kost'],
  olovke:['Zubi kao olovke','Stoje samo sprijeda i čupaju lišće.','kost'],
  ploce:['Ploče na leđima','Dva reda visokih ploča. Vjerojatno su služile za pokazivanje.','kost'],
- paprat:['Nigdje trave','U juri su rasle paprati, cikasi i četinjače.','zivot']};
+ paprat:['Nigdje trave','U juri su rasle paprati, cikasi i četinjače.','zivot'],
+ /* Kem Kem */
+ stozac:['Zub kao čunj','Okrugao je i gladak. Probode ribu, a ne reže meso.','kost'],
+ crvena:['Crveni riječni pijesak','Golema rijeka nosila ga je prije 95 milijuna godina.','zemlja'],
+ veslo:['Rep visok kao veslo','Dugi trnovi drže širok i plosnat rep.','kost'],
+ plutaca:['Tijelo koje izranja','Model pun zraka iskoči čim ga pustiš.','zivot'],
+ puna:['Gotovo puna kost','Takvu imaju pingvin i vodenkonj. Teška je kao uteg.','kost'],
+ ljepilo:['Ljepilo svijetli','Ljubičasta svjetlost pokaže gdje je fosil sastavljen.','trag'],
+ adresa:['Kamen je adresa','Mrvice stijene na kosti govore odakle je.','zemlja']};
 export const OTKRICA=[
  {id:'nisan',p:'Što sve možeš saznati iz jedne kosti ili jednog traga?',d:['opseg','pila','korak'],z:'Opseg daje težinu, zub jelovnik, a korak brzinu. Mjerenje je supermoć!',m:['Mirna ruka','Praćka ti pokazuje dvostruko dulju putanju.','pracka']},
  {id:'oko',p:'Kako u hrpi kamenja prepoznati kost?',d:['spuzva','nizbrdo','jezik'],z:'Pratiš komadiće uzbrdo, tražiš rupice, a na kraju pomaže i jezik.',m:['Oštro oko','Skriveni nalazi zablistaju već izdaleka.','oko']},
@@ -62,7 +70,9 @@ export const OTKRICA=[
  {id:'oklop',p:'Kako se Euoplocephalus branio?',d:['batina','kapak','oklop'],z:'Oklop od glave do repa, čak i na kapcima. A velika batina mogla je slomiti kost.',m:['Čvrst ruksak','Prvi udarac na terenu ne oduzme ti srce.','stit']},
  {id:'gorgo',p:'Jesu li mladi i odrasli gorgosauri lovili isto?',d:['godovi','trbuh','pila'],z:'Nisu! Mladi od šest godina lovio je sitan i brz plijen. Tek je velik mogao na krupnog.',m:['Brz oporavak','Srca ti se na terenu vraćaju dvostruko brže.','srce']},
  {id:'korak',p:'Kako znamo da su se alosaur i stegosaur borili?',d:['siljak','rupa','zarasla'],z:'Šiljak pristaje u rupu, a kost je zarasla. Alosaur je preživio udarac!',m:['Siguran korak','Možeš skočiti s veće visine bez ozljede.','sapa']},
- {id:'vrat',p:'Kako je Diplodocus nosio tako dug vrat?',d:['suplja','olovke','paprat'],z:'Kosti su bile šuplje, glava sitna, a hrana posvuda oko njega.',m:['Lagana torba','Trčiš brže, čak i s teretom.','torba']}];
+ {id:'vrat',p:'Kako je Diplodocus nosio tako dug vrat?',d:['suplja','olovke','paprat'],z:'Kosti su bile šuplje, glava sitna, a hrana posvuda oko njega.',m:['Lagana torba','Trčiš brže, čak i s teretom.','torba']},
+ {id:'rijeka',p:'Je li Spinosaurus živio uz vodu?',d:['stozac','veslo','puna'],z:'Jest! Zub za ribu, rep kao veslo i teška kost. Samo se o ronjenju još raspravlja.',m:['Korak kroz rijeku','Kroz vodu hodaš puno brže.','val']},
+ {id:'adresa',p:'Kako otkriti odakle je fosil bez zapisa?',d:['ljepilo','adresa','crvena'],z:'Prvo provjeri je li pravi. Zatim usporedi mrvice stijene na njemu s liticama.',m:['Znaš put','Tvoje terensko vozilo ide brže.','auto']}];
 /** ima li igrač sposobnost iz otkrića */
 export const moc=(d,id)=>!!d.spojeno?.[id];
 export const imaKarticu=(d,id)=>!!d.kartice?.[id]||!!KARTICE[id]?.[3]?.(d);

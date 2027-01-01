@@ -59,8 +59,8 @@ def biped(name,s,skull,jaw,eye,col,iris="#d9a21b",crest=None,horn=None,neck=0.,b
     if not beak:
         G=Clay(); x0,x1=skull[-1][0]-(skull[-1][0]-ex)*.78,skull[-1][0]-.03; sk=np.array([r[:5] for r in skull]); jw=np.array([r[:5] for r in jaw])
         for i,x in enumerate(np.linspace(x0,x1,teeth)):
-            z=np.interp(x,sk[:,0],sk[:,2])*.86; y=np.interp(x,sk[:,0],sk[:,1]-sk[:,4])+.012; l=.036*tooth*(1+.3*np.sin(i*2.4)); G.tube([(hx+x,hy+y,z,.006*tooth**.5,.009*tooth**.5,.009*tooth**.5),(hx+x-.012*tooth,hy+y-l,z,.001,.002,.002)],k=.001,seg=3,up=UP,mirror=True,bones=["head"])
-            z=np.interp(x-.01,jw[:,0],jw[:,2])*.82; y=np.interp(x-.01,jw[:,0],jw[:,1]+jw[:,3])-.008; G.tube([(hx+x-.012,hy+y,z,.005*tooth**.5,.008*tooth**.5,.008*tooth**.5),(hx+x-.02,hy+y+l*.7,z,.001,.002,.002)],k=.001,seg=3,up=UP,mirror=True,bones=["jaw"])
+            z=np.interp(x,sk[:,0],sk[:,2])*.86; y=np.interp(x,sk[:,0],sk[:,1]-sk[:,4])+.012; l=.036*tooth*(1+.3*np.sin(i*2.4)); G.tube([(hx+x,hy+y,z,.006*tooth**.5,.009*tooth**.5,.009*tooth**.5),(hx+x-.012*tooth,hy+y-l,z,.001,.002,.002)],k=.001,seg=3,up=UP,mirror=True,bones=["head"],soft=.0012)
+            z=np.interp(x-.01,jw[:,0],jw[:,2])*.82; y=np.interp(x-.01,jw[:,0],jw[:,1]+jw[:,3])-.008; G.tube([(hx+x-.012,hy+y,z,.005*tooth**.5,.008*tooth**.5,.008*tooth**.5),(hx+x-.02,hy+y+l*.7,z,.001,.002,.002)],k=.001,seg=3,up=UP,mirror=True,bones=["jaw"],soft=.0012)
         parts["zubi"]=(G,.0030,1500,None)
     b={"pelvis":((0,1.6,0),(.35,1.62,0))}; p={"pelvis":None}; chain(b,p,["spine1","spine2","neck1","neck2","head"],[(.3,1.62,0),(.72,1.65,0),(1.1,1.78,0),(1.38+neck*.06,2.04+neck*.14,0),(hx,hy,0),(hx+skull[-1][0],hy+skull[-1][1],0)],"pelvis"); chain(b,p,T,[(-.2,1.6,0),(tl(-.8),1.58,0),(tl(-1.45),1.58,0),(tl(-2.05),1.6,0),(tl(-2.7),1.66,0),(tl(-3.35),1.72,0)],"pelvis"); b["jaw"]=((hx+jaw[0][0]+.02,hy+jaw[0][1]+.01,0),(hx+jaw[-1][0],hy+jaw[-1][1],0)); p["jaw"]="head"
     for sd,q in (("R",1),("L",-1)):
@@ -228,6 +228,72 @@ def diplodocus():  # mjera predloška 13 m bez biča; u stvarnosti oko 25 m
         if nm=="koza": c=mix(c,hexc("#6b3f28"),cl.tagw("part","spine",.02)*.7); c=mix(c,hexc("#33302a"),smooth(.6,.0,v[:,1])*.35)
         return c,r
     finish("diplodocus",1.30,{"koza":(B,.021,18000,lambda p,n:.010*fbm(p*3,3,3)),"celjust":(J,.009,600,None)},b,p,paint,E(8.335,3.532,.082,.022,"#5a3410"))
+
+# ------------------------------------------------------------------ rijeka Kem Kem
+def carcharodontosaurus():  # oko 12 m; duga niska lubanja, uska njuška
+    def h(B,x,y): q=1.42; B.tube([(x+.62*q,y+.03*q,.036,.014,.02,.02),(x+.44*q,y+.085*q,.052,.018,.026,.022),(x+.27*q,y+.13*q,.072,.018,.028,.026)],k=.02,mirror=True,part="crest",bones=["head"]); B.tube([(x+.245*q,y+.125*q,.095,.02,.03,.026),(x+.17*q,y+.135*q,.108,.014,.022,.02)],k=.02,mirror=True,part="crest",bones=["head"])
+    biped("carcharodontosaurus",1.98,[(-.02,0,.10,.10,.09),(.14,.02,.115,.115,.11),(.34,.015,.09,.11,.105),(.54,-.02,.066,.095,.09),(.72,-.06,.05,.07,.07),(.80,-.085,.034,.04,.045)],[(.02,-.085,.09,.045,.055),(.24,-.12,.078,.036,.06),(.48,-.14,.056,.028,.05),(.68,-.145,.042,.024,.038),(.76,-.135,.026,.018,.022)],(.20,.055,.092,.022),("#4a4a34","#9a8a58","#e6d9ac","#23241a"),crest=h,arm=.72,armw=1.2,legw=1.24,bulk=1.24,bands=4.6,teeth=13,tooth=1.45,mark="#b5532a",markk=.75,headk=1.42,neckw=1.42,neck=-.12,tailk=1.08,iris="#c9881c")
+
+def spinosaurus():  # oko 14 m: nizak trup, jedro na leđima, rep kao veslo
+    s=1.55; B=Clay(); T=[f"tail{i}" for i in range(1,8)]; hx,hy=2.78,2.10
+    B.tube([(-5.25,1.40,0,.012,.02,.02),(-4.4,1.37,0,.032,.05,.05),(-3.4,1.33,0,.065,.085,.095),(-2.4,1.31,0,.11,.14,.17),(-1.4,1.32,0,.17,.19,.26),(-.5,1.35,0,.22,.24,.34),(.2,1.36,0,.26,.25,.41),(.9,1.37,0,.29,.26,.45),(1.5,1.42,0,.27,.25,.40),(2.0,1.55,0,.19,.20,.29)],k=.1,seg=70,part="trunk",bones=["pelvis","spine1","spine2"]+T,soft=.06)
+    B.tube([(1.8,1.55,0,.19,.19,.27),(2.12,1.76,0,.145,.165,.23),(2.44,1.97,0,.120,.13,.175),(hx+.02,hy,0,.098,.10,.11)],k=.09,part="trunk",bones=["spine2","neck1","neck2","head"],soft=.04)
+    H=lambda P:[(hx+x,hy+y,0,w,a,c) for x,y,w,a,c in P]
+    B.tube(H([(-.02,0,.098,.095,.085),(.13,.025,.112,.11,.095),(.28,-.005,.086,.095,.08),(.46,-.055,.056,.068,.058),(.66,-.085,.041,.048,.044),(.84,-.10,.036,.042,.038),(.97,-.105,.052,.044,.052),(1.05,-.118,.036,.028,.036)]),k=.025,n=2.4,part="head",bones=["head"],soft=.02)
+    B.tube([(hx+.50,hy+.01,0,.012,.02,.02),(hx+.36,hy+.085,0,.018,.045,.04),(hx+.25,hy+.13,0,.018,.05,.04),(hx+.16,hy+.13,0,.014,.03,.03)],k=.02,part="crest",bones=["head"])
+    B.ball((hx+.185,hy+.068,.094),(.034,.03,.024),k=.012,cut=True,mirror=True); B.ball((hx+.50,hy-.015,.044),(.022,.010,.014),k=.006,cut=True,mirror=True)
+    # jedro: visoki trnovi kralježaka; rep: trnovi gore i dolje
+    hi=lambda x:np.interp(x,[-1.05,-.45,.10,.60,1.05,1.45,1.78,2.02],[.10,.30,.62,.94,1.06,.94,.56,.14]); hr=lambda x:np.interp(x,[-5.30,-5.05,-4.4,-3.5,-2.6,-1.7,-.95],[.05,.19,.42,.54,.52,.36,.14]); hd=lambda x:np.interp(x,[-5.30,-5.05,-4.4,-3.5,-2.6,-1.7,-1.25],[.05,.15,.28,.37,.36,.24,.08]); yt=lambda x:np.interp(x,[-5.25,-3.4,-1.4,.2,1.5,2.0],[1.40,1.36,1.36,1.48,1.56,1.66])
+    for i,x in enumerate(np.linspace(-1.05,2.0,40)):
+        a=hi(x)*(1+.018*(-1)**i); y=yt(x); l=.05*a; B.tube([(x,y-.06,0,.046,.080,.080),(x-l,y+a*.55,0,.036,.066,.066),(x-l*2,y+a-.02,0,.022,.040,.040)],k=.045,up=UP,seg=8,part="sail",bones=["pelvis","spine1","spine2","tail1"],soft=.06)
+    for i,x in enumerate(np.linspace(-5.28,-.98,56)):
+        a=hr(x)*(1+.02*(-1)**i); y=yt(x); B.tube([(x,y-.03,0,.026,.074,.074),(x-.18*a,y+a*.55,0,.025,.070,.070),(x-.36*a,y+a-.02,0,.016,.040,.040)],k=.045,up=UP,seg=6,part="fin",bones=T,soft=.06)
+        if x<-1.2: d=hd(x)*(1+.02*(-1)**i); B.tube([(x,y,0,.026,.074,.074),(x-.20*d,y-d*.55,0,.024,.070,.070),(x-.42*d,y-d+.02,0,.015,.040,.040)],k=.045,up=UP,seg=6,part="fin",bones=T,soft=.06)
+    q=lambda P:[(a[0]*.92,a[1]*.845,a[2]*1.08,*a[3:]) for a in P]; lw=1.08
+    B.tube(q([(.02,1.65,.15,.10*lw,.2,.22),(.1,1.42,.2,.115*lw,.2*lw,.23*lw),(.2,1.2,.215,.10*lw,.145*lw,.17*lw),(.27,1.03,.21,.07*lw,.085*lw,.095*lw)]),k=.07,up=UP,mirror=True,part="leg",bones=["pelvis","thigh#"],soft=.04)
+    B.tube(q([(.28,1.05,.21,.066*lw,.075*lw,.08*lw),(.19,.88,.215,.07*lw,.065*lw,.12*lw),(.09,.7,.21,.05*lw,.045*lw,.085*lw),(-.02,.48,.2,.036*lw,.038*lw,.047*lw)]),k=.035,up=UP,mirror=True,part="leg",bones=["thigh#","shin#"],soft=.03)
+    B.tube(q([(-.025,.5,.2,.038*lw,.036*lw,.048*lw),(.02,.34,.2,.036*lw,.034*lw,.038*lw),(.07,.18,.2,.040*lw,.036*lw,.036*lw),(.1,.09,.2,.052*lw,.044*lw,.044*lw)]),k=.025,up=UP,mirror=True,part="leg",bones=["shin#","meta#"],soft=.02)
+    for a,l,w in ((-32,.24,.030),(-2,.31,.033),(27,.25,.030)):
+        sn,c=np.sin(np.radians(a)),np.cos(np.radians(a)); P=lambda d,y,r,rt,rb:(.085+d*c,y,.216+d*sn,r,rt,rb)
+        B.tube([P(0,.06,w*1.15,.042,.046),P(l*.5,.036,w*1.05,.028,.032),P(l,.028,w*.8,.020,.026)],k=.03,mirror=True,part="foot",bones=["foot#"],soft=.02); B.tube([P(l*.95,.032,w*.6,.016,.014),P(l+.07,.022,w*.42,.010,.010),P(l+.13,.008,.004,.003,.003)],k=.005,mirror=True,part="claw",bones=["foot#"])
+    B.tube([(1.52,1.40,.17,.075,.15,.17),(1.47,1.14,.25,.068,.098,.104),(1.36,.90,.27,.054,.062,.066)],k=.05,up=UP,mirror=True,part="arm",bones=["spine2","arm#"],soft=.02); B.tube([(1.36,.905,.27,.052,.054,.054),(1.53,.77,.255,.046,.046,.050),(1.69,.64,.24,.040,.034,.040)],k=.02,mirror=True,part="arm",bones=["arm#","hand#"],soft=.02)
+    for d,g in ((-.040,1.4),(0,1.1),(.038,.95)): B.tube([(1.67,.645,.24+d*.6,.020,.021,.021),(1.67+.12*g,.555,.24+d*1.3,.017,.020,.020),(1.67+.17*g,.42,.24+d*1.5,.003,.005,.005)],k=.01,mirror=True,part="claw" if d else "arm",bones=["hand#"])
+    J=Clay(); J.tube(H([(.02,-.085,.085,.038,.05),(.26,-.125,.062,.028,.045),(.52,-.150,.042,.022,.034),(.78,-.162,.036,.020,.032),(.93,-.164,.044,.022,.036),(1.01,-.158,.028,.014,.020)]),k=.02,n=2.4,part="jaw",bones=["jaw"])
+    G=Clay(); sk=([.30,.46,.66,.84,.97,1.05],[.084,.056,.041,.036,.052,.034],[-.085,-.113,-.129,-.138,-.157,-.154]); jw=([.26,.52,.78,.93,1.01],[.062,.042,.036,.044,.026],[-.097,-.128,-.142,-.142,-.144])
+    for i,x in enumerate(np.r_[np.linspace(.36,.84,10),.90,.945,.985,1.02]):
+        z=np.interp(x,sk[0],sk[1])*.88; y=np.interp(x,sk[0],sk[2])+.014; l=(.062 if x>.88 else .046)*(1+.25*np.sin(i*2.4)); G.tube([(hx+x,hy+y,z,.0095,.0095,.0095),(hx+x-.004,hy+y-l,z*1.03,.0015,.002,.002)],k=.001,seg=3,up=UP,mirror=True,bones=["head"],soft=.0012)
+        x=x-.018; z=np.interp(x,jw[0],jw[1])*.86; y=np.interp(x,jw[0],jw[2])-.010; G.tube([(hx+x,hy+y,z,.0085,.0085,.0085),(hx+x-.004,hy+y+l*.8,z*1.06,.0015,.002,.002)],k=.001,seg=3,up=UP,mirror=True,bones=["jaw"],soft=.0012)
+    b={"pelvis":((-.05,1.35,0),(.3,1.36,0))}; p={"pelvis":None}; chain(b,p,["spine1","spine2","neck1","neck2","head"],[(.3,1.36,0),(1.0,1.38,0),(1.95,1.55,0),(2.36,1.90,0),(hx,hy,0),(hx+1.05,hy-.12,0)],"pelvis"); chain(b,p,T,[(-.5,1.35,0),(-1.2,1.32,0),(-1.9,1.31,0),(-2.6,1.31,0),(-3.3,1.33,0),(-4.0,1.36,0),(-4.7,1.38,0),(-5.3,1.41,0)],"pelvis"); b["jaw"]=((hx+.04,hy-.075,0),(hx+1.01,hy-.158,0)); p["jaw"]="head"
+    for sd,k in (("R",1),("L",-1)):
+        chain(b,p,["thigh"+sd,"shin"+sd,"meta"+sd,"foot"+sd],[(x*.92,y*.845,z*1.08*k) for x,y,z in ((.03,1.58,.17),(.28,1.04,.21),(-.022,.49,.2),(.1,.07,.2),(.42,.03,.2))],"pelvis"); chain(b,p,["arm"+sd,"hand"+sd],[(1.52,1.30,.19*k),(1.36,.90,.27*k),(1.82,.50,.24*k)],"spine2")
+    def paint(nm,cl,v,n):
+        if nm=="zubi": return hexc("#e6dcc0"),.3
+        c=rgn(v,None,n,("#37434a","#7d8570","#ded6b4","#1c2429"),3.4,4,freq=3.4); r=.62
+        if nm=="koza":
+            j=cl.tagw("part","sail",.03); u=smooth(1.62,2.55,v[:,1]); w=.5+.5*np.sin(v[:,0]*34); j=j*smooth(1.52,1.75,v[:,1]); c=mix(c,mix(np.tile(hexc("#7c3a28"),(len(v),1)),hexc("#d58a40"),u)*(.84+.16*w)[:,None],j*.92); o=smooth(.15,.75,np.sin(v[:,0]*6.6+1.2*fbm(v*2,2,3)+v[:,1]*.9)); c=mix(c,hexc("#2b2f2c"),j*o*(.35+.45*u))
+            f=cl.tagw("part","fin",.025)*(v[:,0]<-1.1); g=.5+.5*np.sin(v[:,0]*30); e=smooth(.20,.50,np.abs(v[:,1]-1.36)); c=mix(c,mix(np.tile(hexc("#5f6a5e"),(len(v),1)),hexc("#b9623a"),e)*(.84+.16*g)[:,None],f*smooth(.10,.20,np.abs(v[:,1]-1.36))*.9); c=mix(c,hexc("#b9623a"),cl.tagw("part","crest",.01)*.85); c=mix(c,hexc("#17150f"),cl.tagw("part","claw",.005)); c=mix(c,hexc("#23292a"),smooth(.55,.05,v[:,1])*.45)
+        else: c=mix(c,hexc("#9a4a43"),smooth(.4,.8,n[:,1])*(np.abs(v[:,2])<.05))
+        return c,r
+    ribs=lambda p,n:.004*fbm(p*6,3,3)
+    finish("spinosaurus",s,{"koza":(B,.0115,21000,ribs),"celjust":(J,.007,1300,None),"zubi":(G,.0032,2000,None)},b,p,paint,E(hx+.185,hy+.068,.083,.024,"#d9a21b"))
+
+def onchopristis():  # oko 3,5 m: plosnato tijelo i duga nazubljena njuška; kosti kao u morskog psa
+    B=Clay(); Sg=[f"s{i}" for i in range(6)]
+    B.tube([(0,.03,0,.05,.018,.016),(-.35,.035,0,.066,.024,.02),(-.75,.04,0,.082,.032,.028),(-.98,.05,0,.14,.05,.045)],k=.04,part="saw",bones=["head"],soft=.03)
+    B.tube([(-.85,.05,0,.13,.05,.045),(-1.05,.07,0,.25,.085,.075),(-1.30,.09,0,.30,.12,.10),(-1.65,.11,0,.27,.14,.11),(-2.05,.12,0,.20,.13,.10),(-2.5,.12,0,.135,.11,.085),(-2.95,.12,0,.08,.075,.06),(-3.3,.13,0,.05,.05,.045)],k=.06,seg=50,part="trunk",bones=["head"]+Sg,soft=.06)
+    fin=lambda P,mir=False,bn=None,k=.05: B.tube(P,k=k,mirror=mir,part="fin",bones=bn,soft=.05,up=(1,0,0))
+    fin([(-1.45,.06,.22,.035,.26,.26),(-1.55,.045,.42,.024,.20,.20),(-1.68,.035,.62,.008,.05,.06)],True,["s0","fin#"]); fin([(-2.05,.05,.15,.025,.13,.13),(-2.14,.04,.27,.016,.09,.09),(-2.22,.035,.37,.006,.03,.03)],True,["s2"])
+    fin([(-2.10,.20,0,.030,.17,.15),(-2.20,.36,0,.020,.11,.10),(-2.32,.50,0,.007,.03,.03)],False,["s2"]); fin([(-2.68,.18,0,.026,.14,.12),(-2.77,.31,0,.017,.09,.08),(-2.87,.42,0,.006,.025,.025)],False,["s3","s4"]); fin([(-3.20,.14,0,.026,.13,.13),(-3.38,.30,0,.018,.12,.10),(-3.58,.47,0,.006,.03,.03)],False,["s5","tail"]); fin([(-3.20,.10,0,.024,.11,.11),(-3.36,.00,0,.014,.07,.07),(-3.46,-.06,0,.006,.02,.02)],False,["s5","tail"])
+    B.ball((-1.10,.155,.13),(.030,.022,.024),k=.012,cut=True,mirror=True); B.ball((-1.24,.17,.15),(.030,.016,.016),k=.012,cut=True,mirror=True)
+    G=Clay(); rs=np.random.RandomState(5)
+    for i,x in enumerate(np.linspace(-.02,-.92,19)):
+        w=np.interp(-x,[0,.35,.75,.98],[.048,.064,.080,.125]); l=(.075 if i%2 else .052)*(.9+.3*rs.rand()); y=np.interp(-x,[0,.98],[.030,.048]); G.tube([(x,y,w*.9,.009,.011,.011),(x+.004,y,w+l*.7,.006,.007,.007),(x-.012,y,w+l,.002,.002,.002)],k=.001,seg=4,up=UP,mirror=True,bones=["head"])
+    b={"root":((-1.6,.1,0),(-1.61,.1,0))}; p={"root":None}; xs=[-1.30,-1.65,-2.0,-2.35,-2.7,-3.0,-3.25]; chain(b,p,Sg+["tail"],[(x,.11,0) for x in xs]+[(-3.55,.16,0)],"root"); b["head"]=((-1.25,.09,0),(0,.03,0)); p["head"]="s0"
+    for sd,q in (("R",1),("L",-1)): b["fin"+sd]=((-1.5,.055,.25*q),(-1.62,.04,.6*q)); p["fin"+sd]="s0"
+    def paint(nm,cl,v,n):
+        if nm=="zubi": return hexc("#e9dfc4"),.35
+        c=np.tile(hexc("#7c7450"),(len(v),1)); c=mix(c,hexc("#4f4b33"),smooth(.0,.5,fbm(v*[5,9,5],3,4))*.8); c=mix(c,hexc("#3a3a2a"),smooth(.35,.6,fbm(v*[13,13,13],2,8))*.6); c=mix(c,hexc("#e4dcc0"),smooth(.1,.6,-n[:,1])); return c*(1+.10*fbm(v*8,3,5))[:,None],.42
+    finish("onchopristis",1.0,{"koza":(B,.0085,9000,None),"zubi":(G,.0032,2400,None)},b,p,paint,E(-1.10,.153,.122,.020,"#c9a23a"))
 
 if __name__=="__main__":
     for n in sys.argv[1:] or [k for k,f in list(globals().items()) if callable(f) and getattr(f,"__module__","")=="__main__" and k not in("scaled","finish","biped","ceratops")]: globals()[n]()

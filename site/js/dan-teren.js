@@ -24,14 +24,14 @@ export async function zadatakDana(X){const{w,K,t,st}=X,d=st.d,M=danas(d);if(!M||
   let radi=null,gotov=false;const zvan=()=>(d.pozivi?.['dn_'+K.id]||0)>=M.D||st.d.znacke.includes(K.id);
   const tk=w.tocka({pos:new V(x,y,z),r:3,dy:2.3,ikona:'radio',naziv:'Zadatak dana',radnja:IME[M.v],vidi:60,uvjet:()=>!radi&&!gotov&&!X.prisila&&!X.uPoslu&&!X.kut?.radi,akcija:()=>kreni()});
   async function kreni(){if(radi)return;const zi=X.zivi?.d;if(zi?.noc>.3)await zi.cekaj('jutro');const mod=await import(M.v==='foto'?'./dan-foto.js':M.v==='koraci'?'./dan-koraci.js':'./dan-oluja.js');
-    const O=await mod.posao(X,{...M,god:GODINA[K.id]||1920,r:rng(M.D*131+17),ploca:tk.pos,gotovo,odustani(){radi=null;X.korak();}});if(!O)return;radi=O;X.korak();}
+    const o=()=>({...M,god:GODINA[K.id]||1920,r:rng(M.D*131+17),ploca:tk.pos,gotovo,odustani(){radi=null;X.korak();}});/* gumb nikad ne ostane bez posla */const O=await mod.posao(X,o())||await(await import('./dan-oluja.js')).posao(X,o());if(!O)return;radi=O;X.korak();}
   /** posao je gotov: nalaz, rijetkost tjedna i mjesto na ploči */
   async function gotovo({zvijezda=3,kosti=true}={}){radi=null;gotov=true;await w.cekaj(.2);if(kosti)await iskop();(d.dnz||(d.dnz={}))[M.D]=zvijezda;st.spremi();w.app.vjestina('trazenje',3);await nagradeDana(X,M,{iskopaj,zvijezda});X.korak();}
   const iskopaj=async(id,o={})=>{w.q('.usput')?.click();const N=NALAZI[id],g=new THREE.Mesh(o.g||X.SI[id].geometry,o.mat||X.sitm);/* dugi predmeti u tlu leže, ne stoje */{const G=g.geometry;G.boundingBox||G.computeBoundingBox();const b=G.boundingBox.getSize(new V());if(b.y>b.x*1.15)g.rotation.z=1.5;}w.igrac.klekT=1;await otkrij(w,g,{boje:X.D.tloBoje||BOJE[K.id],naslov:N.naziv,lat:N.lat,en:N.en,tekst:o.tekst||X.M.skriveno[id]?.t||N.t,gumbi:[o.gumb||'Spremi'],uputa:'Prstom makni tlo',kost:o.mat||null});w.igrac.klekT=0;};
   async function iskop(){const L=K.skriveno.filter(k=>X.SI[k]),q=rng(M.D*7+3);await iskopaj(L[q()*L.length|0],{gumb:'U sanduk'});}
   X.dz={M,get radi(){return radi;},zad:()=>radi?radi.zad():!gotov&&zvan()?['Zadatak dana čeka u kampu',tk]:null,krug:()=>radi?.krug?.()||[],kreni};
   return{tick(dt){radi?.tick?.(dt);},dispose(){radi?.dispose?.();}};}
-const BOJE={k_gobi:['#cf7a4c','#b85c36','#e0a070'],k_alberta:['#b7a787','#8f8069','#d3c6a8'],k_morrison:['#b98a78','#94627a','#d5b49c']};
+const BOJE={k_gobi:['#cf7a4c','#b85c36','#e0a070'],k_alberta:['#b7a787','#8f8069','#d3c6a8'],k_morrison:['#b98a78','#94627a','#d5b49c'],k_kemkem:['#c8714a','#a8512f','#e0a277']};
 /** kratko pismo s jednim gumbom: slika i dvije rečenice */
 export function list(w,{slika,naslov,tekst,gumb='Idem',ne=''}){w.zamrzni(true);return new Promise(res=>{const p=el('div','dz-l');p.setAttribute('role','dialog');p.setAttribute('aria-label',naslov);if(slika)p.append(slika);p.append(el('h3','',naslov),el('p','',tekst));const r=el('div','red');const zb=v=>{zvuk.klik();p.remove();w.zamrzni(false);res(v);};if(ne){const a=el('button','gumb',ne);a.type='button';a.onclick=()=>zb(false);r.append(a);}const b=el('button','gumb glavni',gumb);b.type='button';b.onclick=()=>zb(true);r.append(b);p.append(r);w.ui.append(p);b.focus({preventScroll:true});});}
 export {el,ikona};

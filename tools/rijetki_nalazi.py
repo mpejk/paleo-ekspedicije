@@ -1,4 +1,4 @@
-"""Rijetki nalazi tjedna: python rijetki_nalazi.py [gobi|alberta|morrison]  ->  ../site/models/rijetko-<kraj>.glb
+"""Rijetki nalazi tjedna: python rijetki_nalazi.py [gobi|alberta|morrison|kemkem]  ->  ../site/models/rijetko-<kraj>.glb
 Po tri u svakom kraju; najdulja strana je oko 1."""
 from kosti_krajeva import *
 sph=lambda v:(np.arctan2(v[:,2],v[:,0]),np.arccos(np.clip(v[:,1]/np.linalg.norm(v,axis=1),-1,1)))
@@ -90,8 +90,27 @@ def morrison():
     def zb(cl): v=cl.v; return mix(mix(np.tile(hexc("#3a2c26"),(len(v),1)),hexc("#15110f"),smooth(-.2,.6,fbm(v*6,3,2))),hexc("#a67c4e"),np.maximum(smooth(.030,.075,v[:,1])*.75,smooth(-.055,-.085,v[:,1])*.7))
     c=fin("zub_plucasice",Z,.0080,7000,zb,.24,lambda p,n:.0016*fbm(p*45,2,3))
     return [a,b,c]
+def kemkem():
+    up=(1,0,0)
+    # donja čeljust krokodila palačinke: duga, ravna i posve plosnata, s malim zubima
+    C=Clay(); C.tube([(-.50,0,.27,.020,.030,.026),(-.30,.0,.255,.026,.032,.030),(.0,-.005,.225,.024,.026,.026),(.28,-.008,.180,.024,.024,.024),(.42,-.010,.125,.024,.022,.022),(.485,-.010,.06,.022,.020,.020),(.50,-.010,0,.022,.020,.020)],k=.02,seg=60,mirror=True)
+    for x in np.linspace(-.18,.47,17):
+        z=np.interp(x,[-.3,0,.28,.42,.485],[.255,.225,.180,.125,.065]); C.tube([(x,.012,z,.010,.011,.011),(x,.052,z*.985,.003,.003,.003)],k=.005,up=up,seg=5,mirror=True,part="z")
+    a=fin("celjust_laganosuchus",C,.0062,11000,lambda cl: mix(col(*SAND)(cl),hexc("#4a2c1e"),cl.tagw("part","z",.004)*.9),.7,lambda p,n:.0022*fbm(p*[14,30,30],3,3))
+    # list vodene biljke otisnut u glini: okrugao, sa žilicama iz sredine
+    L=Clay(); L.tube([(-.52,0,0,.40,.05,.06),(-.2,.0,.02,.46,.05,.07),(.2,.005,-.01,.47,.05,.07),(.52,0,.02,.38,.05,.06)],k=.03,n=3.4)
+    def li(cl):
+        v=cl.v; c=col("#b98d72","#8d6350","#d8b596",f=4.)(cl); x,z=v[:,0]-.0,v[:,2]; r,t=np.hypot(x,z),np.arctan2(z,x); R=.36*(1+.035*np.sin(t*7+1))*(1-.55*np.exp(-((np.abs(t)-np.pi)/.13)**2)); top=cl.n[:,1]>.3; e=smooth(R+.010,R-.010,r)*top; ve=np.abs(np.sin(t*8.5+.15*np.sin(r*30))); g=smooth(.20,.06,ve*np.maximum(r,.05)*3.2)*(r<R); s=smooth(.014,.006,np.abs(z))*(x<-.20)*(x>-.50)*top; c=mix(c,hexc("#54301f"),np.maximum(e*.72,s*.8)); return mix(c,hexc("#2a150d"),g*e*.75)
+    b=fin("list_vodene_biljke",L,.0072,15000,li,.8,lambda p,n:.004*fbm(p*13,3,3))
+    # odljev troprstog otiska: pijesak je ispunio trag u glini, pa sad strši
+    O=Clay(); O.tube([(-.50,-.06,0,.36,.07,.07),(-.15,-.05,0,.46,.08,.08),(.22,-.05,0,.45,.08,.08),(.50,-.06,0,.34,.07,.07)],k=.04,n=3.,part="pl")
+    O.ball((-.22,.03,0),(.15,.085,.13),k=.05)
+    for t,l in ((-.56,.50),(.02,.62),(.60,.50)):
+        c0,s0=np.cos(t),np.sin(t); O.tube([(-.20,.035,0,.075,.07,.07),(-.20+c0*l*.45,.045,s0*l*.45,.072,.075,.07),(-.20+c0*l*.82,.035,s0*l*.82,.052,.055,.05),(-.20+c0*l*1.05,.01,s0*l*1.05,.008,.012,.012)],k=.05)
+    d=fin("otisak_kemkem",O,.0088,9500,("#b0613f","#7c3a28","#d99d6f"),.85,lambda p,n:.005*fbm(p*11,3,3))
+    return [a,b,d]
 if __name__=="__main__":
-    for e in sys.argv[1:] or ("gobi","alberta","morrison"):
+    for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem"):
         M=globals()[e](); x=0
         for m in M: m["at"]=[round(x,3),0,0]; x+=1.4
         ao(M,24)

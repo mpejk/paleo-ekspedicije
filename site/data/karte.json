@@ -747,6 +747,105 @@
     53.8,
     8992
    ]
+  },
+  {
+   "id": "k_kemkem",
+   "lat": 30.58,
+   "lon": -4.65,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Maroko i Sahara",
+     "g": [
+      -13.5,
+      3,
+      26.5,
+      36.5
+     ],
+     "m": [
+      [
+       "Maroko",
+       32.9,
+       -6.6,
+       1
+      ],
+      [
+       "Alžir",
+       29.6,
+       0.2,
+       2
+      ],
+      [
+       "Rabat",
+       34.0253,
+       -6.8361,
+       2
+      ],
+      [
+       "Marrakech",
+       31.6315,
+       -8.0017,
+       3
+      ],
+      [
+       "Sahara",
+       28.2,
+       -3.4,
+       2
+      ]
+     ],
+     "raz": [
+      -20,
+      2400,
+      1700
+     ],
+     "rijeke": 5
+    },
+    {
+     "id": "blizu",
+     "n": "Jugoistok Maroka",
+     "g": [
+      -6.1,
+      -2.9,
+      29.7,
+      32.3
+     ],
+     "m": [
+      [
+       "Erfoud",
+       31.4347,
+       -4.2328,
+       1
+      ],
+      [
+       "Er-Rachidia",
+       31.9319,
+       -4.4247,
+       1
+      ]
+     ],
+     "raz": [
+      550,
+      1500,
+      950
+     ],
+     "rijeke": 9
+    }
+   ],
+   "drzava": "Maroko",
+   "ime": "Kem Kem",
+   "znati": [
+    "Crvena litica Kem Kema proteže se uz rub Sahare više od 200 kilometara.",
+    "Prije 95 milijuna godina ovdje su tekle goleme rijeke.",
+    "U okolici Erfouda mnogi žive od traženja i prodaje fosila."
+   ],
+   "globus": [
+    56.76,
+    43.46,
+    43.24,
+    56.54,
+    2460
+   ]
   }
  ]
 }
