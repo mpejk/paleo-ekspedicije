@@ -59,12 +59,29 @@ z("deka").tube([(-.155,.685,-.125,.035,.036,.036),(-.155,.685,.125,.035,.036,.03
 bones={"hips":((0,.68,0),(0,.8,0)),"chest":((0,.82,0),(0,1.04,0)),"head":((0,1.08,0),(0,1.35,0))}; par={"hips":None,"chest":"hips","head":"chest"}
 for s,q in (("R",1),("L",-1)):
     for n,a,b,p in (("armU",(0,1.01,.105*q),(0,.80,.215*q),"chest"),("armL",(0,.80,.215*q),(.03,.56,.26*q),"armU"),("legU",(0,.665,.064*q),(.004,.36,.068*q),"hips"),("legL",(.004,.36,.068*q),(-.008,.08,.07*q),"legU"),("foot",(-.008,.08,.07*q),(.12,.02,.074*q),"legL")): bones[n+s]=(a,b); par[n+s]=p if p in("hips","chest") else p+s
+def tezine(n,v,j,w):
+    """Odjeća i koža ispod nje moraju se micati zajedno: svaka noga samo sa svojim kostima, koljeno tek ispod ruba hlačica, lakat ispod rukava, gležanj u čizmi."""
+    N=list(bones); W=np.zeros((len(v),len(N)))
+    for k in range(4): np.add.at(W,(np.arange(len(v)),j[:,k]),w[:,k])
+    I={b:i for i,b in enumerate(N)}; y=v[:,1]; r=smooth(-.015,.015,v[:,2]); O=np.zeros_like(W)
+    def noge(k,a): O[:,I[k+"R"]]+=a*r; O[:,I[k+"L"]]+=a*(1-r)
+    if n=="hlace": u=smooth(.74,.50,y); noge("legU",u); O[:,I["hips"]]=1-u
+    elif n=="carape": noge("legL",np.ones(len(v)))
+    elif n=="cizme": f=smooth(.125,.070,y); noge("foot",f); noge("legL",1-f)
+    elif n=="majica":
+        ar=W[:,[I["armUR"],I["armUL"]]]; s=ar.sum(1); ar=np.where((s<.05)[:,None],0,ar); s=ar.sum(1); c=smooth(.70,.83,y); O[:,I["armUR"]]=ar[:,0]; O[:,I["armUL"]]=ar[:,1]; O[:,I["chest"]]=(1-s)*c; O[:,I["hips"]]=(1-s)*(1-c)
+    elif n=="koza":
+        leg=(y<.53)&(np.abs(v[:,2])<.16); arm=(~leg)&(np.abs(v[:,2])>.13)&(y<1.0); O=W.copy(); O[leg|arm]=0
+        k=smooth(.365,.275,y)*leg; noge("legL",k); noge("legU",leg-k); k=smooth(.835,.765,y)*arm; noge("armL",k); noge("armU",arm-k)
+    else: return j,w
+    top=np.argsort(-O,1)[:,:4]; q=np.take_along_axis(O,top,1); q/=q.sum(1,keepdims=True); return top.astype(np.uint8),q
 res=dict(koza=(.0062,5200),**{k:(.0065,f) for k,f in dict(kosaM1=1500,kosaM2=2400,kosaM3=2000,kosaZ1=2600,kosaZ2=3400,kosaZ3=2200).items()},gumiceZ2=(.004,300),gumiceZ3=(.005,260),trepavice=(.0013,500),majica=(.0068,2200),hlace=(.0068,1900),carape=(.005,500),cizme=(.0058,1500),ruksak=(.0062,2200),deka=(.006,400)); M=[]
 for n,cl in P.items():
     for m in cl.meta: m.setdefault("bones",["head"])
     cl.build(*res[n],(lambda p,n:.0035*np.sin(p[:,1]*90+p[:,0]*30+4*noise(p*14,2))*smooth(.2,.9,np.abs(noise(p*9,5))+.3)) if n in("majica","hlace","carape") else ((lambda p,n:.005*np.sin(np.arctan2(p[:,2],p[:,0]+.02)*16+p[:,1]*30)) if n in("kosaM1","kosaZ1","kosaZ3","kosaZ2") else None)); c=np.ones((len(cl.v),3))
     if n=="koza": ck=np.exp(-(((np.c_[cl.v[:,0],cl.v[:,1],np.abs(cl.v[:,2])]-[.085,1.175,.062])/.028)**2).sum(1)); c=mix(c,np.array([1.,.62,.55]),ck*.55); mo=smooth(.006,.002,np.abs(cl.v[:,1]-1.142))*(np.abs(cl.v[:,2])<.028)*(cl.v[:,0]>.08); c=mix(c,np.array([.45,.16,.14]),mo)
-    j,w=skin(cl,bones); M.append(dict(name=n,v=cl.v,n=cl.n,f=cl.f,c=np.c_[c,np.full(len(c),.75 if n!="cizme" else .5)],j=j,w=w))
+    if n=="majica": cl.v[:,[0,2]]*=(1-.24*smooth(.765,.730,cl.v[:,1]))[:,None]  # rub majice uvučen u hlačice
+    j,w=tezine(n,cl.v,*skin(cl,bones)); cl.f=cl.f[(cl.v[cl.f][:,:,1].max(1)>.705)] if n=="majica" else cl.f; M.append(dict(name=n,v=cl.v,n=cl.n,f=cl.f,c=np.c_[c,np.full(len(c),.75 if n!="cizme" else .5)],j=j,w=w))
 def lathe(nm,prof,ro=.85,seg=72,brim=False):
     pr=np.array(prof,float); a=np.linspace(0,2*np.pi,seg,endpoint=False); n=len(pr); V=np.zeros((n,seg,3))
     for i,(r,y) in enumerate(pr):

@@ -4,7 +4,7 @@
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/ah400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(../fonts/ah700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--papir:#f5f6f3;--dim:#e6eae6;--tinta:#13282d;--more:#0f4450;--dub:#0a2e37;--tirkiz:#2a98a1;--tirkiz-t:#13666f;--zastava:#ff6a2b;--crljenica:#a23a1c;--bor:#3f7048;--linija:#c6cecb;--natpis:"National Park","Trebuchet MS",sans-serif;--tekst:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}html{touch-action:pan-x pan-y;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papir);color:var(--tinta);font:17px/1.55 var(--tekst);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--natpis);font-weight:800;line-height:1.08;text-wrap:balance}button,input,textarea,select{font-family:inherit}
 [hidden]{display:none!important}

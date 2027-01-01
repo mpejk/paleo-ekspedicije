@@ -1,6 +1,7 @@
 // Prvo što se učita: počisti dnevnike iz starije epohe, pa pusti u igru ako je otvorena ili ako igrač ima lozinku.
 import {IZDANJE as I} from './izdanje.js';
 import {prizor} from './prizor.js';
+import './ravno.js';
 const EP='paleo-epoha',PR='paleo-proba',nas=/^(paleo-igraci-1|paleo-ekspedicije-1(:.*)?|paleo-spremiste|paleo-p)$/;
 const uc=k=>{try{return localStorage.getItem(k);}catch{return null;}},pisi=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};
 /* na računalu na kojem se igra razvija nema ni čišćenja ni lozinke, osim uz ?vrata */
