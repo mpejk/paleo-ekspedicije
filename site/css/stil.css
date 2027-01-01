@@ -229,8 +229,8 @@ dialog{overscroll-behavior:contain}
 
 /* prizor s ikone: prva stranica i zaključana vrata */
 html:has(.prizor),body:has(.prizor){background:#e9d3a0;overflow:hidden}
-.prizor{position:fixed;inset:0;z-index:60;overflow:hidden;background:#e9d3a0;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;cursor:none;transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .5s .06s}
-.prizor.ode{transform:scale(1.5);transform-origin:var(--ox,50%) 28%;opacity:0;pointer-events:none}
+.prizor{position:fixed;inset:0;z-index:60;overflow:hidden;background:#e9d3a0;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .5s .06s}
+.prizor.uz-mis{cursor:none}.prizor.ode{transform:scale(1.5);transform-origin:var(--ox,50%) 28%;opacity:0;pointer-events:none}
 .prizor>img,.prizor>canvas{position:absolute;max-width:none;pointer-events:none}.prizor .zrnca{inset:0}
 .prizor .prizor-k{left:0;top:0;transform-origin:0 50%;filter:drop-shadow(10px 14px 7px #0007);transition:opacity .5s;height:auto}.prizor .prizor-k.ceka{transition:transform .5s,opacity .5s}.prizor.cisto .prizor-k{opacity:0}
 .prizor-u{position:absolute;transform:translate(-50%,-50%);background:#10292eE6;color:#fff;font:700 17px var(--tekst);padding:10px 18px;border-radius:99px;white-space:nowrap;pointer-events:none;transition:opacity .4s;animation:pilula 2.2s ease-in-out infinite}.prizor.dirnuto .prizor-u,.prizor.cisto .prizor-u{opacity:0}@keyframes pilula{50%{transform:translate(-50%,-50%) scale(1.05)}}
