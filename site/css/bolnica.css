@@ -1,0 +1,12 @@
+/* bolnica: snimka je u okviru zadane veličine, pa je platno ne može razvući preko upute i gumba */
+.bolnica{position:absolute;inset:0;background:#e6efee;color:var(--tinta);display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:12px;justify-items:center;padding:max(16px,var(--vrh)) max(16px,var(--de)) max(16px,var(--dolje)) max(16px,var(--lj));pointer-events:auto;box-sizing:border-box;overflow:hidden}
+.bol-v{text-align:center}.bol-v b{display:block;font:800 25px/1.1 var(--natpis);color:var(--more)}.bol-v span{font-size:16px}
+.bol-r{position:relative;width:min(560px,100%);min-height:0;align-self:stretch;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px #06262e60}
+.bol-r .rtg{position:absolute;inset:0;width:100%;height:100%;min-height:0;border-radius:0;box-shadow:none;touch-action:none;cursor:grab}
+.bol-u{margin:0;max-width:560px;text-align:center;font-size:17px;line-height:1.35;min-height:2.7em}.bol-u .en{display:block;font-size:15px}
+.bol-o{display:flex;align-items:center;justify-content:center;gap:10px;min-width:190px;min-height:62px;font-size:21px;background:var(--more);color:#fff;border-color:var(--more);touch-action:manipulation}.bol-o .ik{width:30px;height:30px}.bol-o[hidden]{display:none}
+.bol-o.sad{background:#ffb14a;color:#3a2410;border-color:#ffb14a;animation:bol-o .55s infinite alternate}@keyframes bol-o{to{transform:scale(1.07)}}
+/* otvoren Duo, tablet i mobitel u vodoravnom položaju: snimka lijevo, sve ostalo desno */
+@media(min-aspect-ratio:11/10){.bolnica{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/minmax(0,1fr) minmax(230px,300px);gap:14px 20px}.bol-r{grid-area:1/1/5/2;width:100%}.bol-v{grid-area:1/2;align-self:end}.bol-u{grid-area:2/2;min-height:0}.bol-o,.bolnica .gumb.glavni{grid-area:3/2}}
+@media(min-aspect-ratio:11/10) and (max-height:480px){.bolnica{gap:8px 16px}.bol-v b{font-size:22px}.bol-v span,.bol-u{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.bol-o.sad{animation:none}}
