@@ -57,7 +57,17 @@ export const KARTICE={
  plutaca:['Tijelo koje izranja','Model pun zraka iskoči čim ga pustiš.','zivot'],
  puna:['Gotovo puna kost','Takvu imaju pingvin i vodenkonj. Teška je kao uteg.','kost'],
  ljepilo:['Ljepilo svijetli','Ljubičasta svjetlost pokaže gdje je fosil sastavljen.','trag'],
- adresa:['Kamen je adresa','Mrvice stijene na kosti govore odakle je.','zemlja']};
+ adresa:['Kamen je adresa','Mrvice stijene na kosti govore odakle je.','zemlja'],
+ /* Patagonija */
+ ljuskica:['Kvržice na ljusci','Kamenčić je gladak, a ljuska jaja puna kvržica.','trag'],
+ uzbrdo:['Kiša nosi nizbrdo','Zato se izvor ljusaka uvijek traži uzbrdo.','trag'],
+ razmak:['Gnijezdo do gnijezda','Između njih su samo dva do tri metra.','trag'],
+ cvijet:['Kvržice kao cvijet','Koža nerođenog dinosaura sačuvala se u jajetu.','kost'],
+ klinovi:['Zubići od dva milimetra','Tanki su kao klinovi. Takve imaju dugovrati biljojedi.','kost'],
+ cetiri:['Četiri sloja jaja','Majke su se vraćale na isto mjesto.','zemlja'],
+ sjever:['Zemljin magnet se okretao','Zrnca u glini pamte kamo je tada gledao sjever.','zemlja'],
+ pore:['Jaje diše kroz rupice','Zakopano jaje treba ih puno više nego jaje na otvorenom.','zivot'],
+ bezhvata:['Ruka bez pandži','Rame se okreće, ali prsti ne mogu ništa stisnuti.','kost']};
 export const OTKRICA=[
  {id:'nisan',p:'Što sve možeš saznati iz jedne kosti ili jednog traga?',d:['opseg','pila','korak'],z:'Opseg daje težinu, zub jelovnik, a korak brzinu. Mjerenje je supermoć!',m:['Mirna ruka','Praćka ti pokazuje dvostruko dulju putanju.','pracka']},
  {id:'oko',p:'Kako u hrpi kamenja prepoznati kost?',d:['spuzva','nizbrdo','jezik'],z:'Pratiš komadiće uzbrdo, tražiš rupice, a na kraju pomaže i jezik.',m:['Oštro oko','Skriveni nalazi zablistaju već izdaleka.','oko']},
@@ -72,7 +82,9 @@ export const OTKRICA=[
  {id:'korak',p:'Kako znamo da su se alosaur i stegosaur borili?',d:['siljak','rupa','zarasla'],z:'Šiljak pristaje u rupu, a kost je zarasla. Alosaur je preživio udarac!',m:['Siguran korak','Možeš skočiti s veće visine bez ozljede.','sapa']},
  {id:'vrat',p:'Kako je Diplodocus nosio tako dug vrat?',d:['suplja','olovke','paprat'],z:'Kosti su bile šuplje, glava sitna, a hrana posvuda oko njega.',m:['Lagana torba','Trčiš brže, čak i s teretom.','torba']},
  {id:'rijeka',p:'Je li Spinosaurus živio uz vodu?',d:['stozac','veslo','puna'],z:'Jest! Zub za ribu, rep kao veslo i teška kost. Samo se o ronjenju još raspravlja.',m:['Korak kroz rijeku','Kroz vodu hodaš puno brže.','val']},
- {id:'adresa',p:'Kako otkriti odakle je fosil bez zapisa?',d:['ljepilo','adresa','crvena'],z:'Prvo provjeri je li pravi. Zatim usporedi mrvice stijene na njemu s liticama.',m:['Znaš put','Tvoje terensko vozilo ide brže.','auto']}];
+ {id:'adresa',p:'Kako otkriti odakle je fosil bez zapisa?',d:['ljepilo','adresa','crvena'],z:'Prvo provjeri je li pravi. Zatim usporedi mrvice stijene na njemu s liticama.',m:['Znaš put','Tvoje terensko vozilo ide brže.','auto']},
+ {id:'rodiliste',p:'Kako su titanosauri čuvali jaja?',d:['razmak','pore','cetiri'],z:'Gradili su gnijezda jedno do drugoga i vraćali se. Jesu li jaja pokrili, o tome se još raspravlja.',m:['Siguran u krdu','Uz velikog biljojeda grabežljivac te teže primijeti.','stit']},
+ {id:'zametak2',p:'Kako znamo čija su jaja iz Patagonije?',d:['ljuskica','cvijet','klinovi'],z:'Ljuska nije dovoljna. Tek su koža i zubići u jajetu odali dugovratog biljojeda.',m:['Oko mikroskopa','Dalekozor ti jače približi daleka mjesta.','dalekozor']}];
 /** ima li igrač sposobnost iz otkrića */
 export const moc=(d,id)=>!!d.spojeno?.[id];
 export const imaKarticu=(d,id)=>!!d.kartice?.[id]||!!KARTICE[id]?.[3]?.(d);

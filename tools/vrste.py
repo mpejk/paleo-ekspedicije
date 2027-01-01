@@ -39,8 +39,12 @@ def biped(name,s,skull,jaw,eye,col,iris="#d9a21b",crest=None,horn=None,neck=0.,b
             B.tube([P(0,.075,w*1.1,.045,.05),P(l*.5,.13,w,.034,.036)],k=.02,mirror=True,part="foot",bones=["foot#"],soft=.02); B.tube([P(l*.45,.13,.020,.034,.034),P(l*.78,.20,.015,.026,.026),P(l*1.15,.17,.009,.018,.018),P(l*1.3,.07,.002,.003,.003)],k=.006,mirror=True,part="claw",bones=["foot#"]); continue
         B.tube([P(0,.065,w*1.1*lw,.045,.05),P(l*.5,.04,w*lw,.032,.036),P(l,.03,w*.75*lw,.022,.028)],k=.025,mirror=True,part="foot",bones=["foot#"],soft=.02); B.tube([P(l*.95,.036,w*.5,.02,.016),P(l+.05,.03,w*.35,.014,.012),P(l+.09,.01,.003,.003,.003)],k=.005,mirror=True,part="claw",bones=["foot#"])
     A=np.array([.95,1.46,.18]); aP=lambda x,y,z,r,a,c:(A[0]+(x-.95)*arm,A[1]+(y-1.46)*arm,A[2]+(z-.18)*(.5+.5*arm),r*armw,a*armw,c*armw)
-    B.tube([(.95,1.54,.15,.045*armw,.075,.085),aP(.93,1.36,.21,.035,.045,.05),aP(.88,1.24,.22,.028,.03,.032)],k=.05,up=UP,mirror=True,part="arm",bones=["spine2","arm#"],soft=.02); B.tube([aP(.88,1.245,.22,.026,.026,.026),aP(1.0,1.17,.21,.02,.02,.022),aP(1.09,1.11,.2,.018,.016,.018)],k=.018,mirror=True,part="arm",bones=["arm#","hand#"],soft=.02)
-    for d in {3:(-.022,0,.022),2:(-.013,.013)}[fingers]:
+    B.tube([(.95,1.54,.15,.045*armw,.075,.085),aP(.93,1.36,.21,.035,.045,.05),aP(.88,1.24,.22,.028,.03,.032)],k=.05,up=UP,mirror=True,part="arm",bones=["spine2","arm#"],soft=.02);
+    if fingers: B.tube([aP(.88,1.245,.22,.026,.026,.026),aP(1.0,1.17,.21,.02,.02,.022),aP(1.09,1.11,.2,.018,.016,.018)],k=.018,mirror=True,part="arm",bones=["arm#","hand#"],soft=.02)
+    else:  # abelisaurid: podlaktica i šaka vrlo kratke, četiri batrljka bez pandža
+        B.tube([aP(.88,1.245,.22,.030,.030,.030),aP(.915,1.19,.222,.028,.030,.032),aP(.945,1.15,.222,.020,.030,.036)],k=.018,mirror=True,part="arm",bones=["arm#","hand#"],soft=.02)
+        for dz,l in ((-.030,.030),(-.010,.046),(.011,.042),(.030,.024)): B.tube([aP(.945,1.15,.222+dz,.011,.011,.011),aP(.945+l*.62,1.15-l*.8,.222+dz*1.25,.009,.009,.009)],k=.006,mirror=True,part="arm",bones=["hand#"])
+    for d in {3:(-.022,0,.022),2:(-.013,.013),0:()}[fingers]:
         q=.6+.4*arm; o=aP(1.08,1.115,.2+d*.6,0,0,0)[:3]; B.tube([(*o,.010*armw,.010*armw,.010*armw),(o[0]+.09*q,o[1]-.055*q,o[2]+d*.9,.008*armw,.009*armw,.009*armw),(o[0]+.12*q,o[1]-.115*q,o[2]+d*1.1,.002,.003,.003)],k=.008,mirror=True,part="claw" if d else "arm",bones=["hand#"])
     if sail: B.tube([(x,y,0,.045,a,.1) for x,y,a in sail],k=.05,part="sail",bones=["pelvis","spine1","spine2","tail1","tail2"],soft=.05)
     F=None
@@ -295,5 +299,50 @@ def onchopristis():  # oko 3,5 m: plosnato tijelo i duga nazubljena njuška; kos
         c=np.tile(hexc("#7c7450"),(len(v),1)); c=mix(c,hexc("#4f4b33"),smooth(.0,.5,fbm(v*[5,9,5],3,4))*.8); c=mix(c,hexc("#3a3a2a"),smooth(.35,.6,fbm(v*[13,13,13],2,8))*.6); c=mix(c,hexc("#e4dcc0"),smooth(.1,.6,-n[:,1])); return c*(1+.10*fbm(v*8,3,5))[:,None],.42
     finish("onchopristis",1.0,{"koza":(B,.0085,9000,None),"zubi":(G,.0032,2400,None)},b,p,paint,E(-1.10,.153,.122,.020,"#c9a23a"))
 
+# ------------------------------------------------------------------ Patagonija: polje jaja
+def sauropod(name,s,tr,nk,hd,jw,eye,zn,zp,hip,sho,col,bands=0,rog=None,iris="#5a3410",lw=1.,look=(.4,.08),tris=17000,disp=.010,nog=1.):
+    """titanosaur: trup, vrat i glava po mjerama; zn/zp = razmak nogu, hip/sho = (x,y) kuka i ramena"""
+    B=Clay(); T=[f"tail{i}" for i in range(1,8)]; N=[f"neck{i}" for i in range(1,6)]; hx,hy=hd[0][0],hd[0][1]; px,py=hip; qx,qy=sho
+    B.tube(tr,k=.16*lw,seg=90,part="trunk",bones=["pelvis","spine1","spine2"]+T,soft=.1*lw); B.tube(nk,k=.14*lw,seg=44,part="trunk",bones=["spine2"]+N+["head"],soft=.08*lw)
+    B.tube(hd,k=.035*lw,n=2.3,part="head",bones=["head"],soft=.03*lw); ex,ey,ez,er=eye; B.ball((ex,ey,ez+.006*lw),(er*1.25,er*1.15,er*.9),k=.012*lw,cut=True,mirror=True)
+    nx,ny,nw=hd[-2][0],hd[-2][1]+hd[-2][4]*.75,hd[-2][3]; B.ball((nx-.02*lw,ny,nw*.55),(.022*lw,.014*lw,.016*lw),k=.01*lw,cut=True,mirror=True)
+    if rog: B.tube(rog,k=.02*lw,up=UP,part="rog",bones=["head"])
+    L=lambda P,z:[(x,y,z*q,a*lw*nog,b*lw*nog,c*lw*nog) for x,y,q,a,b,c in P]
+    B.tube(L([(px-.12,py+.10,.72,.25,.46,.42),(px-.02,py*.78,.95,.23,.34,.34),(px+.06,py*.58,1.,.18,.22,.24),(px+.08,py*.45,1.,.15,.18,.19)],zn),k=.15*lw,up=UP,mirror=True,part="leg",bones=["pelvis","thigh#"],soft=.08*lw)
+    B.tube(L([(px+.08,py*.47,1.,.145,.17,.18),(px,py*.31,1.,.13,.14,.165),(px-.05,py*.16,1.,.125,.135,.14),(px-.02,py*.05,1.,.155,.18,.16),(px-.01,py*.014,1.,.17,.21,.17)],zn),k=.055*lw,up=UP,mirror=True,part="leg",bones=["thigh#","shin#","foot#"],soft=.05*lw)
+    B.tube(L([(qx+.05,qy+.02,.70,.19,.34,.32),(qx,qy*.80,.96,.17,.24,.24),(qx-.06,qy*.62,1.,.13,.16,.165),(qx-.08,qy*.50,1.,.115,.135,.14)],zp),k=.13*lw,up=UP,mirror=True,part="leg",bones=["spine2","uarm#"],soft=.06*lw)
+    B.tube(L([(qx-.08,qy*.52,1.,.11,.13,.135),(qx-.02,qy*.34,.99,.10,.11,.115),(qx+.02,qy*.17,.98,.098,.105,.105),(qx+.03,qy*.045,.98,.125,.135,.13),(qx+.03,qy*.013,.98,.135,.145,.135)],zp),k=.045*lw,up=UP,mirror=True,part="leg",bones=["uarm#","farm#","hand#"],soft=.05*lw)
+    J=Clay(); J.tube(jw,k=.02*lw,n=2.4,part="jaw",bones=["jaw"])
+    b={"pelvis":((px-.3*lw,py+.15*lw,0),(px+.45*lw,py+.10*lw,0))}; p={"pelvis":None}; cy=lambda P,x:float(np.interp(x,[r[0] for r in P],[r[1] for r in P]))
+    sx=[px+.45*lw,(px+qx)/2+.2*lw,qx+.45*lw]; chain(b,p,["spine1","spine2"],[(x,cy(tr,x)+.05*lw,0) for x in sx],"pelvis")
+    xs=np.linspace(sx[-1],hx,6); chain(b,p,N+["head"],[(x,cy(nk,x),0) for x in xs]+[(hd[-1][0],hd[-1][1],0)],"spine2")
+    ts=np.linspace(px-.55*lw,tr[0][0],8); chain(b,p,T,[(x,cy(tr,x),0) for x in ts],"pelvis"); b["jaw"]=((jw[0][0]+.02*lw,jw[0][1]+.02*lw,0),(jw[-1][0],jw[-1][1],0)); p["jaw"]="head"
+    quad_bones(b,p,[(px-.05,py*.92,zn*.9),(px+.08,py*.46,zn),(px-.03,py*.08,zn),(px+.18*lw,py*.016,zn)],[(qx+.02,qy*.86,zp*.95),(qx-.08,qy*.51,zp),(qx+.02,qy*.08,zp*.98),(qx+.16*lw,qy*.016,zp*.98)],"spine2")
+    def paint(nm,cl,v,n):
+        c=rgn(v,None,n,col,bands/lw,4,freq=1.8/lw); r=.82
+        if nm=="koza":
+            c=mix(c,hexc("#3a322a"),smooth(.62*py*.5,.0,v[:,1])*.38)
+            if rog: c=mix(c,hexc("#4a3a2c"),cl.tagw("part","rog",.02)*.85)
+        elif nm=="celjust": c=mix(c,hexc("#a8605a"),smooth(.4,.8,n[:,1])*.7)
+        return c,r
+    finish(name,s,{"koza":(B,.0205*lw,tris,lambda p,n:disp*lw*fbm(p*3/lw,3,3)),"celjust":(J,.009*lw,600,None)},b,p,paint,E(ex,ey,ez,er,iris,look=look))
+def titanosaur():  # odrasla ženka, oko 12 m: širok trup, podignut vrat, razmaknute noge
+    U=lambda P,d:[(r[0],r[1]+d*float(np.interp(r[0],[-5.7,-3.2,-1.2],[.05,.24,.42])),*r[2:]) for r in P]; d=1.
+    sauropod("titanosaur",1.,U([(-5.7,.98,0,.010,.014,.014),(-4.9,1.12,0,.045,.055,.055),(-3.9,1.38,0,.095,.11,.115),(-2.9,1.68,0,.175,.20,.21),(-1.9,1.94,0,.30,.32,.37),(-1.0,2.08,0,.50,.46,.60),(-.1,2.12,0,.72,.56,.82),(.8,2.08,0,.86,.62,.96),(1.6,2.16,0,.82,.60,.90),(2.2,2.34,0,.60,.54,.70),(2.6,2.54,0,.42,.42,.52)],d),
+     U([(2.3,2.42,0,.46,.44,.56),(2.95,2.80,0,.31,.32,.37),(3.6,3.28,0,.225,.235,.26),(4.25,3.82,0,.18,.185,.20),(4.85,4.30,0,.152,.152,.165),(5.32,4.64,0,.132,.125,.135)],d),
+     U([(5.26,4.68,0,.130,.125,.115),(5.46,4.72,0,.150,.135,.115),(5.68,4.65,0,.124,.108,.095),(5.90,4.53,0,.126,.075,.080),(6.01,4.47,0,.104,.048,.060)],d),
+     U([(5.34,4.59,0,.115,.045,.060),(5.56,4.545,0,.104,.036,.052),(5.76,4.465,0,.106,.030,.042),(5.90,4.415,0,.086,.020,.028)],d),(5.48,5.195,.128,.030),.60,.58,(-.15,2.48),(1.75,2.66),("#6b4f3a","#a5835c","#e2cfa4","#463226"),bands=1.5,tris=18000,nog=1.24)
+def mladunce():  # tek izlegli titanosaur, oko 40 cm: velika glava, kratak vrat i mali rog na njušci
+    sauropod("mladunce",.1,[(-1.75,.62,0,.010,.012,.012),(-1.45,.66,0,.030,.034,.034),(-1.1,.74,0,.062,.07,.072),(-.75,.83,0,.11,.12,.13),(-.35,.90,0,.19,.185,.23),(.05,.91,0,.255,.21,.30),(.45,.90,0,.285,.225,.33),(.8,.94,0,.25,.215,.29),(1.02,1.04,0,.185,.175,.22)],
+     [(.90,.98,0,.20,.19,.24),(1.12,1.17,0,.140,.145,.17),(1.28,1.36,0,.115,.118,.13),(1.39,1.53,0,.108,.108,.112),(1.47,1.66,0,.108,.108,.108)],
+     [(1.41,1.71,0,.135,.145,.125),(1.59,1.745,0,.175,.172,.130),(1.79,1.70,0,.145,.140,.112),(1.97,1.63,0,.130,.090,.085),(2.06,1.60,0,.100,.055,.062)],
+     [(1.50,1.60,0,.125,.040,.058),(1.68,1.565,0,.115,.034,.050),(1.86,1.535,0,.108,.026,.040),(1.97,1.525,0,.080,.018,.026)],(1.665,1.79,.135,.064),.235,.225,(-.02,.86),(.78,.90),("#8a6a48","#c29a68","#f0dcb0","#5a3f2c"),bands=3.2,
+     rog=[(1.95,1.69,0,.034,.044,.044),(1.985,1.765,0,.021,.026,.026),(2.01,1.825,0,.003,.004,.004)],iris="#7a4a18",lw=.42,look=(.75,.10),tris=9000,disp=.006)
+def aucasaurus():  # oko 5,8 m; kratka visoka njuška i sićušne ruke bez pandža
+    def h(B,x,y): B.tube([(x+.33,y+.155,.062,.022,.022,.024),(x+.22,y+.195,.098,.032,.030,.034),(x+.12,y+.190,.108,.018,.022,.022)],k=.03,mirror=True,part="crest",bones=["head"])
+    biped("aucasaurus",1.0,[(-.02,0,.130,.150,.13),(.13,.035,.152,.168,.15),(.28,.028,.118,.155,.150),(.40,.0,.092,.140,.136),(.48,-.026,.072,.108,.108),(.525,-.045,.048,.062,.066)],[(.02,-.125,.115,.055,.066),(.18,-.165,.098,.040,.066),(.33,-.185,.072,.032,.054),(.445,-.185,.054,.026,.040),(.50,-.175,.032,.018,.024)],(.20,.072,.120,.028),("#6a4330","#b07a4c","#ead2a0","#3a2018"),crest=h,arm=.88,armw=1.05,fingers=0,legw=1.12,bulk=1.06,bands=6.2,teeth=12,tooth=.72,mark="#c4502c",markk=.6,neckw=1.62,neck=.05,tailk=1.04)
+def gasparinisaura():  # oko 1,7 m; okretan biljojed na dvije noge
+    biped("gasparinisaura",.30,[(-.02,0,.085,.085,.075),(.10,.03,.105,.105,.09),(.24,.015,.078,.09,.085),(.34,-.025,.052,.062,.065),(.40,-.05,.030,.034,.036)],[(.02,-.085,.078,.035,.045),(.18,-.115,.06,.032,.04),(.31,-.120,.042,.026,.03),(.375,-.112,.024,.018,.018)],(.14,.035,.088,.038),("#4f6a4a","#9aa468","#ecdfb4","#2b3a2a"),beak=True,arm=.92,armw=.95,legw=.94,bulk=.98,bands=10,tailk=1.12,neck=.0,neckw=1.0,mark="#3f6f6a",iris="#a8701c",tris=11000)
+
 if __name__=="__main__":
-    for n in sys.argv[1:] or [k for k,f in list(globals().items()) if callable(f) and getattr(f,"__module__","")=="__main__" and k not in("scaled","finish","biped","ceratops")]: globals()[n]()
+    for n in sys.argv[1:] or [k for k,f in list(globals().items()) if callable(f) and getattr(f,"__module__","")=="__main__" and k not in("scaled","finish","sauropod","biped","ceratops")]: globals()[n]()

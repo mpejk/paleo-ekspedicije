@@ -846,6 +846,105 @@
     56.54,
     2460
    ]
+  },
+  {
+   "id": "k_patagonija",
+   "lat": -37.88,
+   "lon": -68.52,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Argentina i Čile",
+     "g": [
+      -79,
+      -52,
+      -47,
+      -30
+     ],
+     "m": [
+      [
+       "Argentina",
+       -35.6,
+       -65.4,
+       1
+      ],
+      [
+       "Čile",
+       -36.6,
+       -73.2,
+       2
+      ],
+      [
+       "Buenos Aires",
+       -34.6037,
+       -58.3816,
+       2
+      ],
+      [
+       "Santiago",
+       -33.4489,
+       -70.6693,
+       3
+      ],
+      [
+       "Patagonija",
+       -43.4,
+       -69.2,
+       2
+      ]
+     ],
+     "raz": [
+      -20,
+      4200,
+      3600
+     ],
+     "rijeke": 5
+    },
+    {
+     "id": "blizu",
+     "n": "Pokrajina Neuquén",
+     "g": [
+      -70.5,
+      -66.7,
+      -39.6,
+      -36.9
+     ],
+     "m": [
+      [
+       "Neuquén",
+       -38.9516,
+       -68.0591,
+       1
+      ],
+      [
+       "Rincón de los Sauces",
+       -37.383,
+       -68.917,
+       1
+      ]
+     ],
+     "raz": [
+      200,
+      2400,
+      1900
+     ],
+     "rijeke": 9
+    }
+   ],
+   "drzava": "Argentina",
+   "ime": "Patagonija",
+   "znati": [
+    "Polje jaja leži podno ugašenog vulkana Auca Mahuida.",
+    "Tisuće jaja pronađene su 1997. godine. Danas je to mjesto zaštićeno.",
+    "Patagonija je poznata po jakom vjetru koji puše gotovo bez prestanka."
+   ],
+   "globus": [
+    74.36,
+    17.23,
+    25.64,
+    82.77,
+    12543
+   ]
   }
  ]
 }

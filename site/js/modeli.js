@@ -7,4 +7,4 @@ export const materijal=f=>MAT[/^(sitno|rijetko)/.test(f)?'sitno':f];
 /** zubi stoje šiljkom prema gore, osim plosnatog zuba raže */
 export const naopako=id=>id.startsWith('zub')&&!['zub_raze','zub_plucasice'].includes(id);
 /** plosnati predmeti gledaju se odozgo */
-export const odozgo=id=>['numulit','trilobit','jezinac','pukotine','riplovi','riblja_ljuska','zub_raze','list_grickan','list_mahunarke','gnijezdo','ljuska_jajeta','list_ginka','zub_plucasice','jaje_zametak','otisak_koze','kukuljice','list_vodene_biljke','otisak_kemkem','ploca_krokodila'].includes(id);
+export const odozgo=id=>['numulit','trilobit','jezinac','pukotine','riplovi','riblja_ljuska','zub_raze','list_grickan','list_mahunarke','gnijezdo','ljuska_jajeta','list_ginka','zub_plucasice','jaje_zametak','otisak_koze','kukuljice','list_vodene_biljke','otisak_kemkem','ploca_krokodila','ljuska_titanosaur','gnijezdo_titanosaur','koza_zametka','celjust_zametka','kamencici_zeluca','otisak_ptice'].includes(id);

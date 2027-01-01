@@ -1,4 +1,4 @@
-"""Fosili novih krajeva: python kosti_krajeva.py [gobi|alberta|morrison|kemkem]  ->  ../site/models/sitno-<kraj>.glb
+"""Fosili novih krajeva: python kosti_krajeva.py [gobi|alberta|morrison|kemkem|patagonija]  ->  ../site/models/sitno-<kraj>.glb
 Mjere: najdulja strana oko 1; u igri svaki predmet dobiva stvarnu veličinu."""
 from skeleton import *
 def col(a,b,c,f=3.,s=1): return lambda cl: mix(mix(np.tile(hexc(a),(len(cl.v),1)),hexc(b),smooth(-.25,.6,fbm(cl.v*f,4,s))),hexc(c),smooth(.25,.85,fbm(cl.v*f*2.3,3,s+4))*.55)
@@ -150,8 +150,103 @@ def kemkem_mali():
     M=Clay(); M.tube([(0,.34,0,.40,.40,.40),(0,.27,0,.42,.42,.42),(0,.05,0,.335,.335,.335),(0,-.20,0,.215,.215,.215),(0,-.38,0,.105,.105,.105),(0,-.46,0,.03,.03,.03)],k=.03,up=up,seg=40); M.ball((0,.47,0),(.28,.15,.28),k=.05,cut=True)
     mz=fin("trag_moruzgve",M,.0095,6500,("#b4623f","#7d3b28","#dba070"),.85,lambda p,n:.011*np.sin(p[:,1]*46+2*fbm(p*3,2,2))*(np.abs(n[:,1])<.8)+.006*fbm(p*12,3,3))
     return [pz,kz,mz]
+# ------------------------------------------------------------------ Patagonija: Auca Mahuevo
+MUD=("#a8705a","#7d4c3e","#cf9d7d"); JAJE=("#8d8078","#5b504c","#b9aa9c")
+def fib(n):
+    i=np.arange(n)+.5; y=1-2*i/n; r=np.sqrt(1-y*y); f=i*np.pi*(1+5**.5); return np.c_[r*np.cos(f),y,r*np.sin(f)]
+def kvrz(u,P,r):
+    """visina kvržica: najbliža točka iz P na jediničnoj kugli"""
+    from scipy.spatial import cKDTree
+    d,_=cKDTree(P).query(u); return np.clip(1-(d/r)**2,0,1)**.6
+def patagonija():
+    up=(1,0,0)
+    # jaje titanosaura u muljnjaku: gotovo okruglo, ljuska puna sitnih kvržica, na vrhu probijena
+    O=Clay(); O.ball((0,.10,0),(.36,.345,.36),k=.02,part="jaje"); O.ball((.13,.45,.10),(.15,.11,.12),k=.012,cut=True)
+    O.tube([(-.50,-.20,0,.36,.10,.10),(-.15,-.15,0,.50,.12,.12),(.22,-.15,0,.48,.12,.12),(.50,-.20,0,.34,.10,.10)],k=.05,n=2.6,part="tlo"); O.ball((-.30,-.06,.20),(.20,.10,.16),k=.08,part="tlo"); O.ball((.34,-.06,-.14),(.18,.11,.20),k=.08,part="tlo")
+    F=fib(1100); uu=lambda p:(p-np.array([0,.10,0]))/np.maximum(np.linalg.norm(p-np.array([0,.10,0]),axis=1),1e-6)[:,None]
+    puk=lambda u:smooth(.035,.008,np.abs(fbm(u*2.6,3,3)))*(u[:,1]>-.2)
+    def dj(p,n):
+        r=np.linalg.norm(p-np.array([0,.10,0]),axis=1); e=smooth(.40,.375,r)*smooth(.325,.34,r); u=uu(p); return e*(.0085*kvrz(u,F,.062)-.012*puk(u))+(1-e)*.008*fbm(p*9,3,3)
+    def cj(cl):
+        v=cl.v; e=cl.tagw("part","jaje",.012); u=uu(v); r=np.linalg.norm(v-np.array([0,.10,0]),axis=1); q=mix(mix(np.tile(hexc(JAJE[1]),(len(v),1)),hexc(JAJE[2]),kvrz(u,F,.062)*.85),hexc("#7a5f50"),smooth(.0,.5,fbm(v*5,3,5))*.5); q=mix(q,hexc("#2c2422"),puk(u)*.8); q=mix(q,hexc("#b07c60"),smooth(.345,.33,r)); return mix(col(*MUD)(cl),q,e)
+    a=fin("jaje_titanosaur",O,.0092,11000,cj,.72,dj)
+    # komad ljuske iz blizine: zakrivljena pločica, na njoj okrugle kvržice, na rubu se vide stupići
+    L=Clay(); R=1.15
+    for i in range(-3,4):
+        t=i*.13; w=.36*np.sqrt(max(.05,1-(i/3.9)**2)); L.tube([(R*np.sin(t),R*np.cos(t)-R-.03*abs(z)**2,z,.085,.075,.075) for z in np.linspace(-w,w,5)],k=.05,up=(0,1,0),n=2.6)
+    G=np.array([(x+.5*(j%2)*.088,0,j*.076) for j in range(-7,8) for x in np.arange(-8,9)*.088]); G=G+np.random.RandomState(3).uniform(-.012,.012,G.shape)*[1,0,1]
+    def gd(p):
+        from scipy.spatial import cKDTree
+        d,_=cKDTree(G[:,[0,2]]).query(p[:,[0,2]]); return np.clip(1-(d/.044)**2,0,1)**.55
+    b=fin("ljuska_titanosaur",L,.0078,9500,lambda cl: mix(mix(np.tile(hexc("#4c423f"),(len(cl.v),1)),hexc("#a8998b"),gd(cl.v)*smooth(.2,.6,cl.n[:,1])*.9),hexc("#8d6a55"),smooth(.35,-.2,cl.n[:,1])*(.5+.5*np.sin(cl.v[:,0]*160+cl.v[:,2]*160))),.68,lambda p,n:.030*gd(p)*smooth(.3,.7,n[:,1])+.003*fbm(p*20,2,3))
+    # koža zametka: pločica muljnjaka, na njoj kvržice složene poput cvijeta
+    K=Clay(); K.tube([(-.50,-.02,0,.27,.07,.07),(-.2,.0,.02,.36,.08,.08),(.2,.0,-.02,.37,.08,.08),(.50,-.02,0,.26,.07,.07)],k=.04,n=3.2)
+    C=[]; 
+    for cx,cz,n_,r0 in ((-.20,.06,9,.105),(.17,-.09,10,.115),(.10,.20,8,.085),(-.30,-.19,8,.080),(.38,.10,7,.072)):
+        C.append((cx,cz,r0*.52)); C+=[(cx+r0*np.cos(2*np.pi*k/n_+cx),cz+r0*np.sin(2*np.pi*k/n_+cx),r0*.33) for k in range(n_)]
+    rs=np.random.RandomState(8)
+    for _ in range(2600):
+        x,z=rs.uniform(-.52,.52),rs.uniform(-.34,.34); r=rs.uniform(.015,.022)
+        if all(np.hypot(x-a_,z-b_)>r+c_*.93 for a_,b_,c_ in C): C.append((x,z,r))
+    C=np.array(C)
+    def ko(p):
+        h=np.zeros(len(p)); 
+        for a_,b_,c_ in C: d=np.hypot(p[:,0]-a_,p[:,2]-b_)/c_; m=d<1; h[m]=np.maximum(h[m],np.sqrt(1-d[m]**2)*(c_/.055)**.5)
+        return h*smooth(.50,.44,np.abs(p[:,0])+.06*fbm(p*5,2,2))*smooth(.34,.28,np.abs(p[:,2])+.06*fbm(p*6,2,7))
+    c=fin("koza_zametka",K,.0064,12000,lambda cl: mix(col("#b98a6e","#8c5d49","#d9b295")(cl),hexc("#5a3a30"),np.clip(ko(cl.v),0,1)*(cl.n[:,1]>-.1)*.80),.7,lambda p,n:.024*ko(p)*(n[:,1]>.5)+.003*fbm(p*12,3,3))
+    # čeljust zametka sa zubima poput klinova, na pločici
+    J=Clay(); J.tube([(-.52,-.16,0,.27,.07,.07),(-.15,-.14,.0,.36,.08,.08),(.22,-.14,0,.35,.08,.08),(.52,-.16,0,.25,.07,.07)],k=.05,n=3.,part="tlo")
+    J.tube([(-.40,-.02,-.12,.05,.045,.05),(-.22,-.03,-.14,.045,.05,.05),(.05,-.02,-.11,.048,.060,.055),(.26,-.01,-.04,.05,.065,.055),(.38,-.02,.07,.045,.055,.05),(.38,-.03,.17,.03,.035,.035)],k=.03,part="kost"); J.ball((-.36,.0,-.13),(.10,.05,.10),k=.04,part="kost")
+    P=[(-.14,-.13),(-.05,-.125),(.04,-.110),(.13,-.085),(.21,-.055),(.285,-.010),(.335,.045),(.37,.105)]
+    for i,(x,z) in enumerate(P):
+        d=np.array([-.10-.02*i,0,.95+.0*i]); d=np.array([-np.sin(i*.17)*.9,0,np.cos(i*.17)]); o=np.array([x,.03,z]); l=.155+.02*np.sin(i*2.1); J.tube([(*(o-d*.02),.026,.026,.026),(*(o+d*l*.55),.024,.024,.024),(*(o+d*l*.9+np.array([0,-.01,0])),.017,.018,.018),(*(o+d*l+np.array([0,-.014,0])),.006,.006,.006)],k=.010,up=(0,1,0),part="zub")
+    j=fin("celjust_zametka",J,.0066,10000,lambda cl: mix(mix(col("#b98a6e","#8c5d49","#d9b295")(cl),hexc("#4a3029"),cl.tagw("part","kost",.014)*.85),hexc("#2b1d1a"),cl.tagw("part","zub",.008)*.9),.6,lambda p,n:.003*fbm(p*14,3,3))
+    # ruka aukasaura: ravna nadlaktica s okruglom glavom, kratka podlaktica, četiri koščice šake i dva sićušna prsta
+    H=Clay(); H.ball((-.43,.01,0),(.085,.095,.095),k=.03); H.tube([(-.42,.0,0,.075,.08,.08),(-.30,-.005,0,.058,.062,.062),(-.06,.0,0,.045,.048,.048),(.10,.0,0,.056,.050,.050),(.155,.0,0,.066,.050,.050)],k=.03)
+    for q in (-1,1): H.tube([(.205,.0,.036*q,.032,.040,.040),(.27,.0,.036*q,.025,.030,.030),(.335,.0,.040*q,.030,.036,.036)],k=.012)
+    for i,(z,l) in enumerate(((-.075,.050),(-.026,.072),(.026,.072),(.075,.050))): H.tube([(.372,.0,z*.9,.020,.022,.022),(.372+l,-.002,z*1.1,.016,.019,.019)],k=.008)
+    for z,l in ((-.029,.048),(.029,.040)): H.tube([(.462,-.002,z,.014,.016,.016),(.462+l*.7,-.004,z*1.05,.010,.011,.011)],k=.006)
+    h=fin("ruka_aucasaurus",H,.0056,6500,("#a87a5c","#70463a","#d8b494"),.62,lambda p,n:.0022*fbm(p*[14,30,30],3,3))
+    # leglo: kupola muljnjaka iz koje vire jaja (rekvizit za teren)
+    N=Clay(); N.tube([(-.55,-.10,0,.30,.10,.05),(-.25,-.07,0,.50,.11,.08),(0,-.05,0,.56,.12,.10),(.25,-.07,0,.50,.11,.08),(.55,-.10,0,.30,.10,.05)],k=.10,part="tlo"); Q=[]
+    for i in range(19):
+        f=i*2.399963; r=.083*np.sqrt(i+.4)*.98; Q.append((r*np.cos(f),.055-.16*r*r+.012*np.sin(i*3.1),r*np.sin(f)))
+    for q in Q: N.ball(q,(.066,.064,.066),k=.006,part="jaje")
+    for i in (2,7,12): N.ball((Q[i][0]+.01,Q[i][1]+.066,Q[i][2]),(.034,.024,.030),k=.006,cut=True)
+    n_=fin("gnijezdo_titanosaur",N,.0098,9000,lambda cl: mix(col(*MUD)(cl),mix(np.tile(hexc("#857870"),(len(cl.v),1)),hexc("#564a46"),smooth(-.1,.6,fbm(cl.v*11,3,7))*.7),cl.tagw("part","jaje",.010)),.75,lambda p,n:.0035*fbm(p*22,3,3))
+    return [a,b,c,j,h,n_]
+def patagonija_mali():
+    up=(1,0,0)
+    # kralježak zmije Dinilysia: kratak i širok, s jamom sprijeda i kuglom straga
+    Z=Clay(); Z.tube([(-.20,-.06,0,.17,.14,.14),(.05,-.06,0,.15,.13,.13),(.24,-.06,0,.14,.12,.12)],k=.05); Z.ball((.36,-.06,0),(.11,.125,.13),k=.03); Z.ball((-.33,-.06,0),(.13,.115,.12),k=.02,cut=True)
+    Z.tube([(-.16,.06,.13,.11,.07,.07),(-.08,.05,.30,.13,.055,.06),(.02,.03,.42,.10,.04,.05)],k=.05,up=(0,1,0),mirror=True); Z.tube([(.16,.05,.12,.09,.05,.05),(.24,.02,.28,.10,.045,.05),(.28,.0,.37,.07,.03,.04)],k=.05,up=(0,1,0),mirror=True); Z.tube([(-.10,-.13,.20,.06,.08,.08),(-.12,-.16,.30,.045,.06,.06)],k=.05,mirror=True); Z.tube([(.06,.10,0,.10,.04,.05),(.16,.26,0,.07,.028,.035),(.22,.33,0,.045,.018,.02)],k=.05,up=up); Z.ball((0,.085,0),(.5,.052,.065),k=.02,cut=True)
+    z=fin("kraljezak_zmije",Z,.0078,6000,("#a8755a","#6d4336","#dab390"),.6,lambda p,n:.003*fbm(p*13,3,3))
+    # kamenčići iz želuca: hrpica uglačanih oblutaka na pločici
+    K=Clay(); K.tube([(-.50,-.17,0,.26,.05,.05),(-.15,-.16,0,.37,.06,.06),(.2,-.16,0,.37,.06,.06),(.50,-.17,0,.26,.05,.05)],k=.05,n=3.,part="tlo"); rs=np.random.RandomState(12); P=[]
+    for i in range(46):
+        for _ in range(60):
+            a,r=rs.uniform(0,6.28),.30*np.sqrt(rs.rand()); x,zz=r*np.cos(a)*1.15,r*np.sin(a)*.85; s_=rs.uniform(.034,.062)
+            y=-.075+(.075 if r<.13 else 0)
+            if all(np.linalg.norm(np.array([x,y,zz])-np.array(q[:3]))>(s_+q[3])*.86 for q in P): P.append((x,y,zz,s_)); break
+    for i,(x,y,zz,s_) in enumerate(P): K.ball((x,y,zz),(s_*1.15,s_*.85,s_),k=.004,part="k%d"%(i%4))
+    def ck(cl):
+        c=col(*MUD)(cl); 
+        for i,h_ in enumerate(("#8f8a86","#5d5552","#b3988a","#7a6a74")): c=mix(c,hexc(h_),cl.tagw("part","k%d"%i,.006))
+        return c
+    k=fin("kamencici_zeluca",K,.0070,8500,ck,.34,lambda p,n:.004*fbm(p*16,3,3)*(p[:,1]<-.12))
+    # okamenjena palma: odrezan komad stabla, na prerezu točkice umjesto godova
+    D=Clay(); D.tube([(0,-.34,0,.38,.36,.36),(0,-.1,0,.37,.35,.35),(0,.16,0,.36,.34,.34),(0,.34,0,.355,.335,.335)],k=.03,up=up,seg=48); D.ball((0,.52,0),(.6,.20,.6),k=.008,cut=True); D.ball((0,-.52,0),(.6,.20,.6),k=.03,cut=True)
+    i_=np.arange(150)+.5; T=np.c_[.325*np.sqrt(i_/150)*np.cos(i_*2.399963),.325*np.sqrt(i_/150)*np.sin(i_*2.399963)]
+    def pal(cl):
+        from scipy.spatial import cKDTree
+        v=cl.v; c=mix(col("#9a6f55","#5f4136","#c8a084",f=4.)(cl),hexc("#4a342c"),.55*(np.sin(np.arctan2(v[:,2],v[:,0])*34)>.2)); d,_=cKDTree(T).query(v[:,[0,2]]); t=(cl.n[:,1]>.7)*(v[:,1]>.2); q=mix(np.tile(hexc("#d0a98c"),(len(v),1)),hexc("#4b2f27"),smooth(.0125,.0065,d)); return mix(c,q,t*1.)
+    def pd(p):
+        from scipy.spatial import cKDTree
+        d,_=cKDTree(T).query(p[:,[0,2]]); return smooth(.014,.004,d)*(p[:,1]>.25)
+    p_=fin("okamenjena_palma",D,.0068,9500,pal,.5,lambda p,n:-.010*pd(p)*(n[:,1]>.5)+.008*np.sin(np.arctan2(p[:,2],p[:,0])*34)*(np.abs(n[:,1])<.5)+.004*fbm(p*9,3,3)*(n[:,1]<.5))
+    return [z,k,p_]
 if __name__=="__main__":
-    for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem"):
+    for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem","patagonija"):
         M=globals()[e]()+globals()[e+'_mali'](); x=0
         for m in M: m["at"]=[round(x,3),0,0]; x+=1.4
         ao1(M,24)

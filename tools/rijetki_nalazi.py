@@ -1,4 +1,4 @@
-"""Rijetki nalazi tjedna: python rijetki_nalazi.py [gobi|alberta|morrison|kemkem]  ->  ../site/models/rijetko-<kraj>.glb
+"""Rijetki nalazi tjedna: python rijetki_nalazi.py [gobi|alberta|morrison|kemkem|patagonija]  ->  ../site/models/rijetko-<kraj>.glb
 Po tri u svakom kraju; najdulja strana je oko 1."""
 from kosti_krajeva import *
 sph=lambda v:(np.arctan2(v[:,2],v[:,0]),np.arccos(np.clip(v[:,1]/np.linalg.norm(v,axis=1),-1,1)))
@@ -110,8 +110,34 @@ def kemkem():
     d=fin("otisak_kemkem",O,.0088,9500,("#b0613f","#7c3a28","#d99d6f"),.85,lambda p,n:.005*fbm(p*11,3,3))
     d["c"][:,:3]*=(.55+.45*smooth(.035,.085,d["v"][:,1]))[:,None]   # ploča tamnija od odljeva, da se trag vidi
     return [a,b,d]
+def patagonija():
+    up=(1,0,0)
+    # jaje s više ljusaka: prerezano, na rubu se vide slojevi jedan na drugom
+    O=Clay(); O.ball((0,.0,0),(.50,.47,.50),k=.02); O.ball((1.62,1.62,1.62),(2.72,2.72,2.72),k=.004,cut=True); F=fib(900)
+    R=lambda p:np.sqrt((p[:,0]/.50)**2+(p[:,1]/.47)**2+(p[:,2]/.50)**2); U=lambda p:p/np.maximum(np.linalg.norm(p,axis=1),1e-6)[:,None]
+    def co(cl):
+        v=cl.v; r=R(v); u=U(v); van=smooth(.965,.985,r); c=mix(mix(np.tile(hexc("#62554f"),(len(v),1)),hexc("#b7a796"),kvrz(u,F,.068)*.85),hexc("#8a6350"),smooth(.0,.5,fbm(v*4,3,5))*.45)
+        q=col("#b77f62","#8d5745","#d9a888",f=5.)(cl); t=(r-.74)/.065; lj=.5-.5*np.cos((t%1.)*2*np.pi); q=mix(q,hexc("#33272a"),(t>0)*1.); q=mix(q,hexc("#efe2cc"),(t>0)*smooth(.22,.50,lj)); return mix(q,c,van)
+    a=fin("jaje_visestruko",O,.0078,17000,co,.7,lambda p,n:.0095*kvrz(U(p),F,.068)*smooth(.95,.98,R(p))+(.004*fbm(p*12,3,3)-.010*np.cos((R(p)-.74)/.065*2*np.pi)*(R(p)>.74))*(R(p)<.965))
+    # lubanja zametka u tri dimenzije: velike očnice okrenute naprijed i mali rog na njušci
+    L=Clay(); L.tube([(-.42,.06,0,.20,.20,.20),(-.24,.10,0,.27,.25,.24),(-.02,.06,0,.24,.24,.22),(.20,-.02,0,.19,.19,.18),(.38,-.09,0,.165,.125,.13),(.47,-.12,0,.10,.07,.09)],k=.05,n=2.3)
+    L.ball((-.02,.09,.245),(.135,.125,.115),k=.02,cut=True,mirror=True); L.ball((.20,.07,.13),(.05,.035,.06),k=.02,cut=True,mirror=True); L.ball((.27,-.06,.19),(.06,.05,.05),k=.02,cut=True,mirror=True); L.tube([(-.26,.02,.25,.05,.07,.06),(-.30,-.08,.24,.05,.05,.05)],k=.02,cut=True,mirror=True)
+    L.tube([(.37,.02,0,.040,.055,.055),(.415,.12,0,.026,.034,.034),(.445,.20,0,.005,.007,.007)],k=.03,up=up)
+    L.tube([(-.32,-.17,.19,.030,.045,.045),(-.05,-.20,.165,.032,.050,.045),(.22,-.215,.125,.032,.045,.042),(.40,-.215,.055,.034,.040,.038),(.43,-.215,0,.034,.036,.036)],k=.03,mirror=True); L.tube([(-.33,-.14,.20,.03,.05,.05),(-.33,-.02,.215,.03,.05,.05)],k=.03,up=up,mirror=True)
+    for i,x in enumerate(np.linspace(.20,.45,7)):
+        zz=np.interp(x,[.2,.38,.45,.47],[.165,.135,.075,.03]); L.tube([(x,-.13,zz,.012,.013,.013),(x+.006,-.19,zz*.97,.004,.005,.005)],k=.004,up=up,seg=5,mirror=True,part="z")
+    b=fin("lubanja_rog",L,.0072,14000,lambda cl: mix(col("#b98468","#7c4c3e","#dfb697")(cl),hexc("#3b2722"),cl.tagw("part","z",.004)*.8),.6,lambda p,n:.0035*fbm(p*14,3,3))
+    # ptičji otisak: tri tanka široko raširena prsta, unutarnji je odvojen
+    K=Clay(); K.tube([(-.50,-.05,0,.33,.07,.07),(-.18,-.04,0,.44,.08,.08),(.20,-.04,0,.43,.08,.08),(.50,-.05,0,.31,.07,.07)],k=.04,n=3.)
+    def ot(p):
+        h=np.zeros(len(p)); q=p[:,[0,2]]
+        for (x0,z0),t,l in (((-.13,.015),.04,.50),((-.13,.03),.86,.36),((-.17,-.085),-1.0,.33)):
+            d=np.array([np.cos(t),np.sin(t)]); r=q-np.array([x0,z0]); s_=np.clip(r@d,0,l); e=np.linalg.norm(r-s_[:,None]*d,axis=1); w=.044*(1-.75*s_/l)+.006; w=w*(1+.16*np.sin(s_*38)); h=np.maximum(h,smooth(w*1.25,w*.45,e))
+        return h
+    d=fin("otisak_ptice",K,.0066,17000,lambda cl: mix(col("#b98a6e","#8c5d49","#d9b295")(cl),hexc("#5f3c30"),ot(cl.v)*(cl.n[:,1]>-.2)*.75),.8,lambda p,n:(-.036*ot(p)+.005*fbm(p*9,3,3)+.005*np.sin(p[:,0]*26+5*fbm(p*2,2,4)))*(n[:,1]>.4))
+    return [a,b,d]
 if __name__=="__main__":
-    for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem"):
+    for e in sys.argv[1:] or ("gobi","alberta","morrison","kemkem","patagonija"):
         M=globals()[e](); x=0
         for m in M: m["at"]=[round(x,3),0,0]; x+=1.4
         ao1(M,24)
