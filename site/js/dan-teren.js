@@ -22,7 +22,7 @@ export async function zadatakDana(X){const{w,K,t,st}=X,d=st.d,M=danas(d);if(!M||
   const tx=platno(360,230,(g,W,H)=>{g.fillStyle='#fbf6e6';g.fillRect(0,0,W,H);g.fillStyle='#ff6a2b';g.fillRect(0,0,W,16);g.fillStyle='#12333c';g.textAlign='center';g.font=F(44);g.fillText('ZADATAK DANA',W/2,88);g.font=F(30,600);g.fillStyle='#3c5c63';g.fillText(IME[M.v],W/2,142);g.strokeStyle='#c9bfa4';g.lineWidth=4;for(let i=0;i<2;i++){g.beginPath();g.moveTo(60,178+i*22);g.lineTo(300,178+i*22);g.stroke();}});
   dio(G,new THREE.PlaneGeometry(1.32,.84),new THREE.MeshStandardMaterial({map:tx,roughness:.9}),0,1.28,.036,q=>{q.rotation.z=-.025;q.castShadow=false;});X.S.add(sv(G));w.prepreka(x,z,.7);
   let radi=null,gotov=false;const zvan=()=>(d.pozivi?.['dn_'+K.id]||0)>=M.D||st.d.znacke.includes(K.id);
-  const tk=w.tocka({pos:new V(x,y,z),r:3,dy:2.3,ikona:'radio',naziv:'Zadatak dana',radnja:IME[M.v],vidi:60,uvjet:()=>!radi&&!gotov&&!X.prisila&&!X.uPoslu,akcija:()=>kreni()});
+  const tk=w.tocka({pos:new V(x,y,z),r:3,dy:2.3,ikona:'radio',naziv:'Zadatak dana',radnja:IME[M.v],vidi:60,uvjet:()=>!radi&&!gotov&&!X.prisila&&!X.uPoslu&&!X.kut?.radi,akcija:()=>kreni()});
   async function kreni(){if(radi)return;const zi=X.zivi?.d;if(zi?.noc>.3)await zi.cekaj('jutro');const mod=await import(M.v==='foto'?'./dan-foto.js':M.v==='koraci'?'./dan-koraci.js':'./dan-oluja.js');
     const O=await mod.posao(X,{...M,god:GODINA[K.id]||1920,r:rng(M.D*131+17),ploca:tk.pos,gotovo,odustani(){radi=null;X.korak();}});if(!O)return;radi=O;X.korak();}
   /** posao je gotov: nalaz, rijetkost tjedna i mjesto na ploči */
