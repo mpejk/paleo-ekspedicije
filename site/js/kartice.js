@@ -48,7 +48,7 @@ export const KARTICE={
  zracenje:['Kost koja zrači','Fosil je iz vode upio uranij. Uređaj ga čuje.','zemlja'],
  suplja:['Šuplji kralješci','Zračne komore čine dugi vrat lakim.','kost'],
  olovke:['Zubi kao olovke','Stoje samo sprijeda i čupaju lišće.','kost'],
- ploce:['Ploče pune žilica','Kroz njih je tekla krv, pa su mogle grijati i hladiti.','kost'],
+ ploce:['Ploče na leđima','Dva reda visokih ploča. Vjerojatno su služile za pokazivanje.','kost'],
  paprat:['Nigdje trave','U juri su rasle paprati, cikasi i četinjače.','zivot']};
 export const OTKRICA=[
  {id:'nisan',p:'Što sve možeš saznati iz jedne kosti ili jednog traga?',d:['opseg','pila','korak'],z:'Opseg daje težinu, zub jelovnik, a korak brzinu. Mjerenje je supermoć!',m:['Mirna ruka','Praćka ti pokazuje dvostruko dulju putanju.','pracka']},

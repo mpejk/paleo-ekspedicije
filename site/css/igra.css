@@ -90,6 +90,7 @@
 @media(max-height:480px){.karton{padding:12px 18px 10px}.karton h3{font-size:21px;margin-bottom:4px}.karton p{font-size:16px;line-height:1.32;margin-bottom:6px}.karton .red{margin-top:0}.karton-p{top:14px;font-size:17px;padding:4px 11px}.cud-sat{top:calc(50px + var(--vrh));padding:6px 18px 8px}.cud-sat b{font-size:26px}.kompas{top:calc(54px + var(--vrh));right:max(14px,var(--de))}.kompas svg{width:74px;height:74px}.kompas span{display:none}.akcije{gap:9px}.sapa-m{position:absolute;right:calc(100% + 10px);bottom:0;width:max-content}}
 @media (prefers-reduced-motion:reduce){.gumb-cud{animation:none}.karton,.karton-p{animation:none}}
 @media(orientation:portrait){.zadatak{width:max-content;max-width:calc(var(--sw) - 28px)}.hud:has(.cud-sat:not([hidden])) .obavijesti{top:calc(var(--vrh) + 226px)}.kompas{top:calc(var(--vrh) + 206px)}.hud:has(.kompas) .obavijesti{max-width:calc(var(--sw) - 156px)}}
+.obavijest.vazna:has(.gumb):not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px}.obavijest.vazna .gumb{grid-area:2/1/auto/-1;margin:0;width:100%}
 @media(min-height:481px){.hud:has(.oprez) .obavijesti{top:calc(var(--vrh) + 204px)}}
 /* u igri: stranica iza svijeta ne postoji, a rubovi pod Safarijevim trakama iste su boje kao igra */
 html.u-igri,html.u-igri body{overflow:hidden;overscroll-behavior:none;background:var(--rub,#0a2e37)}html.u-igri:has(.ucitavanje),html.u-igri:has(.ucitavanje) body{background:#f2f5f3}html.u-igri:has(.povuci),html.u-igri:has(.povuci) body{background:#0a2e37}
