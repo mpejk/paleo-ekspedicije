@@ -1,3 +1,4 @@
 // Živi svijet: spaja dan i noć, vrijeme, noćni lov i ponašanje životinja u jednom kraju.
 export async function zivi(X,dio){const{doba}=await import('./doba.js'),d=doba(X,{proslo:dio==='prije'});if(!d)return null;const{vrijeme}=await import('./vrijeme.js'),vr=await vrijeme(X,d,{proslo:dio==='prije'}),L=[vr];d.vr=vr;if(dio==='danas'){const{noc}=await import('./noc.js'),n=await noc(X,d);if(n){L.push(n);X.noc=n;}const{prosliTeren}=await import('./prosli-teren.js');L.push(prosliTeren(X));}else{const{zivot}=await import('./zivot-prije.js'),z=await zivot(X,d);if(z){L.push(z);X.zivot=z;}}
-  return X.zivi={d,L,tick(dt){for(const q of L)q.tick?.(dt);d.tick(dt);},dispose(){for(const q of L)q.dispose?.();d.dispose();}};}
+  X.zivi={d,L,tick(dt){for(const q of L)q.tick?.(dt);d.tick(dt);},dispose(){for(const q of L)q.dispose?.();d.dispose();}};
+  if(dio==='danas')try{const{zadatakDana}=await import('./dan-teren.js'),q=await zadatakDana(X);if(q)L.push(q);}catch(e){console.warn(e);}return X.zivi;}

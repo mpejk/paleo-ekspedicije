@@ -1,5 +1,5 @@
 // Oprema koja se ne može kupiti: dobije se samo znanjem. Izgled u 3D je u oprema.js, a slike u img/op.
-// uvjet: ['v',kraj] za kostur u dvorani, ['m',metoda,razina] ili ['o',broj otkrića] ili ['u',kraj] za zlato na utrci ili ['c',kraj,list] za čuvarski ispit ili ['n',kraj,broj] za noćna otkrića
+// uvjet: ['v',kraj] za kostur u dvorani, ['m',metoda,razina] ili ['o',broj otkrića] ili ['u',kraj] za zlato na utrci ili ['c',kraj,list] za čuvarski ispit ili ['n',kraj,broj] za noćna otkrića ili ['d',broj] za riješene zadatke dana
 export const NAGRADE=[
  {id:'naocale',s:'lice',n:'Pustinjske naočale',t:'Pijesak ti više ne smeta.',u:['m','vjetar',1]},
  {id:'plast',s:'leda',n:'Vjetrovni plašt',t:'Vijori kad trčiš.',u:['m','vjetar',3]},
@@ -35,7 +35,11 @@ export const NAGRADE=[
  {id:'kospar',s:'prat',n:'Živi kostur parasaurolofa',t:'Mali div od samih kostiju.',u:['v','k_alberta']},
  {id:'skorpo',s:'prat',n:'Svjetleći škorpion',t:'Bezopasan je. Sjaji zeleno kao pod UV svjetlom.',u:['n','k_gobi',10]},
  {id:'sismo',s:'prat',n:'Mali šišmiš',t:'Leti oko tebe i lovi komarce.',u:['n','k_alberta',10]},
- {id:'pruge',s:'auto',n:'Trkaće pruge',t:'Za najbrže u pustinji.',u:['u','k_gobi']}];
+ {id:'pruge',s:'auto',n:'Trkaće pruge',t:'Za najbrže u pustinji.',u:['u','k_gobi']},
+ {id:'kabanica',s:'leda',n:'Žuta kabanica',t:'Za poslove kad se sprema oluja.',u:['d',3]},
+ {id:'stari',s:'glava',n:'Šešir starih istraživača',t:'Kao na fotografijama od prije sto godina.',u:['d',7]},
+ {id:'trike',s:'prat',n:'Mladunac triceratopsa',t:'Mali, tvrdoglav i uvijek iza tebe.',u:['d',15]},
+ {id:'malirex',s:'prat',n:'Mladunac T. rexa',t:'Još je malen. Zasad.',u:['d',30]}];
 export const SLOT={lice:'Naočale',glava:'Na glavi',majica:'Majica',ruke:'Ruke',leda:'Leđa',noge:'Čizme',trag:'Trag',rep:'Rep',prat:'Pratitelj',auto:'Vozilo'};
 export const nagrada=id=>NAGRADE.find(q=>q.id===id);
 /** razina metode: 1 naučeno na terenu, 2 i 3 teži krugovi */
@@ -43,7 +47,7 @@ export const razM=(d,id)=>d.metraz?.[id]||(d.metode?.[id]?1:0);
 export const RAZ_IME=['','Bronca','Srebro','Zlato'];
 /** noćna otkrića u kraju: sitne kosti i noćne životinje */
 export const nocnih=(d,k)=>Object.keys(d.koraci?.[k]?.nocn||{}).length+Object.keys(d.koraci?.[k]?.nocz||{}).length;
-export const imaNagradu=(d,q)=>{const[v,a,b]=q.u;return v==='m'?razM(d,a)>=b:v==='o'?Object.keys(d.spojeno||{}).length>=a:v==='z'?zivota(d,a)>=b:v==='c'?(d.koraci?.[a]?.cuv||0)>=b:v==='v'?!!d.koraci?.[a]?.veliko?.otvoren:v==='n'?nocnih(d,a)>=b:(d.koraci?.[a]?.utrka||0)>=3;};
+export const imaNagradu=(d,q)=>{const[v,a,b]=q.u;return v==='m'?razM(d,a)>=b:v==='o'?Object.keys(d.spojeno||{}).length>=a:v==='z'?zivota(d,a)>=b:v==='c'?(d.koraci?.[a]?.cuv||0)>=b:v==='v'?!!d.koraci?.[a]?.veliko?.otvoren:v==='n'?nocnih(d,a)>=b:v==='d'?Object.keys(d.dnz||{}).length>=a:(d.koraci?.[a]?.utrka||0)>=3;};
 /** zvjezdice iz života u prošlosti jednog kraja */
 export const zivota=(d,k)=>Object.values(d.koraci?.[k]?.ziv||{}).reduce((a,b)=>a+b,0);
 export const mojeNagrade=d=>NAGRADE.filter(q=>imaNagradu(d,q));
