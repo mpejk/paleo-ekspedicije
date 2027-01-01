@@ -8,6 +8,7 @@ import {moc} from '../kartice.js';
 import {stvori,Lutanje} from '../bica.js';
 import {bezLijana} from '../mor-stil.js';
 import {stilPat} from '../pat-stil.js';
+import {ulaz} from '../zivot-alat.js';
 const V=THREE.Vector3,C=x=>new THREE.Color(x),C0=C('#fff');
 const RP=obris(0,0,100,.05,31),START=[-60,30,.35],VR=[-66,33,1.2],GP=[-62,31],SL=[-26,-41];
 /* rječica sa šljunkom: z njezine sredine */
@@ -22,7 +23,7 @@ export function hP(x,z){const u=Math.abs(z-rijeka(x));let y=1.25+.45*fbm2(x*.022
 /** staza kojom majke obilaze polje */
 const PUT=[[44,-26],[52,0],[38,20],[20,36],[-8,37],[-34,24],[-49,2],[-43,-23],[-10,-35],[20,-37]];
 export const PNEBO={sunDir:[-.42,.52,.58],sunI:3.3,sunCol:'#ffdfae',hemiSky:'#c2d8e0',hemiGround:'#a0755a',hemiI:1.0,fog:'#e8dcc6',fogD:.0046,fogSun:'#ffe0a6',exposure:.97,sky:{top:'#2c7cba',mid:'#93c8d8',hor:'#f0e3c8',clouds:.50,cloudCol:'#fffaf0'}};
-export async function okolis(X){const{w,t,r,KM,pm,sm,S}=X,B={...X.B,stablo:{geometry:bezLijana(X.B.stablo.geometry)}},p=w.prikaz;w.voda=new Voda({teren:t,y:0,shallow:'#a88a66',deep:'#5f6a55',murk:.95,sky:'#bcd2d4',amp:.28,foam:.10});S.add(w.voda.mesh);w.voda.u.uFogC.value.set(PNEBO.fog);w.voda.u.uFogD.value=PNEBO.fogD;
+export async function okolis(X,{gn=true}={}){const{w,t,r,KM,pm,sm,S}=X,B={...X.B,stablo:{geometry:bezLijana(X.B.stablo.geometry)}},p=w.prikaz;w.voda=new Voda({teren:t,y:0,shallow:'#a88a66',deep:'#5f6a55',murk:.95,sky:'#bcd2d4',amp:.28,foam:.10});S.add(w.voda.mesh);w.voda.u.uFogC.value.set(PNEBO.fog);w.voda.u.uFogD.value=PNEBO.fogD;
   const cist=(x,z,d=0)=>Math.hypot(x-GP[0],z-GP[1])>8+d&&Math.hypot(x-SL[0],z-SL[1])>8,uP=(x,z)=>Math.hypot(x-POLJE[0],(z-POLJE[1])/.86),uz=(x,z)=>Math.min(Math.abs(z-rijeka(x)),Math.hypot(x-MLAKA[0],z-MLAKA[1])),sad=(k,n,R,f,o)=>{const L=X.sij(r,n,R,f);p.polje(B[k].geometry,pm,L,o);return L;},zel=(a,b,k)=>C(a).lerp(C(b),r()).multiplyScalar(k),rub=(x,z)=>Math.hypot(x,z);
   /* paprati: uz vodu, po rubu polja i u mrljama */
   sad('paprat',3600,112,(x,z,h,s)=>h>.3&&s<.6&&cist(x,z,-3)&&uP(x,z)>POLJE[2]+3&&(uz(x,z)<20||fbm2(x*.055,z*.055,3,9)>-.06||rub(x,z)>72)&&{s:.6+r()*1.2,c:zel('#83a050','#a9b25e',1.5)},{far:62,cast:false});
@@ -37,10 +38,11 @@ export async function okolis(X){const{w,t,r,KM,pm,sm,S}=X,B={...X.B,stablo:{geom
   sad('zelenatrava',700,104,(x,z,h)=>h>-.28&&h<.55&&Math.hypot(x-SL[0],z-SL[1])>9&&fbm2(x*.07,z*.07,2,4)>-.05&&{s:.7+r()*1.1,c:zel('#6f8f46','#94a455',1.5)},{far:70,cast:false});
   /* otisci divova u blatu: okrugla stražnja stopala idu u paru */{const L=[],g=new THREE.LatheGeometry([[0,-.035],[.20,-.03],[.27,0],[.34,.045],[.46,.01],[.56,-.03]].map(([a,b])=>new THREE.Vector2(a,b)),16),n=g.attributes.position.count,c=new Float32Array(n*4);for(let i=0;i<n;i++){const d=Math.hypot(g.attributes.position.getX(i),g.attributes.position.getZ(i)),k=d<.24?.45:.85;c.set([.36*k,.165*k,.092*k,1],i*4);}g.setAttribute('color',new THREE.BufferAttribute(c,4));g.userData.own=true;
     for(let i=0;i<PUT.length;i++){const[a,b]=PUT[i],[c1,d1]=PUT[(i+1)%PUT.length],l=Math.hypot(c1-a,d1-b),ux=(c1-a)/l,uy=(d1-b)/l,ry=Math.atan2(-uy,ux);for(let s=1;s<l;s+=1.15){if(r()<.16)continue;const q=(Math.round(s/1.15)%2?1:-1)*(.52+r()*.1),x=a+ux*s-uy*q,z=b+uy*s+ux*q,h=t.y(x,z);if(h>.1)L.push({x,z,y:h+.035,ry,s:.82+r()*.25,c:[1,1,1]});}}p.polje(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,envMapIntensity:.3,side:2}),L,{far:58,cast:false});}
-  gnijezda(X);return{cist,uP};}
-/** polje gnijezda: plitka udubina, obod od iskopane zemlje i dvadesetak ili tridesetak jaja */
-export function gnijezda(X){const{w,t,r}=X,p=w.prikaz,P=[[0,-.02],[.34,-.01],[.55,.06],[.70,.21],[.82,.25],[.98,.16],[1.18,.05],[1.42,-.05]].map(([a,b])=>new THREE.Vector2(a,b)),g=new THREE.LatheGeometry(P,30);{const q=g.attributes.position,c=new Float32Array(q.count*4);for(let i=0;i<q.count;i++){const x=q.getX(i),z=q.getZ(i),d=Math.hypot(x,z),k=1+.07*noise2(x*4,z*4,3);q.setXYZ(i,x*k,q.getY(i)*(1+.5*noise2(x*3,z*3,8)),z*k);const m=d<.55?.50:d<.95?.86:.98,b=m*(.92+.16*noise2(x*9,z*9,5));c.set([.36*b,.165*b,.092*b,1],i*4);}g.setAttribute('color',new THREE.BufferAttribute(c,4));g.computeVertexNormals();g.userData.own=true;}
-  const gm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,envMapIntensity:.3,side:2});p.polje(g,gm,GN.map(q=>({x:q.x,z:q.z,y:t.y(q.x,q.z)+.03,s:q.r/.56,ry:q.a})),{far:150});
+  if(gn)gnijezda(X);return{cist,uP};}
+/** jedna udubina s obodom od iskopane zemlje */
+export function udubina(){const P=[[0,-.02],[.34,-.01],[.55,.06],[.70,.21],[.82,.25],[.98,.16],[1.18,.05],[1.42,-.05]].map(([a,b])=>new THREE.Vector2(a,b)),g=new THREE.LatheGeometry(P,30);{const q=g.attributes.position,c=new Float32Array(q.count*4);for(let i=0;i<q.count;i++){const x=q.getX(i),z=q.getZ(i),d=Math.hypot(x,z),k=1+.07*noise2(x*4,z*4,3);q.setXYZ(i,x*k,q.getY(i)*(1+.5*noise2(x*3,z*3,8)),z*k);const m=d<.55?.50:d<.95?.86:.98,b=m*(.92+.16*noise2(x*9,z*9,5));c.set([.36*b,.165*b,.092*b,1],i*4);}g.setAttribute('color',new THREE.BufferAttribute(c,4));g.computeVertexNormals();g.userData.own=true;}return g;}
+/** polje gnijezda: u svakoj udubini dvadesetak ili tridesetak jaja */
+export function gnijezda(X){const{w,t,r}=X,p=w.prikaz,g=udubina(),gm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,envMapIntensity:.3,side:2});p.polje(g,gm,GN.map(q=>({x:q.x,z:q.z,y:t.y(q.x,q.z)+.03,s:q.r/.56,ry:q.a})),{far:150});
   const jg=new THREE.IcosahedronGeometry(.072,1);jg.userData.own=true;{const n=jg.attributes.position.count;jg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*4).fill(1),4));}const L=[];for(const q of GN){const n=17+r()*12|0,y=t.y(q.x,q.z)+.07;for(let i=0;i<n;i++){const a=i*2.4+q.a,e=Math.sqrt((i+.5)/n)*(q.r-.04);L.push({x:q.x+Math.cos(a)*e,z:q.z+Math.sin(a)*e,y:y+.03+(i<5?.05:0)+.02*r(),s:.92+r()*.2,ry:r()*6.28,c:C(['#d8c6a6','#c9b492','#bfa988','#ddcfb4'][r()*4|0]).toArray()});}}p.polje(jg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}),L,{far:52});
   /* jaja se ne gaze: igrač obilazi gnijezda */for(const q of GN)w.prepreka(q.x,q.z,.82);}
 /** najmanja udaljenost točke od trupa diva */
@@ -90,7 +92,7 @@ async function gradi(X){await stilPat;const{w,t,r,S,Z,st}=X;await okolis(X);cons
   async function zavrsetak(){await w.govor([{t:'Čekaj… čuješ li? U jednom gnijezdu nešto kuca!',gumb:'Idem bliže'}]);if(w.gotovo)return;await jaja();if(w.gotovo)return;w.app.vjestina('promatranje',2);}
   const g0=GN.reduce((a,b)=>Math.hypot(b.x+20,b.z-12)<Math.hypot(a.x+20,a.z-12)?b:a);w.tocka({pos:new V(g0.x,t.y(g0.x,g0.z),g0.z),r:2.6,dy:1.3,ikona:'srce',naziv:'Jaja koja kucaju',radnja:'Poslušaj',vidi:60,uvjet:()=>!!Z.foto&&!cut,akcija:jaja});
   X._go={k1,ka,ti,kop,pas,ml,ga,idiK,jaja,sklon,get cut(){return cut;}};
-  return{mete,tijela:[ka,...ga],zivotinje:{ti:[kop,...ti.filter(q=>q!==kop)],ka:[ka],ga},sve:zavrsetak,pocetak(){},dispose:()=>{hud.remove();w.ui.classList.remove('studio');},
+  return{mete,tijela:[ka,...ga],zivotinje:{ti:[kop,...ti.filter(q=>q!==kop)],ka:[ka],ga},sve:zavrsetak,pocetak(){ulaz(X,{x:-58.5,z:26.5,cut:()=>cut,uvoz:()=>import('./patagonija-zivot.js')});},dispose:()=>{hud.remove();w.ui.classList.remove('studio');},
     tick(dt){dt=Math.min(dt,.05);divovi(dt);if(!cut)lovac(dt);mladi(dt);male(dt);nebo(dt);const k=k1.st,juri=k==='juri',mas=k==='mase',uz=du<6.2;hb.textContent=cut?'':juri?uz?'Ostani uz diva!':'Vidi te! Trči do nogu titanosaura!':mas?'Ne usuđuje se bliže. Snimi ga!':k1.sl>.3?uz?'Gleda te, ali uz tebe je div':'Nešto je ugledao…':uz?'Uz diva si na sigurnom':'Zasad je mirno';hi.style.width=(juri&&!uz?100:mas?35:k1.sl*90)+'%';hud.classList.toggle('opasno',juri&&!uz);hud.hidden=cut||!Z.uvodP;zvuk.napetost(cut?.1:juri?uz?.5:clamp(1.15-k1.d/60,.5,1):mas?.4:k1.sl>.3?.35:0);}};}
 export const PRIJE={vel:330,seg:250,sjeme:33,nebo:PNEBO,h:hP,rub:RP,vrata:VR,start:START,tlo:'blato',glazba:'hellcreek_p',zvuk:{kukci:.5,vjetar:.4,voda:.25,daleko:.6},naslov:'Patagonija, kreda',mjestoF:'Argentina, kreda',vazna:'titanosaur',mokro:.2,kamen:'#ab7c62',
   ime:{titanosaur:'titanosaura',aucasaurus:'aukasaura',gasparinisaura:'gasparinisauru'},
