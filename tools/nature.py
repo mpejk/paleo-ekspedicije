@@ -65,7 +65,7 @@ def pine(seed=6):
 def bush(seed=7,cols=("#34522f","#86a05a"),nm="makija"):
     L=Leafy(seed)
     for k in range(5): a=k*1.3; c=A([np.cos(a)*.42,.38+.22*L.r.rand(),np.sin(a)*.42])*(1 if k else [0,1.5,0]); L.tuft(c,[.48,.40,.48],74,.17,cols,sway=.35)
-    return L.mesh(nm)
+    m=L.mesh(nm); m["v"][:,1]-=m["v"][:,1].min()+.15; return m   # grm stoji na tlu
 def grass(seed=8,cols=("#8b8a4a","#cfc27a"),h=.42,nm="trava",n=26):
     L=Leafy(seed); a,b=[hexc(x) for x in cols]
     for i in range(n): t=L.r.rand()*6.28; r=.16*np.sqrt(L.r.rand()); d=A([np.cos(t),0,np.sin(t)]); hh=h*(.6+.6*L.r.rand()); o=d*r; P=[o,o+d*hh*.12+[0,hh*.55,0],o+d*hh*.42+[0,hh*.95,0]]; L.strip(P,[.009,.007,.001],np.cross(d,[0,1.,0]),A([0,1.,0]),a,b*(.8+.4*L.r.rand()),(0,1))

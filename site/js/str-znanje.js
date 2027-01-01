@@ -12,7 +12,7 @@ const iduca=(d,i)=>NAGRADE.find(q=>q.u[0]==='m'&&q.u[1]===i&&!imaNagradu(d,q));
 /** terenska bilježnica jednog kraja: zapisano se može otvoriti, a za ostalo piše samo koliko čeka */
 function biljeznica(app,k,osvj){const d=app.st.d,Z=d.koraci[k],n=zapisano(d,k),S=svaZap(k),c=Z.cuv||0,i=ispitSpreman(d,k),q=NAGRADE.find(x=>x.u[0]==='c'&&x.u[1]===k&&!imaNagradu(d,x)),K=KRAJEVI.find(x=>x.id===k);const slika=v=>{const s=h('span.zap-i');s.style.setProperty('--zb',VRSTE_Z[v][1]);import('./zapazanja.js').then(m=>s.append(m.ikonaZ(v)));return s;};
   return h('details.pogl.bilj-k',{open:true},h('summary',h('span.pogl-i',ikona('knjiga')),h('span.pogl-n',h('b',`Bilježnica: ${K?.naziv||''}`),h('small',`${n} od ${S.length}`))),h('div.pogl-t',
-    i>=0?h('button.gumb.glavni',{type:'button',onclick:async()=>{zvuk.klik();const{ispit}=await import('./zapazanja.js');await ispit(app,document.body,k,i);osvj();}},`Na ispit: ${CUVAR[i][2].toLowerCase()}`):c<3&&h('p.bilj-n',`Do ispita: još ${trebaZa(k,c)-n}`),
+    i>=0?h('p.bilj-n.spr',ikona('zvijezda'),h('span',`Spreman je ispit: ${CUVAR[i][2].toLowerCase()}. Čeka te u kampu!`)):c<3&&h('p.bilj-n',`Do ispita: još ${trebaZa(k,c)-n}`),
     q&&h('p.pogl-n2',h('img',{src:`img/op/${q.id}.webp`,alt:'',width:52,height:52}),h('span',`Za ispit dobiješ: ${q.n.toLowerCase()}`)),
     Object.keys(VRSTE_Z).map(v=>{const L=S.filter(x=>x[1]===v),I=L.filter(x=>Z.zap[x[0]]);return L.length&&h('div',h('h3',`${VRSTE_Z[v][2]} ${I.length}/${L.length}`),I.length>0&&h('ul.bilj',I.map(x=>h('li',h('details',h('summary',slika(v),h('span',x[2])),h('p',x[4]))))));})));}
 export function znanje(app,okvir){const d=app.st.d,m=h('div.prir');

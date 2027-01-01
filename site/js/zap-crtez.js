@@ -1,0 +1,9 @@
+// Pomoćni potezi za crteže u radnjama: krugovi, crte, grude, zrnca. Sve u kvadratu od 100 jedinica.
+export const PI2=Math.PI*2,sl=s=>()=>{s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0;return((s^s>>>14)>>>0)/4294967296;};
+export const krug=(g,x,y,r,b,ry=r,k=0)=>{g.fillStyle=b;g.beginPath();g.ellipse(x,y,r,ry,k,0,PI2);g.fill();},crta=(g,t,b,s,zatv)=>{g.strokeStyle=b;g.lineWidth=s;g.lineCap=g.lineJoin='round';g.beginPath();t.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(zatv)g.closePath();g.stroke();};
+export const lik=(g,t,b)=>{g.fillStyle=b;g.beginPath();t.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();},krivo=(g,t,b,s)=>{g.strokeStyle=b;g.lineWidth=s;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...t[0]);for(let i=1;i<t.length-1;i++){const x=(t[i][0]+t[i+1][0])/2,y=(t[i][1]+t[i+1][1])/2;g.quadraticCurveTo(t[i][0],t[i][1],i===t.length-2?t[i+1][0]:x,i===t.length-2?t[i+1][1]:y);}g.stroke();};
+/** nepravilna gruda: točke na elipsi s pomakom */
+export const gr=(x,y,a,b,k,r,n=16)=>Array.from({length:n},(_,i)=>{const u=i/n*PI2,f=1+k*(r()-.5)*2;return[x+Math.cos(u)*a*f,y+Math.sin(u)*b*f];}),meko=(g,t,b)=>{g.fillStyle=b;g.beginPath();const n=t.length;for(let i=0;i<=n;i++){const p=t[i%n],q=t[(i+1)%n],x=(p[0]+q[0])/2,y=(p[1]+q[1])/2;i?g.quadraticCurveTo(p[0],p[1],x,y):g.moveTo(x,y);}g.fill();};
+export const pijes=(g,r,n,x,y,w,h,B)=>{for(let i=0;i<n;i++){g.fillStyle=B[i%B.length];g.fillRect(x+r()*w,y+r()*h,.5,.5);}};
+export const usnuli=(g,x,y,k=1)=>{krug(g,x,y,6.5*k,'#b98a52',4.6*k);krug(g,x-4.6*k,y+1.2*k,3.2*k,'#c39660',2.7*k);krivo(g,[[x+5.6*k,y+2*k],[x+2*k,y+5.4*k],[x-4*k,y+4.6*k]],'#8d6236',1.1*k);krug(g,x-3*k,y-1.4*k,1.3*k,'#a37542');crta(g,[[x-6.4*k,y+.8*k],[x-5.2*k,y+1.2*k]],'#3a2413',.5*k);};
+export const pore=(g,r,x,y,a,b,n,s=.9)=>{for(let i=0;i<n;i++){const u=r()*PI2,e=Math.sqrt(r());krug(g,x+Math.cos(u)*e*a,y+Math.sin(u)*e*b,s*(.5+r()*.8),'#6d4c2f');}};

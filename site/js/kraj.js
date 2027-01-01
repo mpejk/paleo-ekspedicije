@@ -9,7 +9,7 @@ import {kraj as meta} from './krajevi.js';
 import {NALAZI,ZNACKE} from './podaci.js';
 import {zvuk} from './zvuk.js';
 import {nosi} from './nagrade.js';
-import {zapazanja,ispit} from './zapazanja.js';
+import {zapazanja} from './zapazanja.js';
 import {zapisano,ispitSpreman,svaZap} from './zap-podaci.js';
 const V=THREE.Vector3,dan=()=>Math.floor(Date.now()/864e5);
 export async function ucitajKraj(id){const K=meta(id),M=(await import(`./krajevi/${id.slice(2)}.js`)).default;await stil;
@@ -53,7 +53,7 @@ async function gradi(w,K,M){const D=M.danas,p=w.prikaz;p.atmosfera(D.nebo);const
   const DN=dan(),mask=()=>Math.floor((Z.dn||0)/8)===DN?Z.dn%8:0;if(Object.keys(Z.skr).length>=K.skriveno.length){const q=rng(DN*13+5);for(let i=0;i<3;i++){let x,z,n=0;do{const a=q()*6.28,e=30+q()*(D.rub.R-60);x=D.rub.sx+Math.cos(a)*e;z=D.rub.sz+Math.sin(a)*e;}while((t.slope(x,z)>.45||D.zabrana?.(x,z))&&n++<60);const id=K.skriveno[q()*K.skriveno.length|0];if(!(mask()>>i&1))skriven(id,x,z,.10+q()*.05,async k=>{await izbliza(k);Z.dn=DN*8+(mask()|1<<i);st.spremi();w.app.vjestina('trazenje',2);const o=3-[0,1,2].filter(j=>mask()>>j&1).length;w.obavijest('Novi primjerak za muzej',o?`Danas čeka još ${o===1?'jedan':'dva'}.`:'Našlo se sve za danas. Sutra vjetar otkriva nove!','torba');});}}
   /* ---------- kamp ---------- */
   const[sx,sz]=D.kamp.sanduk;w.tocka({pos:X.na(sx,sz),r:2.6,dy:1.4,ikona:'kartica',naziv:()=>spremna(d).length?'Ploča otkrića: spremno!':'Ploča otkrića',radnja:'Otvori ploču',vidi:18,uvjet:()=>kartice(d).length>1&&!X.prisila,akcija:()=>ploca(w)});
-  /* čuvarski ispit iz vlastitih bilješki */const tI=w.tocka({pos:X.na(sx,sz),r:3,dy:2.1,ikona:'zvijezda',naziv:'Čuvarski ispit',radnja:'Na ispit',vidi:40,uvjet:()=>ispitSpreman(d,K.id)>=0&&!X.prisila,akcija:()=>ispit(w.app,w.ui,K.id,ispitSpreman(d,K.id))});
+  /* čuvarski ispit iz vlastitih bilješki */const tI=w.tocka({pos:X.na(sx,sz),r:3,dy:2.1,ikona:'zvijezda',naziv:'Čuvarski ispit',radnja:'Na ispit',vidi:40,uvjet:()=>ispitSpreman(d,K.id)>=0&&!X.prisila,akcija:()=>{setTimeout(()=>X.zapT?.teren(),30);}});
   if(D.geri){const[x,z,a]=D.geri[0];w.tocka({pos:X.na(x+Math.cos(a)*3.1,z-Math.sin(a)*3.1),r:2,dy:1.8,ikona:'srce',naziv:'Jurta',radnja:'Odmori se',vidi:16,uvjet:()=>sn.n<NAJ&&!X.prisila,akcija:async()=>{await mrak(w,()=>sn.vrati(NAJ));w.obavijest('Odmor ti je vratio snagu','Topli čaj čini čuda.','srce');}});}
   const V0=D.kamp.vrata,ns=()=>K.koraci.filter(([k])=>k!=='foto'&&Z[k]).length;if(ns()>=3)kp.otvori();
   const tV=w.vremeplov({pos:X.na(V0[0],V0[1]),r:3.2,dy:3.9,vidi:30,spremno:()=>ns()>=3&&!X.prisila,jos:()=>[{t:X.prisila?'Ne sada! Prvo se skloni.':`Vremeplov pokreću tvoja otkrića. Istraži još ${3-ns()===1?'jedno nalazište':3-ns()===2?'dva nalazišta':'tri nalazišta'}.`,gumb:'Idem'}],kamo:()=>w.exp.proslost(w,{portal:true})});

@@ -28,6 +28,9 @@ export const NAGRADE=[
  {id:'cuvar',s:'glava',n:'Čuvarski šešir',t:'Brončani list na prednjoj strani.',u:['c','k_alberta',1]},
  {id:'lisica',s:'prat',n:'Mala lisica',t:'Iz jazbine u Alberti. Prati te posvuda.',u:['c','k_alberta',2]},
  {id:'zmajic',s:'prat',n:'Mali ledeni zmaj',t:'Cryodrakon koji leti iznad ramena.',u:['c','k_alberta',3]},
+ {id:'malgai',s:'glava',n:'Mongolska kapa',t:'Krzneni rub za ledene pustinjske noći.',u:['c','k_gobi',1]},
+ {id:'skocko',s:'prat',n:'Mongolski skočimiš',t:'Skače za tobom, a kad stane, osluškuje.',u:['c','k_gobi',2]},
+ {id:'shuvu',s:'prat',n:'Mala Shuvuuia',t:'Noćni lovac veličine kokoši.',u:['c','k_gobi',3]},
  {id:'pruge',s:'auto',n:'Trkaće pruge',t:'Za najbrže u pustinji.',u:['u','k_gobi']}];
 export const SLOT={lice:'Naočale',glava:'Na glavi',majica:'Majica',ruke:'Ruke',leda:'Leđa',noge:'Čizme',trag:'Trag',rep:'Rep',prat:'Pratitelj',auto:'Vozilo'};
 export const nagrada=id=>NAGRADE.find(q=>q.id===id);

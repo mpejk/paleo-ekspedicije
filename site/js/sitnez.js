@@ -17,7 +17,7 @@ function lisica(){const k=M('#c8662a',.85),b=M('#f6efe2',.9),c=M('#2a1d16',.85),
 const VR={sisavac,guster,lisica};
 /** sitna životinja koja pase, osluškuje i bježi. sluti: 0 mirna, 1 bježi. */
 export class Sitna{
-  constructor(vrsta,{teren,x,z,s=1,moze=()=>true,sjeme=1}){this.vrsta=vrsta;const o=VR[vrsta]();this.o=o;this.obj=o.obj;this.obj.scale.setScalar(s);this.teren=teren;this.moze=moze;this.pos=this.obj.position;this.pos.set(x,teren.y(x,z),z);this.r=rng(sjeme*37+3);this.yaw=this.r()*6;this.v=0;this.t=this.r()*5;this.f=this.r()*6;this.sluti=0;this.st='pase';this.dom=[x,z];this.c=null;this.ce=1+this.r()*2;this.bj=0;}
+  constructor(vrsta,{teren,x,z,s=1,moze=()=>true,sjeme=1}){this.vrsta=vrsta;const o=typeof vrsta==='function'?vrsta():VR[vrsta]();this.o=o;this.obj=o.obj;this.obj.scale.setScalar(s);this.teren=teren;this.moze=moze;this.pos=this.obj.position;this.pos.set(x,teren.y(x,z),z);this.r=rng(sjeme*37+3);this.yaw=this.r()*6;this.v=0;this.t=this.r()*5;this.f=this.r()*6;this.sluti=0;this.st='pase';this.dom=[x,z];this.c=null;this.ce=1+this.r()*2;this.bj=0;}
   prema(x,z,v,dt,k=6){const a=Math.atan2(-(z-this.pos.z),x-this.pos.x);this.yaw+=clamp(angDiff(this.yaw,a)*k,-7,7)*dt;this.v=damp(this.v,v,6,dt);return Math.hypot(x-this.pos.x,z-this.pos.z);}
   /** Pl: položaj lovca; buka 0–1 raste s brzinom; vraća true u trenutku kad pobjegne */
   slusaj(P,buka,dt){const d=Math.hypot(P.x-this.pos.x,P.z-this.pos.z),R=3.4+10*buka;if(this.st==='bijeg')return false;this.sluti=clamp(this.sluti+(d<R?(.28+1.2*(1-d/R))*(buka<.12?.35:1):-.45)*dt,0,1);if(this.sluti>=1){this.st='bijeg';this.bj=2.7;this.kut=Math.atan2(this.pos.z-P.z,this.pos.x-P.x);return true;}return false;}
