@@ -5,6 +5,7 @@ import {el,ikona,izmijesaj} from './ikone.js';
 import {zvuk} from './zvuk.js';
 import {NALAZI,NALAZ_EKSP} from './podaci.js';
 import {KRAJEVI,poziv,kraj} from './krajevi.js';
+import * as prosli from './prosli.js';
 import {ploca,kartice,spremna,stil} from './kartice.js';
 /* ---------- natpis od pločica ---------- */
 /** najvažnija stvar o svakom izlošku, u jednoj kratkoj rečenici */
@@ -50,9 +51,13 @@ export function radio(w,S,{x,y,z,gotovih,own=o=>o}){const st=w.app.st,d=st.d,mat
   const K=w.app.mozeKraj?poziv(d,gotovih):null,D=!K&&w.app.mozeKraj?dojava(d):null;let zv=0,t=0,za=5+Math.random()*4,sl=0;const ko=K||D;
   const kreni=async q=>{const P=d.pozivi||(d.pozivi={});if(K)P[K.id]=1;else P['dn_'+D.id]=dan();st.spremi();zv=0;tk.gotov=1;w.makni(tk);w.zadatak('',null);if(q)w.app.izadji('#teren-'+ko.id);else{if(K)w.obavijest('Zapisano na karti',`${K.naziv} te čeka. Kreni kad želiš, kroz vrata.`,'karta',{k:'radio'});w.osvjezi?.();}};
   const javi=async()=>{if(tk.gotov||w.zauzet)return;w.q('.obavijest[data-k=radio]')?.remove();zv=0;zvuk.sum(0,.3,.05,1500,.6);const ime=LIK[ko.lik],L=K?K.zove:[{t:'Vjetar je noćas opet radio! Vire nove kosti.'},{t:'Dođi po njih prije sljedeće oluje.'}];const q=await w.govor(L.map((l,i)=>({...l,tko:ime,sl:ko.lik,...(i===L.length-1?{gumb:'Krećem!',ne:'Kasnije'}:{})})));await kreni(q);};
+  /* ljudi iz prošlosti javljaju se kad s terena nitko ne zove; njihovi se prizori mogu i ponovno poslušati */
+  let Q=null,pr=0,br=0,svoj=false;const odjavi=()=>{zv=0;if(svoj){svoj=false;w.zadatak('',null);}w.osvjezi?.();};const javiP=async()=>{if(!Q||w.zauzet)return;const q=Q;Q=null;w.q('.obavijest[data-k=radio]')?.remove();odjavi();zvuk.sum(0,.3,.05,1500,.6);prosli.stigao(st);await prosli.poziv(w,q.id);t=0;};
   const tk=w.tocka({pos:new THREE.Vector3(x+.9,0,z),r:1.6,dy:1.75,vidi:40,ikona:'radio',naziv:'Radio zvoni!',radnja:'Javi se',uvjet:()=>!!ko&&zv>0&&!tk.gotov,akcija:javi});
-  return{tk,javi,ko,get zvoni(){return zv>0;},tick(dt){if(!ko||tk.gotov||w.zauzet)return;t+=dt;if(!zv&&t>za){zv=1;w.obavijest('Radio zvoni!',K?'Netko te treba na terenu.':`Zove ${LIK[ko.lik].split(' ')[0]}.`,'radio',{gumb:'Javi se',radnja:javi,traje:26,k:'radio'});w.zadatak('Javi se na radio kraj vrata',tk);sl=0;}
-    if(zv){if((sl-=dt)<0){sl=3.4;zvoni();}const b=Math.sin(U.uTime.value*9)>0?1:.1;lm.emissiveIntensity=b*2.4;G.rotation.x=Math.sin(U.uTime.value*46)*.012*(sl>2.7?1:0);}}};}
+  const tp=w.tocka({pos:new THREE.Vector3(x+.9,0,z),r:1.6,dy:1.75,vidi:40,ikona:'radio',naziv:'Radio zvoni!',radnja:'Javi se',uvjet:()=>!!Q,akcija:javiP});w.tocka({pos:new THREE.Vector3(x+.9,0,z),r:1.5,dy:1.75,vidi:9,ikona:'radio',naziv:'Radio',radnja:'Poslušaj opet',uvjet:()=>!zv&&!Q&&prosli.LJUDI.some(q=>prosli.javioSe(d,q.id)),akcija:()=>prosli.popis(w)});
+  return{tk,javi,ko,javiP,get prosli(){return Q;},get zvoni(){return zv>0&&!Q;},tick(dt){if(w.zauzet)return;t+=dt;const teren=ko&&!tk.gotov;if(teren&&!zv&&t>za){zv=1;w.obavijest('Radio zvoni!',K?'Netko te treba na terenu.':`Zove ${LIK[ko.lik].split(' ')[0]}.`,'radio',{gumb:'Javi se',radnja:javi,traje:26,k:'radio'});w.zadatak('Javi se na radio kraj vrata',tk);sl=0;}
+    if(!teren&&!Q&&t>(ko?40:18)&&(pr-=dt)<0){pr=3;if(!w._ak&&!w.q('.obavijest.vazna')&&(Q=prosli.naRedu(d))){zv=1;br=0;sl=0;w.obavijest('Radio zvoni!',Q.zove,'radio',{gumb:'Javi se',radnja:javiP,traje:26,k:'radio'});if(!w.zad){svoj=true;w.zadatak('Javi se na radio kraj vrata',tp);}}}
+    if(zv){if((sl-=dt)<0){sl=Q&&br>7?16:3.4;br++;zvoni();}const b=Math.sin(U.uTime.value*9)>0?1:.1;lm.emissiveIntensity=b*2.4;G.rotation.x=Math.sin(U.uTime.value*46)*.012*(sl>(Q&&br>7?15.3:2.7)?1:0);}else lm.emissiveIntensity=.05;}};}
 export const LIK={bolor:'Bolor Ganbat',tom:'Tom Whitford',elena:'Elena Cruz'};
 /* ---------- ploča otkrića na zidu ---------- */
 export function zidPloca(w,S,{x,z,platno,noc}){const d=w.app.st.d,n=()=>kartice(d).length;if(n()<2||!w.app.mozeKraj)return null;

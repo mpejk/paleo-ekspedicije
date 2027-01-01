@@ -3,14 +3,14 @@ import {THREE,clamp,damp,Nebo,U} from './jezgra.js';
 import {Studio} from './studio.js';
 import {el} from './ikone.js';
 import {zvuk} from './zvuk.js';
+import {stilP} from './prosli-stil.js';
 import {mirno,tisina} from './trenutak.js';
-const stil=new Promise(r=>{if(document.querySelector('link[data-prosli]'))return r();const l=document.createElement('link');l.rel='stylesheet';l.href='css/prosli.css';l.dataset.prosli='1';l.onload=l.onerror=()=>r();document.head.append(l);});
 export const V3=THREE.Vector3;
 /**
  * pozornica(w,{bg,bg2,sir,dub,vis,c,el,az,sjena},fn): fn(X) gradi prizor; X.gotovo(r) ga zatvara. Vraća r ili null ako je igrač preskočio.
  * X: S scena, cam, key glavno svjetlo, petlja(fn), uputa(t), gleda({sir,dub,vis,c,el,az}), prst {on,x,y}, na {dn,mv,up}, ravnina(y), tocka(m), tiho(s), kraj({...})
  */
-export async function pozornica(w,o,fn){await stil;const p=w.prikaz,st=new Studio(p,{pod:false,bg:o.bg||'#2a2320',bg2:o.bg2||'#171311'}),S=st.scene,cam=new THREE.PerspectiveCamera(o.fov||34,1,.05,o.daleko||90),ui=el('div','prosli'),cv=p.canvas;let ziv=true,res,kraja=0,X=null;const kraj=new Promise(r=>res=r);
+export async function pozornica(w,o,fn){await stilP();const p=w.prikaz,st=new Studio(p,{pod:false,bg:o.bg||'#2a2320',bg2:o.bg2||'#171311'}),S=st.scene,cam=new THREE.PerspectiveCamera(o.fov||34,1,.05,o.daleko||90),ui=el('div','prosli'),cv=p.canvas;let ziv=true,res,kraja=0,X=null;const kraj=new Promise(r=>res=r);
   const q=st.key.shadow.camera,sj=o.sjena||2;q.left=q.bottom=-sj;q.right=q.top=sj;q.near=.2;q.far=sj*9;q.updateProjectionMatrix();st.key.position.set(-sj*1.2,sj*2.6,sj*1.1);
   /* vanjski prizor: nebo, sunce i izmaglica */let neb=null;if(o.nebo){const n=o.nebo;S.background=null;neb=new Nebo({sunSize:0,...n.sky});S.add(neb.mesh);S.fog=new THREE.FogExp2(n.fog,n.fogD);S.environmentIntensity=n.env??.55;st.key.color.set(n.sunCol||'#fff1d6');st.key.intensity=n.sunI??3;S.children.forEach(l=>{if(l.isDirectionalLight&&l!==st.key)l.intensity=.25;});S.add(new THREE.HemisphereLight(n.hemiSky||'#cfe3ee',n.hemiGround||'#9a8a70',n.hemiI??.9));}
   /* kamera: zadani pravokutnik uvijek stane u slobodni dio zaslona */

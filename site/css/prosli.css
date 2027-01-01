@@ -11,3 +11,9 @@
 .pros-k .izvor{font-size:14.5px;color:#4d666c}
 @media(max-height:480px){.pros-g{left:auto;right:max(12px,var(--de));bottom:max(16px,var(--dolje));transform:none}.hud .pros-van{top:calc(var(--vrh) + 52px)}.pros-u{font-size:17px;padding:9px 16px}}
 @media(prefers-reduced-motion:reduce){.pros-u.nova{animation:none}}
+.pros-l{display:grid;gap:8px;max-height:min(46vh,420px);overflow-y:auto;margin:6px 0 2px}
+.pros-b{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 12px 6px 8px;border:2px solid #c9d6d4;border-radius:14px;background:#fff;color:var(--tinta,#132b31);font:inherit;text-align:left;cursor:pointer}
+.pros-b img{width:48px;height:48px;border-radius:50%;flex:none}
+.pros-b b{display:block;font:700 17px/1.2 var(--natpis)}
+.pros-b span span{font-size:15.5px;color:#4d666c}
+@media(min-width:620px){.pros-l{grid-template-columns:1fr 1fr}}

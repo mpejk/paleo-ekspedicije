@@ -50,4 +50,12 @@ export const IZVORI_K={
   ['Paleobiology Database: Dinosaur Park Formation','https://paleobiodb.org','Koje su životinje i biljke nađene u ovim slojevima.'],
   ['GBIF: opažanja životinja i biljaka u parku','https://www.gbif.org','Današnje životinje i biljke.']]};
 /** izvori za ono što je igrač dosad upoznao */
-export const izvoriKrajeva=d=>{const K=Object.keys(IZVORI_K).filter(k=>d.koraci?.[k]?.uvod);return K.length?[...K.flatMap(k=>IZVORI_K[k]),...IZVORI_K.metode]:null;};
+/* ljudi koji se javljaju na radio */
+export const IZVORI_P={
+ buckland:[['Gordon, E. O. (1894): The Life and Correspondence of William Buckland, str. 217','https://blogs.bl.uk/untoldlives/2019/05/the-geologist-and-the-tortoise.html','Kornjača na tijestu; navod donosi Britanska knjižnica.'],['Chelichnus','https://en.wikipedia.org/wiki/Chelichnus','Što o tim tragovima znamo danas.']],
+ sue:[['History: SUE, the T. rex','https://www.history.com/articles/sue-tyrannosaurus-rex-facts','Nalaz u Južnoj Dakoti 1990.']],
+ zofia:[['Institute of Paleobiology PAN: ekspedicije u Gobi','https://www.paleo.pan.pl/research-department/excavations/gobi-desert-mongolia.html','Poljsko-mongolske ekspedicije od 1963. do 1971.'],['Wible, J. R., Rougier, G. W.: Kryptobaatar. Acta Palaeontologica Polonica 48','https://app.pan.pl/article/item/app48-273.html','Lubanje malih sisavaca iz Bajan Dzaka.']],
+ wiffen:[['Te Ara: Wiffen, Joan','https://teara.govt.nz/biographies/6w4/wiffen-joan','Kralježak na stolu Ralpha Molnara i prvi dinosaur Novog Zelanda.']],
+ kramberger:[['Hrčak: o nalazima i slojevima Krapine','https://hrcak.srce.hr/file/1864','Oznake slojeva na nalazima.'],['Virginia Tech: Dragutin Gorjanović-Kramberger','https://pressbooks.lib.vt.edu/paleoanthropology/chapter/dragutingorjanovic-kramberger/','Iskop od 1899. do 1905.']],
+ anning:[['Geological Society: Plesiosaurus dolichodeirus','https://www.geolsoc.org.uk/the-library/online-exhibitions/Mary-Anning-and-the-Geological-Society/reconstruction-of-life/plesiosaurus-dolichodeirus','Nalaz iz prosinca 1823.'],['Scientific American: Mary Anning','https://www.scientificamerican.com/article/mary-anning-paleontology/','Cuvierova sumnja i pukotina na dnu vrata.'],['Natural History Museum: Mary Anning','https://www.nhm.ac.uk/discover/mary-anning-unsung-hero.html','Život, litice i odroni.']]};
+export const izvoriKrajeva=d=>{const K=Object.keys(IZVORI_K).filter(k=>d.koraci?.[k]?.uvod),P=Object.keys(IZVORI_P).filter(k=>d.prosli?.[k]).flatMap(k=>IZVORI_P[k]);return K.length||P.length?[...K.flatMap(k=>IZVORI_K[k]),...(K.length?IZVORI_K.metode:[]),...P]:null;};
