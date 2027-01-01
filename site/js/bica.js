@@ -47,7 +47,7 @@ export class Cetveronozac extends Osnova{
     this.tail.forEach((k,i)=>b[k].rotation.set(0,-this.turn*.16-Math.sin(p*TAU-.6-i*.5)*(.02+.01*i)*mv+Math.sin(this.t*.55-i*.55)*.03,Math.sin(this.t*.4-i*.4)*.01-(i<2?this.pit*.35:0)));}
 }
 export class Zmija extends Osnova{
-  constructor(m,o){super(m,o);this.seg=Object.keys(this.b).filter(k=>/^s\d/.test(k)).sort((a,b)=>+a.slice(1)-+b.slice(1));this.d=this.seg.map(k=>-this.rest[k].x);this.len=this.d.at(-1)+.3;this.trail=[];this.lift=0;this.liftT=0;this.waterY=null;this.w=0;}
+  constructor(m,o){super(m,o);/* položaj glave vodi se zasebno: kosti su već u koordinatama svijeta */this.pos=v3();this.seg=Object.keys(this.b).filter(k=>/^s\d/.test(k)).sort((a,b)=>+a.slice(1)-+b.slice(1));this.d=this.seg.map(k=>-this.rest[k].x);this.len=this.d.at(-1)+.3;this.trail=[];this.lift=0;this.liftT=0;this.waterY=null;this.w=0;}
   reset(x,z,yaw){this.pos.set(x,0,z);this.yaw=yaw;this.trail=[];const n=260,st=this.len*this.s*1.25/n;for(let i=0;i<n;i++){const a=yaw+Math.sin(i*st*.9)*.7;const p=this.trail.at(-1)||v3().set(x,0,z);this.trail.push(v3().set(p.x-Math.cos(a)*st,0,p.z+Math.sin(a)*st));}}
   ground(x,z){let y=this.teren?this.teren.y(x,z):0;if(this.waterY!=null)y=Math.max(y,this.waterY-.16*this.s);return y;}
   tick(dt){this.t+=dt;this.jaw=damp(this.jaw,this.jawT,7,dt);this.lift=damp(this.lift,this.liftT,1.8,dt);this.lookY=damp(this.lookY,this.lookYT,2,dt);this.yaw+=this.turn*dt;this.w+=dt*this.v*1.05;const a=this.yaw+Math.cos(this.w)*.62*smooth(0,.4,this.v);this.pos.x+=Math.cos(a)*this.v*dt;this.pos.z-=Math.sin(a)*this.v*dt;
