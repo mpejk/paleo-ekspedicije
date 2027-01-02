@@ -1,6 +1,6 @@
 /* veliki krajevi: srca, kartice znanja, ploča otkrića, bolnica i male akcijske igre */
 .snaga{position:absolute;left:max(12px,var(--lj));top:calc(var(--vrh) + 56px);display:flex;gap:1px;pointer-events:none;filter:drop-shadow(0 1px 3px #06262ecc)}.snaga .ik{width:21px;height:21px;color:#ff5a3c;stroke:#fff;stroke-width:1.6}.snaga .ik.prazno{color:#0a2e3799}.snaga.malo .ik:not(.prazno){animation:kuca .8s infinite}@keyframes kuca{50%{transform:scale(1.18)}}.snaga.udar{animation:tresi .4s}.snaga.dobro{animation:iskoci .3s}@keyframes tresi{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.zauzet .snaga,.studio .snaga,.foto .snaga{visibility:hidden}
+.zauzet .snaga:not(.sjaji),.studio .snaga,.foto .snaga{visibility:hidden}.snaga.sjaji{transform-origin:0 0;animation:srca-sj 1s ease-in-out infinite alternate;z-index:5}@keyframes srca-sj{from{transform:translateY(46px) scale(1.5)}to{transform:translateY(46px) scale(1.9)}}
 /* dok se svijet učitava srca se ne vide preko naslovnice; nova razina i dron ne dijele mjesto s obavijestima */
 .hud:has(>.bljesak.pun) .snaga{visibility:hidden}
 body:has(>.poruka) .hud :is(.zadatak,.usput,.obavijesti,.dron-b,.dron-n,.dron-p),.hud:has(.dron-u) :is(.obavijesti,.usput){visibility:hidden}

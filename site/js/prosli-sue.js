@@ -1,4 +1,5 @@
 // Pukla guma: šetnja s psom uz liticu. Komadići na tlu vode do kosti u stijeni.
+import {terenac} from './terenac.js';
 import {pozornica,polje,me,V3,THREE,clamp,damp,mirno} from './prosli-alat.js';
 import {smooth,noise2,fbm2,lerp,rng,dijelovi,skinMat,stoneMat,propMat,plantMat} from './jezgra.js';
 import {Pas} from './pas.js';
@@ -14,7 +15,7 @@ export async function sue(w){const nebo={sky:{top:'#3f86c4',mid:'#8fbfe0',hor:'#
   g.setAttribute('color',new THREE.BufferAttribute(C,4));g.computeVertexNormals();const tm=skinMat({scale:.55,bump:.55,cell:0});const lit=me(g,tm);S.add(lit);
   /* ravnica na vrhu, da se iza ruba vidi trava */const vr=me(new THREE.PlaneGeometry(DUL+40,16,40,4).rotateX(-Math.PI/2),'#a9a06c',{roughness:1});{const a=vr.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i)+DUL/2,zz=a.getZ(i);const[y,z]=poz(x,1);a.setXYZ(i,x,y-.02+(zz+8)*-.0+.06*noise2(x,zz,2),z-8+zz+.25);}vr.geometry.computeVertexNormals();}S.add(vr);
   /* tlo */const ty=(x,z)=>.10*fbm2(x*.25,z*.3,3,5)+.5*smooth(.9,-.3,z)*(.6+.4*noise2(x*.5,2,4))-.03,tl=new THREE.PlaneGeometry(DUL+50,22,260,70).rotateX(-Math.PI/2);{const a=tl.attributes.position,C2=new Float32Array(a.count*4),t0=new THREE.Color('#a89c82'),t1=new THREE.Color('#8d8570'),t2=new THREE.Color('#9a9463');for(let i=0;i<a.count;i++){const x=a.getX(i)+DUL/2,z=a.getZ(i)+9.5;a.setXYZ(i,x,ty(x,z),z);c.copy(t0).lerp(t1,.5+.5*fbm2(x*.4,z*.4,3,2)).lerp(t2,smooth(3,8,z)*.7*(.5+.5*noise2(x*.5,z*.5,4)));C2.set([c.r,c.g,c.b,.95],i*4);}tl.setAttribute('color',new THREE.BufferAttribute(C2,4));tl.computeVertexNormals();}const tlo=me(tl,skinMat({scale:.7,bump:.4,cell:0}));tlo.castShadow=false;S.add(tlo);
-  const[KA,BI,TK,TR]=await Promise.all([dijelovi('stijene'),dijelovi('bilje'),dijelovi('trex-kostur'),dijelovi('terenac')]);if(!X.ziv)return;
+  const[KA,BI,TK,TR]=await Promise.all([dijelovi('stijene'),dijelovi('bilje'),dijelovi('trex-kostur'),terenac()]);if(!X.ziv)return;
   const sipaj=(ge,m,n,f)=>{const im=new THREE.InstancedMesh(ge,m,n),O=new THREE.Object3D();for(let i=0;i<n;i++){f(O,i);O.updateMatrix();im.setMatrixAt(i,O.matrix);}im.castShadow=im.receiveShadow=true;im.frustumCulled=false;S.add(im);return im;};
   const sm=stoneMat();for(const[k,n,a,b]of[['kamen0',90,.05,.22],['kamen1',80,.05,.20],['kamen3',240,.06,.22]])sipaj(KA[k].geometry,sm,n,(O)=>{const x=-6+r()*(DUL+12),z=.1+Math.pow(r(),1.8)*6.5,s=a+r()*r()*(b-a);O.position.set(x,ty(x,z)+s*.12,z);O.rotation.set(r()*3,r()*6,r()*3);O.scale.setScalar(s);});
   const pm=plantMat({amp:.05});for(const[k,n,a,b]of[['kadulja',34,.35,.7],['trava',260,.5,.95]])if(BI[k])sipaj(BI[k].geometry,pm,n,O=>{let x,z;do{x=-6+r()*(DUL+12);z=1.0+r()*7;}while(k==='kadulja'&&(Math.abs(x-KX)<3.2||z>3.4));O.position.set(x,ty(x,z),z);O.rotation.set(0,r()*6,0);O.scale.setScalar(a+r()*(b-a));});
