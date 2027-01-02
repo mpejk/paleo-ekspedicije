@@ -13,10 +13,10 @@
    ]
   },
   {
-   "n": "Vindija, kost koja je progovorila",
+   "n": "Tko je živio uz ljude?",
    "t": [
-    "U špilji Vindiji, u Varaždinskoj županiji, nađene su kosti neandertalaca u kojima se sačuvala DNK. Iz tri takve kosti znanstvenici su 2010. sastavili prvi nacrt neandertalskog genoma.",
-    "Vođa tog istraživanja, Svante Pääbo, dobio je 2022. Nobelovu nagradu. Kost iz hrvatske špilje pomogla je otkriti da mnogi današnji ljudi nose malen dio neandertalske DNK."
+    "Uz ognjišta u Krapini ostale su i kosti životinja: Merckova nosoroga, špiljskog medvjeda, dabra i jelena. Mamuta među njima nema. To je trag da je tada bilo toplo i da je oko špilje rasla šuma.",
+    "Najdublji je sloj donio potok. U njemu je nađeno mnogo ostataka dabra, a danas potok teče 25 metara niže."
    ],
    "pokus": "Pogledaj svoje kutnjake u ogledalu i usporedi ih sa zubima psa ili mačke. Po čemu bi paleontolog znao tko jede biljke, a tko meso?"
   },
@@ -46,7 +46,7 @@
    "neandertalac",
    "Neanderthal",
    "ni-AN-der-tal",
-   "Vrsta ljudi koja je živjela u Europi prije nas i s nama.",
+   "Davni stanovnik Europe. U Krapini je živio prije oko 130 000 godina.",
    "život"
   ],
   [
@@ -106,11 +106,11 @@
    "i": "ld4",
    "k": "slojevi",
    "r": 2,
-   "t": "Zašto se u špilji Vindiji sačuvala DNK, a u kostima dinosaura nije?",
+   "t": "Zašto se u smrznutom mamutu sačuvala DNK, a u kostima dinosaura nije?",
    "o": [
     "Dinosauri su mnogo stariji",
     "Dinosauri nisu imali DNK",
-    "U špiljama uopće nema zraka",
+    "U ledu uopće nema zraka",
     "Dinosauri su bili preveliki",
     "DNK se čuva samo u zubima"
    ],
@@ -163,7 +163,7 @@
   {
    "id": "ledeno",
    "t": "Tko je živio u Hrvatskoj u ledeno doba?",
-   "r": "mamut leden neandert krapin vindij špiljsk medvjed",
+   "r": "mamut leden neandert krapin špiljsk medvjed",
    "m": [
     "Pogodi tko je u Krapini nosio nakit od orlovih pandži?",
     [
@@ -177,7 +177,7 @@
    ],
    "o": [
     "Živjeli su neandertalci, mamuti, vunasti nosorozi i špiljski medvjedi. U Krapini je nađeno gotovo 900 ostataka neandertalaca.",
-    "U špilji Vindiji sačuvala se i njihova DNK. Iz nje je sastavljen prvi nacrt neandertalskog genoma."
+    "Uz ljude su u Krapini živjeli Merckov nosorog, medvjed i dabar. Tada je bilo toplo!"
    ],
    "v": [
     "#zadaci-krapina",
@@ -227,8 +227,8 @@
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356571"
   ],
   [
-   "Green i sur. (2010): A Draft Sequence of the Neandertal Genome",
-   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5100745"
+   "Krapina: europska baština, nalazište i muzej",
+   "https://culture.ec.europa.eu/european-heritage-label/krapina-neanderthal-site"
   ]
  ]
 }

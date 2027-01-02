@@ -14,14 +14,13 @@ export const CVOR={
  prot:{o:'korijen',i:1,r:5.2,n:'Oklop izvana',dio:'Tijelo',h:'Kolutići ili ljuska?',s:'Njima je oklop izvana.',g:{trilobit:['rezanj'],mekusci:['ljustura']}},
  mekusci:{o:'prot',i:1.5,r:9,n:'Mekušci',dio:'Ljuska',h:'Ima li ljuska pregrade ili dva dijela?',s:'Ljuska im raste zajedno s njima.',g:{amonit:['komore'],rudist:['ljusture']}},
  deut:{o:'korijen',i:20,r:3.4,n:'Kostur iznutra',dio:'Tijelo',h:'Zvijezda ili kralježnica?',s:'Kostur im je ispod kože.',kad:'više od 500 milijuna godina',pr:'Vjerojatno je bio malen i mekan.',g:{jezinac:['pet'],kraljeznjaci:['kraljez']}},
- kraljeznjaci:{o:'deut',i:20.5,r:6.2,n:'Kralježnjaci',dio:'Kostur',h:'Je li to prava kost ili hrskavica s kolutovima?',s:'Svi imaju kralježnicu. Opipaj svoju!',kad:'više od 400 milijuna godina',pr:'Bila je to riba.',g:{hrskavicnjace:['hrskavica'],amnioti:['kost']}},
+ kraljeznjaci:{o:'deut',i:20.5,r:6.2,n:'Kralježnjaci',dio:'Kostur',h:'Je li to prava kost ili hrskavica s kolutovima?',s:'Svi imaju kralježnicu. Opipaj je psu!',kad:'više od 400 milijuna godina',pr:'Bila je to riba.',g:{hrskavicnjace:['hrskavica'],amnioti:['kost']}},
  hrskavicnjace:{o:'kraljeznjaci',i:4.5,r:11,n:'Morski psi i raže',dio:'Škrge',h:'Jesu li prorezi sa strane ili s donje strane?',s:'Kostur im je od hrskavice, kao tvoje uho.',g:{megalodon:['skrgestrana'],onchopristis:['skrgetrbuh']}},
  amnioti:{o:'kraljeznjaci',i:21,r:9.4,n:'Sisavci i gmazovi',dio:'Glava i koža',h:'Broji rupe iza oka. Ili pogledaj: dlaka ili ljuske?',s:'Ovdje su se razišli sisavci i gmazovi.',kad:'oko 320 milijuna godina',pr:'Bio je malen i nalik na guštera.',g:{sisavci:['jedna','dlaka'],gmazovi:['dvije','ljuske']}},
- sisavci:{o:'amnioti',i:7.4,r:35.9,n:'Sisavci',dio:'Zubi',h:'Jesu li prednji zubi izrasli u kljove?',s:'Stisni zube i opipaj sljepoočnicu: mišić prolazi kroz tvoju jednu rupu.',kad:'',pr:'Živio je vjerojatno još uz dinosaure. Bio je malen i dlakav.',g:{mamut:['kljove'],boreo:['bezkljova']}},
- boreo:{o:'sisavci',i:8.2,r:37.3,n:'Ljudi, psi i kitovi',dio:'Noga ili ruka',h:'Ima li nokte i palac?',s:'Psu si bliži rod nego mamutu!',g:{ti:['nokti'],zvijeri:['sapa','peraja','papak']}},
- zvijeri:{o:'boreo',i:9.4,r:38.7,n:'Rođaci kitova i pasa',dio:'Noga ili ruka',h:'Šapa? Ili papak, odnosno peraja?',s:'Kitovi i psi bliži su rod nego što izgleda.',g:{mesojedi:['sapa'],papkari:['peraja','papak']}},
+ sisavci:{o:'amnioti',i:8.5,r:35.9,n:'Sisavci',dio:'Zubi',h:'Jesu li prednji zubi izrasli u kljove?',s:'Svi imaju bar malo dlake, a mlade hrane mlijekom.',kad:'',pr:'Živio je vjerojatno još uz dinosaure. Bio je malen i dlakav.',g:{mamut:['kljove'],zvijeri:['bezkljova']}},
+ zvijeri:{o:'sisavci',i:9.4,r:38.7,n:'Rođaci kitova i pasa',dio:'Noga',h:'Šapa? Ili papak, odnosno peraja?',s:'Kitovi i psi bliži su rod nego što izgleda.',g:{mesojedi:['sapa'],papkari:['peraja','papak']}},
  mesojedi:{o:'zvijeri',i:8.5,r:41.9,n:'Zvijeri',dio:'Očnjak',h:'Je li okrugao ili plosnat kao nož?',s:'Psi i mačke imaju istog davnog pretka.',g:{pas:['ocnjakstozac'],homoterij:['ocnjaknoz']}},
- papkari:{o:'zvijeri',i:10.5,r:41,n:'Papkari i kitovi',dio:'Noga ili ruka',h:'Papak ili peraja?',s:'Preci kitova hodali su na papcima.',g:{bizon:['papak'],kit:['peraja']}},
+ papkari:{o:'zvijeri',i:10.5,r:41,n:'Papkari i kitovi',dio:'Noga',h:'Papak ili peraja?',s:'Preci kitova hodali su na papcima.',g:{bizon:['papak'],kit:['peraja']}},
  gmazovi:{o:'amnioti',i:23.7,r:11.2,n:'Gmazovi',dio:'Kralježak',h:'Traži dvije male kukice uz rub.',s:'Gušteri, kornjače, krokodili i dinosauri.',g:{titanoboa:['kukice'],arhe:['obican']}},
  arhe:{o:'gmazovi',i:24.3,r:12.6,n:'Kornjače i arhosauri',dio:'Rebra',h:'Jesu li rebra slobodna ili srasla?',s:'Kornjači je krokodil bliži rod nego gušter.',g:{kornjaca:['srasla'],arhosauri:['rebra']}},
  arhosauri:{o:'arhe',i:25,r:14.2,n:'Arhosauri',dio:'Gležanj',h:'Strši li peta prema natrag?',s:'Krokodili, pterosauri i dinosauri.',g:{krokodil:['peta'],orni:['sarka']}},
@@ -51,15 +50,14 @@ export const LIST={
  trilobit:{o:'prot',i:0,r:13,f:1,t:'Trilobiti su gledali kroz leće od kamena!'},
  amonit:{o:'mekusci',i:1,r:40,f:1,t:'Ljuska kao u puža, a bliži su mu lignja i hobotnica.'},
  rudist:{o:'mekusci',i:2,r:40,f:1,t:'Školjka koja je gradila grebene, i to usred današnje Istre.'},
- jezinac:{n:'Ježinac',o:'deut',i:3,r:46,f:1,ziv:1,t:'Ježinac ti je bliži rod nego rak ili puž. Kostur mu je ispod kože, kao tvoj!'},
- megalodon:{o:'hrskavicnjace',i:4,r:45.4,d:16,t:'Zmija ti je bliži rod nego morski pas!'},
+ jezinac:{n:'Ježinac',o:'deut',i:3,r:46,f:1,ziv:1,t:'Ježinac je bliži rod psu nego raku ili pužu. Kostur mu je ispod kože!'},
+ megalodon:{o:'hrskavicnjace',i:4,r:45.4,d:16,t:'Od golemog tijela uglavnom su ostali zubi. Hrskavica istrune!'},
  onchopristis:{o:'hrskavicnjace',i:5,r:36.7,d:3.6,t:'Izgleda kao morski pas s pilom, a zapravo je raža!'},
- mamut:{o:'sisavci',i:6,r:45.9,d:4.6,e:{amnioti:'dlaka'},t:'Najbliži mu je živi rođak azijski slon.'},
- ti:{o:'boreo',i:7,r:46,ziv:1,d:1.4},
- pas:{o:'mesojedi',i:8,r:46,ziv:1,d:1,e:{amnioti:'dlaka'},t:'Pas i kit bliži su rod jedan drugome nego tebi!'},
+ mamut:{o:'sisavci',i:7,r:45.9,d:4.6,e:{amnioti:'dlaka'},t:'Najbliži mu je živi rođak azijski slon.'},
+ pas:{o:'mesojedi',i:8,r:46,ziv:1,d:1,e:{amnioti:'dlaka'},t:'Pas i kit bliži su rod nego pas i mamut!'},
  homoterij:{o:'mesojedi',i:9,r:45.8,d:1.9,e:{amnioti:'dlaka'},t:'Daleki je rođak tigra. Odvojili su se prije više od 20 milijuna godina!'},
- bizon:{o:'papkari',i:10,r:45.9,d:3,e:{boreo:'papak',zvijeri:'papak'},t:'Bliži je rod kitu nego konju!'},
- kit:{o:'papkari',i:11,r:45,d:6,e:{boreo:'peraja'},t:'Prsti u peraji! Preci kitova hodali su kopnom.'},
+ bizon:{o:'papkari',i:10,r:45.9,d:3,e:{zvijeri:'papak'},t:'Bliži je rod kitu nego konju!'},
+ kit:{o:'papkari',i:11,r:45,d:6,t:'Prsti u peraji! Preci kitova hodali su kopnom.'},
  titanoboa:{o:'gmazovi',i:12,r:41.4,d:12.8,e:{amnioti:'ljuske'},t:'Zmije potječu od guštera koji su izgubili noge.'},
  kornjaca:{o:'arhe',i:13,r:41.4,d:2.3,e:{amnioti:'ljuske'},t:'Oklop su joj rebra. Zato iz njega nikad ne može izaći!'},
  krokodil:{o:'arhosauri',i:14,r:41.4,d:5.5,t:'Najbliži živi rođaci krokodila su ptice!'},
@@ -96,13 +94,13 @@ export const put=id=>{const L=[id];let o=(LIST[id]||CVOR[id]).o;while(o){L.unshi
 export const predak=(a,b)=>{const A=put(a),B=put(b);let k=0;while(A[k]===B[k]&&k<A.length)k++;return A[k-1];};
 /** trag koji životinja pokazuje na grananju */
 export const trag=(id,c)=>{const P=put(id),n=P[P.indexOf(c)+1];return LIST[id]?.e?.[c]||CVOR[c].g[n][0];};
-/** tko već stoji na stablu: ti uvijek */
-export const naStablu=d=>new Set(['ti',...Object.keys(d.stb?.l||{}).filter(i=>LIST[i])]);
-/** tko čeka: sve što je igrač snimio ili našao; vrabac i pas dođu sami */
-export function cekaju(d){const ima=new Set((d.nalazi||[]).map(n=>n.id)),s=naStablu(d),L=Object.keys(LIST).filter(i=>i!=='ti'&&!s.has(i)&&(i==='vrabac'?s.has('trex')||s.has('velociraptor')||s.has('citipati'):i==='pas'?s.size>3:ima.has(i)));
-  const red=['trex','triceratops','pterosaur','vrabac','pas'];return L.sort((a,b)=>(red.includes(a)?red.indexOf(a):9)-(red.includes(b)?red.indexOf(b):9));}
+/** tko već stoji na stablu: pas uvijek */
+export const naStablu=d=>new Set(['pas',...Object.keys(d.stb?.l||{}).filter(i=>LIST[i])]);
+/** tko čeka: sve što je igrač snimio ili našao; vrabac dođe sam */
+export function cekaju(d){const ima=new Set((d.nalazi||[]).map(n=>n.id)),s=naStablu(d),L=Object.keys(LIST).filter(i=>!s.has(i)&&(i==='vrabac'?s.has('trex')||s.has('velociraptor')||s.has('citipati'):ima.has(i)));
+  const red=['trex','triceratops','pterosaur','vrabac'];return L.sort((a,b)=>(red.includes(a)?red.indexOf(a):9)-(red.includes(b)?red.indexOf(b):9));}
 /** zagonetka: kome je a bliži rod, b ili c; prednost imaju parovi koji varaju izgledom */
-const VARA=[['krokodil','vrabac','titanoboa'],['kit','pas','megalodon'],['kit','ti','megalodon'],['pterosaur','stegosaurus','titanoboa'],['vrabac','trex','pterosaur'],['trex','vrabac','krokodil'],['trex','vrabac','triceratops'],['ti','jezinac','amonit'],['ti','titanoboa','megalodon'],['kornjaca','krokodil','titanoboa'],['krokodil','triceratops','titanoboa'],['velociraptor','vrabac','allosaurus'],['protoceratops','triceratops','velociraptor'],['ti','kit','titanoboa'],['triceratops','stegosaurus','trex'],['gorgosaurus','vrabac','allosaurus'],['euoplocephalus','stegosaurus','krokodil'],['diplodocus','trex','stegosaurus'],['pas','kit','kornjaca'],['edmontosaurus','parasaurolophus','trex'],['citipati','vrabac','protoceratops'],['spinosaurus','vrabac','krokodil'],['carcharodontosaurus','allosaurus','spinosaurus'],['onchopristis','megalodon','titanoboa'],['ti','titanoboa','onchopristis'],['trex','vrabac','aucasaurus'],['aucasaurus','vrabac','krokodil'],['gasparinisaura','edmontosaurus','velociraptor'],['titanosaur','diplodocus','edmontosaurus'],['archaeopteryx','vrabac','pterosaur'],['archaeopteryx','velociraptor','rhamphorhynchus'],['rhamphorhynchus','pterosaur','archaeopteryx'],['compsognathus','trex','gasparinisaura'],['vrabac','archaeopteryx','velociraptor'],['bizon','kit','pas'],['kit','bizon','megalodon'],['ti','pas','mamut'],['homoterij','pas','bizon'],['mamut','bizon','triceratops']];
+const VARA=[['krokodil','vrabac','titanoboa'],['kit','pas','megalodon'],['pterosaur','stegosaurus','titanoboa'],['vrabac','trex','pterosaur'],['trex','vrabac','krokodil'],['trex','vrabac','triceratops'],['pas','jezinac','amonit'],['pas','titanoboa','megalodon'],['kornjaca','krokodil','titanoboa'],['krokodil','triceratops','titanoboa'],['velociraptor','vrabac','allosaurus'],['protoceratops','triceratops','velociraptor'],['pas','kit','titanoboa'],['triceratops','stegosaurus','trex'],['gorgosaurus','vrabac','allosaurus'],['euoplocephalus','stegosaurus','krokodil'],['diplodocus','trex','stegosaurus'],['pas','kit','kornjaca'],['edmontosaurus','parasaurolophus','trex'],['citipati','vrabac','protoceratops'],['spinosaurus','vrabac','krokodil'],['carcharodontosaurus','allosaurus','spinosaurus'],['onchopristis','megalodon','titanoboa'],['mamut','titanoboa','onchopristis'],['trex','vrabac','aucasaurus'],['aucasaurus','vrabac','krokodil'],['gasparinisaura','edmontosaurus','velociraptor'],['titanosaur','diplodocus','edmontosaurus'],['archaeopteryx','vrabac','pterosaur'],['archaeopteryx','velociraptor','rhamphorhynchus'],['rhamphorhynchus','pterosaur','archaeopteryx'],['compsognathus','trex','gasparinisaura'],['vrabac','archaeopteryx','velociraptor'],['bizon','kit','pas'],['kit','bizon','megalodon'],['bizon','pas','mamut'],['homoterij','pas','bizon'],['mamut','bizon','triceratops']];
 export function zagonetke(d,n=5,r=Math.random){const s=naStablu(d),I=[...s],V=VARA.filter(t=>t.every(i=>s.has(i))),out=[],vid=new Set();const dod=(a,b,c)=>{const k=a+b+c;if(vid.has(k)||out.length&&out.at(-1).a===a)return;vid.add(k);out.push({a,b,c,kr:r()<.5});};
   const M=V.map(v=>[r(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);for(const v of M)if(out.length<n-1)dod(...v);for(let i=0;i<400&&out.length<n;i++){const[a,b,c]=[0,0,0].map(()=>I[r()*I.length|0]);if(new Set([a,b,c]).size<3)continue;const x=put(predak(a,b)).length,y=put(predak(a,c)).length;if(x>y)dod(a,b,c);else if(y>x)dod(a,c,b);}return out;}
 /* ---------- raspored u prostoru ---------- */

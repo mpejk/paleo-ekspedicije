@@ -9,7 +9,7 @@ import {TVRDNJE,STAROST,VELICINA} from './izazovi-podaci.js';
 let D={},FOSILI=[],VRSTE=[],RJECNIK=[];const poznato=d=>{D=d;FOSILI=SVI_F.filter(f=>nadjen(d,f.id));VRSTE=SVE_V.filter(v=>nadjen(d,v.id));RJECNIK=SVE_R.filter(r=>smije(d,r));};
 const DAN=()=>Math.floor(Date.now()/864e5),RAZ=[0,1,3,7,16,40],jedan=a=>a[Math.random()*a.length|0];
 const uzmi=(a,n,bez)=>izmijesaj(a.filter(x=>x!==bez)).slice(0,n);
-const lik=(id,alt='')=>{const i=slicica(id,alt);if(id==='iskra')i.src='img/iskra.webp';i.loading='eager';i.draggable=false;return i;};
+const lik=(id,alt='')=>{const i=slicica(id,alt);if(id==='iskra')i.src='img/iskra.webp';if(id==='pas')i.src='img/st/pas.webp';i.loading='eager';i.draggable=false;return i;};
 /* slika je pitanje (kako se zove?) ili odgovor (dodirni je) */
 const slikovna=()=>[...(FOSILI.length>3?FOSILI:[]).filter(f=>f.id!=='konkrecija'&&!f.id.startsWith('kraljezak_a')).map(f=>[f,FOSILI,'Što je na slici?',f.t]),...(VRSTE.length>3?VRSTE:[]).map(v=>[v,VRSTE,'Koja je ovo životinja?',`${v.lat}, „${v.zn}”.`])].map(([x,S,t,z])=>({i:'sl-'+x.id,k:'prepoznavanje',r:1,z,gen:()=>{const L=uzmi(S.filter(q=>q.id!=='konkrecija'),4,x),b={i:'sl-'+x.id,k:'prepoznavanje',r:1,z};return Math.random()<.6?{...b,t:`Dodirni: ${x.naziv}`,sl:[x.id,...L.slice(0,3).map(q=>q.id)],o:[x.naziv,...L.slice(0,3).map(q=>q.naziv)]}:{...b,s:x.id,t,o:[x.naziv,...L.map(q=>q.naziv)]};},slika:1}));
 const rijeci=()=>RJECNIK.flatMap((r,i)=>{const isti=RJECNIK.filter(x=>x[4]===r[4]);return[{i:'en-'+i,k:'jezik',r:1,t:`Engleski za „${r[0]}”?`,o:[r[1],...uzmi(isti,4,r).map(x=>x[1])],z:r[3],en:r[1]},{i:'hr-'+i,k:'jezik',r:2,t:`Što znači „${r[1]}”?`,o:[r[0],...uzmi(isti,4,r).map(x=>x[0])],z:r[3],en:r[1]}];});
@@ -60,7 +60,7 @@ function bijeg(app,tema){const st=app.st,O=okvir('bijeg'),CILJ=10,Q=runda(st,tem
   const tip=e=>{const n=+e.key;if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(n>=1&&n<=5)tijelo.querySelectorAll('.odg button')[n-1]?.click();};addEventListener('keydown',tip);
   window._kviz={get p(){return p;},get raz(){return raz;},set raz(v){raz=v;},get toc(){return toc;},get gotov(){return gotov;},Q};napredak();dalje();return O.strana('Bijeg');}
 /* ---------- dvoboj ---------- */
-function dvoboj(app,koji){const st=app.st,star=koji==='stariji',O=okvir('duel'),{poz}=O,B=(star?STAROST:VELICINA).filter(x=>x[0]==='iskra'||nadjen(D,x[0]));let niz=0,a=jedan(B),b=null,gotov=false,sat=0,tece=null,zadnji=[];const T=()=>Math.max(4,9-niz*.35);
+function dvoboj(app,koji){const st=app.st,star=koji==='stariji',O=okvir('duel'),{poz}=O,B=(star?STAROST:VELICINA).filter(x=>x[0]==='iskra'||x[0]==='pas'||nadjen(D,x[0]));let niz=0,a=jedan(B),b=null,gotov=false,sat=0,tece=null,zadnji=[];const T=()=>Math.max(4,9-niz*.35);
   const v=x=>x[2],tx=x=>star?(v(x)>=1000?`${br(v(x)/1000,1)} milijardi godina`:v(x)<1?`${br(v(x)*1000)} 000 godina`:`${br(v(x))} milijuna godina`):`${br(v(x),v(x)%1?1:0)} m`;
   const par=()=>{const min=niz<3?1.5:niz<7?1.25:1.12,L=B.filter(x=>x!==a&&!zadnji.includes(x[0])&&Math.max(v(x),v(a))/Math.min(v(x),v(a))>=min);b=jedan(L.length?L:B.filter(x=>x!==a&&v(x)!==v(a)));zadnji=[a[0],b[0],...zadnji].slice(0,3);};
   const krug=()=>{if(gotov)return;par();O.br.textContent=niz;let rj=false;const P=Math.random()<.5?[a,b]:[b,a];const K=P.map(x=>h('button.d-k',{type:'button',onclick:()=>biraj(x)},h('div.d-s',lik(x[0])),h('b',x[1]),h('span','?')));

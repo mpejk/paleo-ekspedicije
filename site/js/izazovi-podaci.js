@@ -40,6 +40,6 @@ export const TVRDNJE=[
 export const STAROST=[
 ['stromatolit','Stromatoliti',3480,'Tvorile su ih bakterije'],['trilobit','Trilobiti',521,'Morski člankonošci'],['amonit','Amoniti',410,'Rođaci lignje'],['pterosaur','Pterosauri',219,'Prvi kralježnjaci koji su letjeli'],
 ['sauropod','Istarski sauropodi',145,'Dugovrati biljožderi'],['trex','Tiranosaur',68,'Kralj Hell Creeka'],['titanoboa','Titanoboa',60,'Golema boa iz Cerrejóna'],['numulit','Numuliti',60,'Svaki je jedna golema stanica'],
-['megalodon','Megalodon',20,'Najveći morski pas'],['kit','Zagrebački kit',13,'Nađen u Podsusedu'],['iskra','Ljudi',.3,'To smo mi']];
+['megalodon','Megalodon',20,'Najveći morski pas'],['kit','Zagrebački kit',13,'Nađen u Podsusedu'],['pas','Pas',.014,'S ljudima živi još od ledenog doba']];
 /* tko je dulji, u metrima */
 export const VELICINA=[['trex','Tiranosaur',12.3],['megalodon','Megalodon',16],['teropod','Istarski teropod',5.7],['triceratops','Triceratops i njegovi rođaci',8.5],['edmontosaurus','Edmontosaur',10.2],['kornjaca','Golema kornjača',2.3],['krokodil','Acherontisuchus',5.5],['kit','Zagrebački kit',6],['titanoboa','Titanoboa',12.8],['iskra','Čovjek',1.7],['sauropod','Istarski sauropod',16]];
