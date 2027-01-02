@@ -1,4 +1,5 @@
 // Pokretač ekspedicija: igrač, zadaci, razgovori, točke interesa, prijelazi kroz vrijeme.
+import {pisi} from './zapisnik.js';
 import {izmijesaj} from './ikone.js';
 import {THREE,Prikaz,Unos,damp,lerp,clamp,smooth,angDiff,U,ucitaj,napredak} from './jezgra.js';
 import {Istrazivac,KameraPrati} from './istrazivac.js';
@@ -32,7 +33,7 @@ export class Svijet{
   stani(v=true){if(!v===!this._stoji||this.gotovo)return;if(v){this._stoji={on:this.unos.on};this.zamrzniUnos();this.unos.on=false;this.prikaz.stop();}else{const s=this._stoji;this._stoji=null;this.unos.on=s.on;if(this.lvl?.glazba)zvuk.glazba(this.lvl.glazba);this.prikaz.start(dt=>this.tick(dt));}}
   spreman(){return!!this.lvl&&!this.gotovo&&!this._stoji&&!this.q('.bljesak').classList.contains('pun');}
   async dnevnik(u='#dnevnik'){if(!this.spreman())return;this.dnev.classList.remove('novo','zove');const{otvoriList}=await import('./app.js');await otvoriList(this,u);}
-  async stanka(){if(!this.spreman())return;const{izbor}=await import('./ui.js');const{imaNesto}=await import('./podaci.js');const tu=this.exp.id,muz=tu==='muzej',lab=tu==='lab';this.stani(true);const L=[['Nastavi igru','igraj',()=>{}]];if(this._X?.uKamp&&!this._X.prisila&&!this._X.uPoslu)L.push(['Natrag u kamp','kuca',()=>this._X.uKamp().then(()=>this.osvjezi?.())]);if(!muz&&(lab||imaNesto(this.app.st.d)))L.push(['Idi u muzej','muzej',()=>this.app.izadji('#teren-muzej')]);L.push(['Kako se krećem?','pitanje',()=>this.pomoc()],['Izađi iz igre','izlaz',()=>this.app.izadji()]);const q=await izbor('Stanka','Sve je spremljeno. Igra te čeka na istom mjestu.',L.map(x=>x.slice(0,2)),'stanka');if(this.gotovo)return;this.stani(false);L[q]?.[2]();}
+  async stanka(){if(!this.spreman())return;const{izbor}=await import('./ui.js');const{imaNesto}=await import('./podaci.js');const tu=this.exp.id,muz=tu==='muzej',lab=tu==='lab';this.stani(true);const L=[['Nastavi igru','igraj',()=>{}]];if(this._X?.uKamp&&!this._X.prisila&&!this._X.uPoslu)L.push(['Natrag u kamp','kuca',()=>this._X.uKamp().then(()=>this.osvjezi?.())]);if(!muz&&(lab||imaNesto(this.app.st.d)))L.push(['Idi u muzej','muzej',()=>this.app.izadji('#teren-muzej')]);L.push(['Kako se krećem?','pitanje',()=>this.pomoc()],['Prijavi grešku','oprez',()=>{this.stani(true);import('./prijava.js').then(m=>m.prijavi(this.app,this)).catch(e=>console.error(e)).finally(()=>this.stani(false));}],['Izađi iz igre','izlaz',()=>this.app.izadji()]);const q=await izbor('Stanka','Sve je spremljeno. Igra te čeka na istom mjestu.',L.map(x=>x.slice(0,2)),'stanka');if(this.gotovo)return;this.stani(false);L[q]?.[2]();}
   zamrzniUnos(){const u=this.unos;u.mx=u.mz=0;u.stick=null;u.pts.clear();u.keys.clear();const pl=this.q('.palica');pl.classList.remove('aktivna');pl.style.left=pl.style.top='';}
   /** točka interesa */
   tocka(o){const t={r:2.4,ikona:'oko',vidi:26,uvjet:()=>true,...o};t.ozn=el('div','oznaka');t.nz=typeof t.naziv==='function'?t.naziv:null;t.ozn.append(ikona(t.ikona),t.sp=el('span','',t.nz?t.nz():t.naziv));this.q('.oznake').append(t.ozn);this.tocke.push(t);return t;}
@@ -42,9 +43,9 @@ export class Svijet{
   /** prolazak kroz vrata pokreće istu radnju kao i gumb */
   vrata(P){if(this.mod==='vozilo')return;for(const t of this.tocke){if(!t.prolaz)continue;const d=Math.hypot(P.pos.x-t.pos.x,P.pos.z-t.pos.z),u=d<t.prolaz&&(this.mod!=='ronjenje'||Math.abs(P.pos.y-t.pos.y-1.1)<1.9);if(t.unutra===undefined)t.unutra=u;else if(!u){if(d>t.prolaz+.7)t.unutra=false;}else if(!t.unutra&&!this.zauzet&&!this._ak&&!this.studio){t.unutra=true;this.bliz=t;this.djeluj();return;}}}
   makni(t){t.ozn?.remove();this.tocke=this.tocke.filter(x=>x!==t);if(this.bliz===t)this.bliz=undefined;}
-  zadatak(txt,cilj=null){this.zad=txt?{txt,cilj}:null;const z=this.q('.zadatak');z.replaceChildren();if(txt){z.append(el('span','',txt));z.classList.remove('novi');void z.offsetWidth;z.classList.add('novi');}z.hidden=!txt;}
+  zadatak(txt,cilj=null){if(txt&&txt!==this.zad?.txt)pisi('zadatak',txt);this.zad=txt?{txt,cilj}:null;const z=this.q('.zadatak');z.replaceChildren();if(txt){z.append(el('span','',txt));z.classList.remove('novi');void z.offsetWidth;z.classList.add('novi');}z.hidden=!txt;}
   /** jedna radnja u isto vrijeme: brz dvostruki dodir ne smije pokrenuti dvije */
-  djeluj(){const t=this.bliz;if(!t||this.zauzet||this._ak)return;zvuk.klik();const r=t.akcija?.(t);if(r?.then){this._ak=r;r.catch(e=>console.error(e)).finally(()=>{if(this._ak===r)this._ak=null;});}}
+  djeluj(){const t=this.bliz;if(!t||this.zauzet||this._ak)return;zvuk.klik();pisi('radnja',`${t.radnja||''}: ${typeof t.naziv==='function'?t.naziv():t.naziv||''}`);const r=t.akcija?.(t);if(r?.then){this._ak=r;r.catch(e=>console.error(e)).finally(()=>{if(this._ak===r)this._ak=null;});}}
   prepreka(x,z,r){this.prep.push([x,z,r]);}
   zamrzni(v=true){this.zauzet=v;this.unos.on=!v;if(v)this.zamrzniUnos();this.ui.classList.toggle('zauzet',v);}
   /* --- razgovor i pitanja --- */

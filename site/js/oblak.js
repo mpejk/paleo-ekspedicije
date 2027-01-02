@@ -12,7 +12,7 @@ let adrese=[],trazim=null,trazenKad=0,slusa=false,adresa='',app=null,slus=new Se
 const kljucevi=new Map();const kljuc=async t=>{if(!kljucevi.has(t))kljucevi.set(t,await S.importKey('raw',iz64(t),'AES-GCM',false,['encrypt','decrypt']));return kljucevi.get(t);};
 const zakljucaj=async(c,t)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),d=new Uint8Array(await S.encrypt({name:'AES-GCM',iv},await kljuc(c.kljuc),u8(t))),o=new Uint8Array(12+d.length);o.set(iv);o.set(d,12);return b64(o);};
 const otkljucaj=async(c,t)=>{const a=iz64(t);return new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:a.subarray(0,12)},await kljuc(c.kljuc),a.subarray(12)));};
-const zovi=async(m,p,b,o={})=>{const k=new AbortController(),t=setTimeout(()=>k.abort(),o.rok||12000);try{const r=await fetch(adresa+p,{method:m,headers:b?{'Content-Type':'application/json'}:undefined,body:b?JSON.stringify(b):undefined,signal:k.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});let j=null;try{j=await r.json();}catch{}return{s:r.status,j};}finally{clearTimeout(t);}};
+const zovi=async(m,p,b,o={})=>{const k=new AbortController(),t=setTimeout(()=>k.abort(),o.rok||12000);try{const r=await fetch(adresa+p,{method:m,headers:b||o.kljuc?{...(b&&{'Content-Type':'application/json'}),...(o.kljuc&&{'X-Kljuc':o.kljuc})}:undefined,body:b?JSON.stringify(b):undefined,signal:k.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});let j=null;try{j=await r.json();}catch{}return{s:r.status,j};}finally{clearTimeout(t);}};
 const javi=(s)=>{oblak.stanje=s;if(s==='ok')oblak.kad=Date.now();slus.forEach(f=>f(s));};
 /* u spremište ide samo dnevnik igrača koji je stvarno učitan; dok se igrač mijenja, tuđi napredak ne smije pod novo ime */
 const svoj=()=>{const p=igraci.akt;return p?.c&&p.k===app.st.k?p:null;};
@@ -30,6 +30,8 @@ export const oblak={stanje:'',kad:0,nov:false,get radi(){return!!adresa&&!!S;},
     trazim=null;if(adresa){if(window.spremno!==undefined){this.pokreni().catch(e=>console.warn(e));slus.forEach(f=>f(this.stanje));}}return this.radi;})());},
   /** proba cijelog puta: šifriraj, spremi, pročitaj, obriši */
   async proba(){const t=Date.now();if(!await this.trazi())return{ok:false,sto:'Spremište se još ne javlja.'};let c=null;try{c=await this.izImena('proba'+b64(crypto.getRandomValues(new Uint8Array(12))),'proba');const p=STAZA+c.id,tekst='dinosaur '+t;let r=await zovi('PUT',p,{v:0,d:await zakljucaj(c,tekst)});if(r.s!==200)return{ok:false,sto:`Spremanje nije uspjelo (${r.s}).`};r=await zovi('GET',p);if(r.s!==200||await otkljucaj(c,r.j.d)!==tekst)return{ok:false,sto:`Čitanje nije uspjelo (${r.s}).`};r=await zovi('DELETE',p);return r.s===200?{ok:true,ms:Date.now()-t}:{ok:false,sto:`Brisanje nije uspjelo (${r.s}).`};}catch{return{ok:false,sto:'Nema veze sa spremištem.'};}},
+  /** prijave grešaka nemaju veze s dnevnikom igrača, samo idu istim putem; null kad spremišta nema */
+  async posalji(m,p,b,kljuc){return await this.trazi()?zovi(m,p,b,{kljuc,rok:20000}):null;},
   /** ključ iz imena i životinje; isti na svakom uređaju */
   async izImena(ime,ziv){if(!S)return null;const p=await S.importKey('raw',u8(kljucImena(ime)+'|'+ziv),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u8('paleo-ekspedicije-'+IZDANJE.epoha),iterations:150000},p,512));return{id:b64(b.subarray(0,32)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),kljuc:b64(b.subarray(32))};},
   /** postoji li već dnevnik; null ako nema, inače sažetak */
