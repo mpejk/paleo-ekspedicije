@@ -81,6 +81,7 @@ node alati/provjeri.mjs
 - Pitanja za „Bijeg pred T. rexom” dolaze iz `site/js/pitanja.js`. Neka pitanje stane u jednu rečenicu, a objašnjenje u jednu do dvije.
 - Glazba nastaje na uređaju, bez datoteka: teme su u `site/js/glazba.js`.
 - Nasumični robot koji traži zastoje: `node testovi/majmun.cjs istra 390x700 45`.
+- Cijela igra s jednim dnevnikom: `node testovi/cijela.cjs <izlaz> 440x956 2300 <profil>` prolazi prve četiri ekspedicije do muzeja (s petim argumentom `nastavi` ide dalje gdje je stao), a `bash testovi/redom.sh <profil> <izlaz>` zatim svih osam krajeva, svaki put iz muzeja na poziv s radija.
 - Isti robot kao u Safariju na iPhoneu (igra ide ispod sata i adrese, gumbi ostaju u vidljivom dijelu): `IPHONE=1 node testovi/majmun.cjs istra 390x844 45`. Novi elementi sučelja zato koriste `var(--gore)` i `var(--dolje)` umjesto `env(safe-area-inset-…)`.
 
 ## Igrači i spremište dnevnika
@@ -89,7 +90,9 @@ Svako dijete upiše ime i odabere životinju. Isto ime i ista životinja otvaraj
 
 - Adrese spremišta su u `site/data/spremiste.json`. Stranica se sama spoji s prvom koja se javi. Dok se nijedna ne javlja, igra radi, a dnevnici ostaju na uređaju.
 - Spremište je Cloudflare Worker u mapi `spremiste`. Postavlja se samo pri svakoj promjeni grane `main`.
+- Spremište čuva i zadnje stanje svakog dana u kojem se igralo, za zadnjih 7 takvih dana. Nakon brisanja dnevnika kopije nestaju za tjedan dana. Gumb **Vrati iz kopije** na stranici „Za roditelje” dodaje u dnevnik sve što u njemu nedostaje.
 - Stanje veze i gumb **Provjeri** nalaze se na stranici „Za roditelje”.
+- Probe kopija: `node testovi/kopije.mjs` (dvanaest dana igranja, brisanje i čišćenje) i `node testovi/kopije-stranica.cjs <izlaz>` (obriši dnevnik, pa ga vrati na stranici „Za roditelje”).
 - Probe: `testovi/spoj.cjs` (četvero djece), `testovi/rub.cjs` (prekidi i istodobno igranje), `testovi/zivo.cjs` (objavljena stranica), `testovi/webkit.cjs` (pogon Safarija).
 
 ## Otvaranje i zaključavanje igre

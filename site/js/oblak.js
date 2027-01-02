@@ -45,7 +45,10 @@ export const oblak={stanje:'',kad:0,nov:false,get radi(){return!!adresa&&!!S;},
   async ostali(){if(!this.radi||ostaliRade)return false;ostaliRade=true;let novo=false;try{for(const p of igraci.svi){if(p===igraci.akt)continue;const d={...prazan(),...igraci.stanje(p)};if(!p.c){if(!d.lab&&!d.nalazi.length)continue;p.c=await this.izImena(p.ime,p.ziv);igraci.spremi();}
       await krug(p,d,()=>{novo=true;try{localStorage.setItem(p.k,JSON.stringify(d));}catch{}});await slikeGore(p,d,k=>slike.odIgraca(igraci.predmetak(p),k)).catch(()=>{});}}catch(e){if(!/abort|fetch|network|load failed/i.test(e.message+e.name))console.warn('oblak',e);}finally{ostaliRade=false;}if(novo)slus.forEach(f=>f(this.stanje));return novo;},
   async slika(k){const p=igraci.akt;if(!p?.c||!p.sl.includes(k)&&!app.st.d.zapisi.some(z=>z.id===k))return null;const r=await zovi('GET',`${STAZA}${p.c.id}/slike/${k}`);if(r.s!==200)return null;if(!p.sl.includes(k)){p.sl.push(k);igraci.spremi();}return otkljucaj(p.c,r.j.d);},
-  /** trajno briše dnevnik iz spremišta */
+  /** sigurnosne kopije: zadnje stanje svakog dana u kojem se igralo, za zadnjih 7 takvih dana */
+  async kopije(){const p=igraci.akt;if(!this.radi||!p?.c)return[];const r=await zovi('GET',`${STAZA}${p.c.id}/kopije`);if(r.s!==200)throw new Error('spremiste '+r.s);return r.j.kopije||[];},
+  async kopija(dan){const p=igraci.akt,r=await zovi('GET',`${STAZA}${p.c.id}/kopije/${dan}`);if(r.s!==200)throw new Error('spremiste '+r.s);return JSON.parse(await otkljucaj(p.c,r.j.d));},
+  /** briše dnevnik iz spremišta; njegove kopije nestaju tjedan dana poslije */
   async obrisi(p=igraci.akt){if(!this.radi||!p?.c)return true;const r=await zovi('DELETE',STAZA+p.c.id);return r.s===200;}
 };
 let ostaliRade=false;

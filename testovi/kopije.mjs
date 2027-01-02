@@ -1,0 +1,15 @@
+// node testovi/kopije.mjs: sigurnosne kopije u spremištu kroz izmišljene dane (sat i baza su lažni, kod je pravi)
+import {registerHooks} from 'node:module';
+registerHooks({resolve:(s,c,n)=>s==='cloudflare:workers'?{url:'data:text/javascript,export class DurableObject{constructor(c,e){this.ctx=c;this.env=e}}',shortCircuit:true}:n(s,c)});
+const {Dnevnik3}=await import('../spremiste/src/index.js');let los=0;const ok=(n,x,d='')=>{if(!x)los++;console.log(x?'ok  ':'LOŠE',n,x?'':JSON.stringify(d));};
+const M=new Map(),kl=x=>x===undefined?x:structuredClone(x);let budi=null,pad=false;const B={get:async k=>kl(M.get(k)),put:async(k,v)=>{if(pad&&k.startsWith('k:'))throw Error('puno');M.set(k,kl(v));},delete:async k=>M.delete(k),deleteAll:async()=>{M.clear();},setAlarm:async t=>{budi=t;}};
+let sada=Date.UTC(2027,0,2,9);Date.now=()=>sada;const D=new Dnevnik3({storage:B},{}),R=(m,sto='',s='',b=null)=>D.radi(m,sto,s,b),dan=864e5;let v=0;const pisi=async d=>{const r=await R('PUT','','',{v,d});if(r.s===200)v=r.x.v;return r;};
+await pisi('dan0-a');await pisi('dan0-b');ok('prvi dan još nema kopije',!(await R('GET','kopije')).x.kopije.length);
+for(let i=1;i<=11;i++){sada+=dan*(i===5?3:1);await pisi(`dan${i}-a`);await pisi(`dan${i}-b`);}
+let K=(await R('GET','kopije')).x.kopije;ok('ostaje zadnjih 7 dana igre',K.length===7,K);ok('svaka kopija je zadnje stanje svog dana',(await Promise.all(K.map(k=>R('GET','kopije',k.dan)))).map(r=>r.x.d).join()==='dan4-b,dan5-b,dan6-b,dan7-b,dan8-b,dan9-b,dan10-b',K);
+ok('stare kopije ne zauzimaju mjesto',[...M.keys()].filter(k=>k.startsWith('k:')).length===7,[...M.keys()]);ok('dnevnik je najnoviji',(await R('GET')).x.d==='dan11-b');ok('nepostojeća kopija',(await R('GET','kopije','2020-01-01')).s===404);
+sada+=dan;pad=true;const je=console.error;console.error=()=>{};ok('zapis prolazi i kad kopija ne uspije',(await pisi('dan12')).s===200&&(await R('GET')).x.d==='dan12');console.error=je;pad=false;
+await R('PUT','slike','f1',{d:'slika'});await R('PUT','slike','f2',{d:'druga'});await R('DELETE');ok('obrisan dnevnik se ne vidi',(await R('GET')).s===404&&!(await R('GET','slike')).x.slike.length&&(await R('GET','slike','f1')).s===404);K=(await R('GET','kopije')).x.kopije;ok('zadnje stanje prije brisanja je u kopiji',(await R('GET','kopije',K.at(-1).dan)).x.d==='dan12',K);ok('čišćenje za tjedan dana',budi===sada+7*dan,budi);
+v=0;ok('isti igrač može početi ponovno',(await pisi('novi')).s===200);ok('vraćena slika je opet tu',(await R('GET','slike','f1')).x.d==='slika'&&(await R('GET','slike')).x.slike.join()==='f1');sada=budi;await D.alarm();ok('novi dnevnik preživi čišćenje',(await R('GET')).x.d==='novi');ok('vraćena slika ostaje, nevraćena nestaje',(await R('GET','slike','f1')).x.d==='slika'&&!M.has('s:f2')&&!M.has('stare'));
+await R('DELETE');sada=budi;await D.alarm();ok('tjedan dana poslije brisanja nema ničega',M.size===0,[...M.keys()]);ok('brisanje nepostojećeg',(await R('DELETE')).s===200&&M.size===0);
+console.log(los?'LOŠE '+los:'SVE U REDU');process.exit(los?1:0);
