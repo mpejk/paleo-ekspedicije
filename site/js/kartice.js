@@ -88,7 +88,18 @@ export const KARTICE={
  hladno:['Hladno i cijelo','Smrznuto tijelo ne istrune. Kad se otopi, počne se kvariti.','zivot'],
  kljovnik:['Kljova je dnevnik','Svaki dan raste nov sloj, tanak kao papir.','kost'],
  adresa2:['Trava ima adresu','Tlo se razlikuje od kraja do kraja. Trag tla uđe u travu, pa u kljovu.','trag'],
- zavjetrina:['Topli veliki susjed','Male uši, kratak rep i gusta vuna čuvaju toplinu.','zivot']};
+ zavjetrina:['Topli veliki susjed','Male uši, kratak rep i gusta vuna čuvaju toplinu.','zivot'],
+ /* Krapina */
+ kipar:['Potok je kipar','Krapinica je izdubila špilju, a onda se urezala dvadeset pet metara niže.','zemlja'],
+ zaobljen:['Zaobljen kamen','Kamen zaobli samo voda. Gdje leže oblutci, nekad je tekao potok.','trag'],
+ tri_boje:['Tri boje ognjišta','Bijeli pepeo, pod njim crni ugljen, a dolje crvena zemlja.','zemlja'],
+ nagib:['Nagib crta na zubu','Dešnjak i ljevak ostave crte nagnute na različite strane.','trag'],
+ korijen:['Korijen još raste','Djetetu je korijen zuba kratak i na dnu otvoren.','kost'],
+ koso:['Svjetlo sa strane','Svjetlo odozgo sakrije ureze, a svjetlo sa strane ih otkrije.','trag'],
+ ladica:['Ladica puna tajni','Stara zbirka čeka nekoga tko će je ponovno dobro pogledati.','kost'],
+ klinovi_lica:['Klinovi na lubanji','Duljina klina kaže koliko je mesa bilo na kosti.','kost'],
+ radari:['Uši kao radari','Nosorog slabije vidi, ali uši okreće svaku na svoju stranu.','zivot'],
+ rub_kamena:['Udarac po rubu','Oštar odbojak odleti samo kad udariš blizu ruba.','trag']};
 export const OTKRICA=[
  {id:'nisan',p:'Što sve možeš saznati iz jedne kosti ili jednog traga?',d:['opseg','pila','korak'],z:'Opseg daje težinu, zub jelovnik, a korak brzinu. Mjerenje je supermoć!',m:['Mirna ruka','Praćka ti pokazuje dvostruko dulju putanju.','pracka']},
  {id:'oko',p:'Kako u hrpi kamenja prepoznati kost?',d:['spuzva','nizbrdo','jezik'],z:'Pratiš komadiće uzbrdo, tražiš rupice, a na kraju pomaže i jezik.',m:['Oštro oko','Skriveni nalazi zablistaju već izdaleka.','oko']},
@@ -109,7 +120,9 @@ export const OTKRICA=[
  {id:'knjiga',p:'Zašto su fosili iz Solnhofena tako cijeli?',d:['stranica','slano','nitko'],z:'Na slanom dnu bez kisika nitko ih nije dirao, a sitan mulj pokrio je i najtanje ticalo.',m:['Široki kist','Nalaz očistiš puno brže.','kist']},
  {id:'krilo',p:'Je li Archaeopteryx mogao letjeti?',d:['uztijelo','nalet','dvije'],z:'Najvjerojatnije jest, ali kratko i naglo, kao fazan. Kako je polijetao, još se ne zna.',m:['Sokolovo oko','Fotoaparat ti još jače približi životinju.','foto']},
  {id:'stepa',p:'Kakav je Klondike bio u ledeno doba?',d:['turpija','smocnica','datum'],z:'Hladna i suha stepa puna trave, gotovo bez drveća. To kažu zub, sjemenke i slojevi uz isti pepeo.',m:['Krznena kapa','Na hladnoći izdržiš dvostruko dulje.','srce']},
- {id:'ledenica',p:'Zašto su nalazi iz Klondikea tako cijeli?',d:['otopi','navlaka','hladno'],z:'Tlo se nije otopilo trideset tisuća godina. U ledu su ostali i koža, i dlaka, i navlaka roga.',m:['Jaka svjetiljka','Svjetiljka ti noću svijetli puno jače.','sunce']}];
+ {id:'ledenica',p:'Zašto su nalazi iz Klondikea tako cijeli?',d:['otopi','navlaka','hladno'],z:'Tlo se nije otopilo trideset tisuća godina. U ledu su ostali i koža, i dlaka, i navlaka roga.',m:['Jaka svjetiljka','Svjetiljka ti noću svijetli puno jače.','sunce']},
+ {id:'tragovi130',p:'Kako znamo što su ljudi radili u špilji?',d:['tri_boje','nagib','rub_kamena'],z:'Nitko nije ništa zapisao, ali tragovi govore. Ognjište, crte na zubima i kameno oruđe pričaju o jednom običnom danu.',m:['Tih korak','Životinje oko krapinske špilje čuju te dvostruko slabije.','sapa']},
+ {id:'zbirka',p:'Može li stara ladica dati novo otkriće?',d:['koso','ladica','korijen'],z:'Može! Orlove su kandže u ladici čekale više od sto godina. Novo svjetlo ili rendgen otkriju ono što nitko prije nije vidio.',m:['Pas istražitelj','Pas ti nanjuši skrivene nalaze iz dvostruko veće daljine.','sapa']}];
 /** ima li igrač sposobnost iz otkrića */
 export const moc=(d,id)=>!!d.spojeno?.[id];
 export const imaKarticu=(d,id)=>!!d.kartice?.[id]||!!KARTICE[id]?.[3]?.(d);

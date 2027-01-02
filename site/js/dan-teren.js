@@ -31,7 +31,7 @@ export async function zadatakDana(X){const{w,K,t,st}=X,d=st.d,M=danas(d);if(!M||
   async function iskop(){const L=K.skriveno.filter(k=>X.SI[k]),q=rng(M.D*7+3);await iskopaj(L[q()*L.length|0],{gumb:'U sanduk'});}
   X.dz={M,get radi(){return radi;},zad:()=>radi?radi.zad():!gotov&&zvan()?['Zadatak dana čeka u kampu',tk]:null,krug:()=>radi?.krug?.()||[],kreni};
   return{tick(dt){radi?.tick?.(dt);},dispose(){radi?.dispose?.();}};}
-const BOJE={k_gobi:['#cf7a4c','#b85c36','#e0a070'],k_alberta:['#b7a787','#8f8069','#d3c6a8'],k_morrison:['#b98a78','#94627a','#d5b49c'],k_kemkem:['#c8714a','#a8512f','#e0a277'],k_patagonija:['#b9785f','#96584a','#d3a48a'],k_solnhofen:['#dfcfa2','#c4b385','#efe3c2'],k_yukon:['#5d4c3d','#46392d','#7d6a55']};
+const BOJE={k_gobi:['#cf7a4c','#b85c36','#e0a070'],k_alberta:['#b7a787','#8f8069','#d3c6a8'],k_morrison:['#b98a78','#94627a','#d5b49c'],k_kemkem:['#c8714a','#a8512f','#e0a277'],k_patagonija:['#b9785f','#96584a','#d3a48a'],k_solnhofen:['#dfcfa2','#c4b385','#efe3c2'],k_yukon:['#5d4c3d','#46392d','#7d6a55'],k_krapina:['#b59c6c','#94784c','#d0bb8c']};
 /** kratko pismo s jednim gumbom: slika i dvije rečenice */
 export function list(w,{slika,naslov,tekst,gumb='Idem',ne=''}){w.zamrzni(true);return new Promise(res=>{const p=el('div','dz-l');p.setAttribute('role','dialog');p.setAttribute('aria-label',naslov);if(slika)p.append(slika);p.append(el('h3','',naslov),el('p','',tekst));const r=el('div','red');const zb=v=>{zvuk.klik();p.remove();w.zamrzni(false);res(v);};if(ne){const a=el('button','gumb',ne);a.type='button';a.onclick=()=>zb(false);r.append(a);}const b=el('button','gumb glavni',gumb);b.type='button';b.onclick=()=>zb(true);r.append(b);p.append(r);w.ui.append(p);b.focus({preventScroll:true});});}
 export {el,ikona};
