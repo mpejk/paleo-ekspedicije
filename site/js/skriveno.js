@@ -3,12 +3,12 @@ import {THREE,dijelovi,skinMat} from './jezgra.js';
 import {FOSILI} from './podaci.js';
 import {sjaj} from './eksp-zajednicko.js';
 import {zvuk} from './zvuk.js';
-import {naDohvatu} from './cudno.js';
+import {gotovo,josSkriveno,cudnoOvdje} from './sljedece.js';
 import {oblik} from './ui.js';
 export const SKRIVENI={istra:['stromatolit','pukotine','riplovi'],hellcreek:['riblja_ljuska','zub_raze','kraljezak_champsosaura'],cerrejon:['list_grickan','list_mahunarke','ugljen'],more:['usna_kost','zub_chubutensis','rebro_ugriz']};
 export const nadjeno=(st,e)=>{const s=st.d.koraci?.[e]?.skr||{};return SKRIVENI[e].filter(id=>s[id]).length;};
-/** iskren kraj ekspedicije: što ovdje još čeka */
-export const jos=(w,slobodno)=>{const e=w.exp.id,n=3-nadjeno(w.app.st,e);if(n>0)return`Dovršeno! Još ${n===1?'jedan skriveni nalaz':n===2?'dva skrivena nalaza':'tri skrivena nalaza'}: ${e==='more'?'traži sjaj na dnu':'pas zna gdje'}.`;if(naDohvatu(w.app.st.d,e).length)return'Dovršeno! Ali ovdje se događa nešto čudno. Šeći još malo.';return`Sve je istraženo. ${slobodno}`;};
+/** glavni je posao gotov: što ovdje još čeka i kamo dalje */
+export const jos=(w,tV,...L)=>{const e=w.exp.id,P=w.igrac?.pos,uD=o=>Math.hypot(o.x-P.x,o.z-P.z),/* gdje nema psa, u blizinu vodi strelica */n=P&&!w.pas&&w._skr?.filter(q=>!q.ima).sort((a,b)=>uD(a)-uD(b))[0];gotovo(w,[...L,josSkriveno(3-nadjeno(w.app.st,e),e==='more'?'Na dnu se nešto sjaji. Zaroni bliže.':w.pas?'Dodirni šapu. Pas zna gdje su.':'Slijedi strelicu, pa gledaj u tlo.',n?{r:9,pos:n.t.pos}:null),cudnoOvdje(w,tV)]);};
 const P={
 stromatolit:{t:'Tko je izgradio ovaj kamen?',o:['Sićušne bakterije, sloj po sloj','Koralji iz toplog mora','Valovi koji su nanosili pijesak','Morski puževi','Vjetar s kopna'],tocno:0,zasto:'Točno. Zovu se cijanobakterije i žive od sunčeve svjetlosti, kao biljke. Takve slojeve i danas grade u zaljevu Shark Bay u Australiji.',krivo:{1:'Koralji imaju sitne čaške. Ovdje vidiš samo tanke slojeve.',2:'Valovi bi slojeve raznijeli. Nešto ih je moralo zalijepiti.'}},
 pukotine:{t:'Kako su nastale ove pukotine?',o:['Blato se osušilo na suncu','Kamen je razbio potres','Kamen su izgrebale životinje','Pukao je na velikom mrazu','Probilo ga je korijenje'],tocno:0,zasto:'Točno. Voda se povukla, a blato se stisnulo i popucalo. Zato je dinosaur ovuda mogao proći pješice.',krivo:{1:'Od potresa bi pukotine bile duge i ravne. Ove zatvaraju male plohe.'}},
@@ -29,4 +29,4 @@ export async function skriveno(w,{skup,mjesta,voda=false,naNadjen}){const st=w.a
     if(voda){n.gl=new THREE.Sprite(sjaj());n.gl.position.set(x,y+.45,z);n.gl.scale.setScalar(0);w.prikaz.scene.add(n.gl);}
     if(!n.ima)n.t=w.tocka({pos:new THREE.Vector3(x,y,z),r:1.9,vidi:voda?6:2.4,dy:.9,ikona:voda?'ruka':'sapa',naziv:voda?'Nešto neobično':'Skriveni nalaz',radnja:'Pregledaj',uvjet:()=>!n.ima,akcija:async()=>{w.igrac.klekT=1;await w.cekaj(.45);const g=new THREE.Mesh(D[id].geometry,m);g.castShadow=true;if(id==='zub_chubutensis')g.rotation.z=Math.PI;await w.pregled(g,{naslov:F.naziv,lat:F.lat,en:F.en,tekst:F.t,gumbi:['Dalje'],fill:innerWidth>innerHeight&&innerHeight>560?1.85:1.5,az:.3,el:['usna_kost','zub_chubutensis','rebro_ugriz','stromatolit','ugljen'].includes(id)?.25:.8});w.igrac.klekT=0;const ok=await w.pitanje(P[id]);n.ima=true;N[id]=1;st.spremi();w.makni(n.t);if(n.gl)n.gl.visible=false;w.app.vjestina('prepoznavanje',ok?2:1);w.nalaz(id);const uk=nadjeno(st,skup);
       if(uk===3){zvuk.nalaz();w.obavijest('Sva tri skrivena nalaza','Ova je ekspedicija pretražena do kraja.','sapa');}if(Object.keys(SKRIVENI).every(e=>nadjeno(st,e)===3))w.app.znacka('njuska');naNadjen?.(n);w.osvjezi?.();}});L.push(n);});
-  return{L,preostalo:()=>L.filter(n=>!n.ima),tick(t){if(voda)L.forEach((n,i)=>{if(!n.ima)n.gl.scale.setScalar(.12+.42*Math.max(0,Math.sin(t*1.5+i*2.2))**8);});}};}
+  w._skr=L;return{L,preostalo:()=>L.filter(n=>!n.ima),tick(t){if(voda)L.forEach((n,i)=>{if(!n.ima)n.gl.scale.setScalar(.12+.42*Math.max(0,Math.sin(t*1.5+i*2.2))**8);});}};}

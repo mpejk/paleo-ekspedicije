@@ -1,7 +1,7 @@
 // Rast: stupnjevi vještina, zadaci koji se sami računaju i sadržaj koji se otključava s razinom.
 import {PITANJA} from './pitanja.js';
 import {RJECNIK,ZADACI,RAZINE,smije} from './podaci.js';
-import {ZNANJE} from './iskra-znanje.js';
+import {ZNANJE} from './iskra-teme.js';
 import {ISTRAZIVANJA} from './istrazivanja.js';
 import {DANI} from './kalendar.js';
 import {MJESTA_UZIVO} from './mjesta.js';

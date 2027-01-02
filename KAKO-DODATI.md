@@ -60,7 +60,7 @@ Datum za kalendar „Na današnji dan” dodaje se ovako, a svaki dan u godini m
 | `datumi` | mjesec, dan, godina, naslov, tekst, poveznica, natpis poveznice |
 | `izvori` | obavezno, barem jedan |
 
-Mogu se dodati i `zadaci`, `istrazivanja`, `teme` i `mjesta`. Najlakše je kopirati postojeći paket, na primjer `ledeno-doba.json`, i zamijeniti tekst.
+Mogu se dodati i `zadaci`, `istrazivanja`, `teme` i `mjesta`. `teme` su pitanja za Iskru: polje `tm` kaže u koju temu idu (popis je na vrhu `site/js/iskra-teme.js`). Najlakše je kopirati postojeći paket, na primjer `ledeno-doba.json`, i zamijeniti tekst.
 
 ## Pravila za sadržaj
 
