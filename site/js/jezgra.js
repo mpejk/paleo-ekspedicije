@@ -22,7 +22,7 @@ function noiseTexture(){
   const n=256,d=new Uint8Array(n*n*4),r=rng(7),pts=[];const G=20;for(let i=0;i<G*G;i++)pts.push([(i%G+r())/G,(Math.floor(i/G)+r())/G]);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n,v=y/n,k=(y*n+x)*4;let f1=9,f2=9;const ci=Math.floor(u*G),cj=Math.floor(v*G);
     for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const q=pts[((cj+b+G)%G)*G+(ci+a+G)%G];let dx=Math.abs(q[0]-u),dy=Math.abs(q[1]-v);dx=Math.min(dx,1-dx);dy=Math.min(dy,1-dy);const e=Math.hypot(dx,dy)*G;if(e<f1){f2=f1;f1=e;}else if(e<f2)f2=e;}
-    d[k]=(fbm2(u*6,v*6,5,1,6)*.62+.5)*255;d[k+1]=(fbm2(u*24,v*24,3,9,24)*.6+.5)*255;d[k+2]=clamp((f2-f1)*1.5)*255;d[k+3]=(fbm2(u*3,v*3,4,21,3)*.75+.5)*255;}
+    d[k]=clamp(fbm2(u*6,v*6,5,1,6)*.62+.5)*255;d[k+1]=clamp(fbm2(u*24,v*24,3,9,24)*.6+.5)*255;d[k+2]=clamp((f2-f1)*1.5)*255;d[k+3]=clamp(fbm2(u*3,v*3,4,21,3)*.75+.5)*255;}
   const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t;
 }
 U.uNoise.value=noiseTexture();

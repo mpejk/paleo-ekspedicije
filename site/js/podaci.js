@@ -135,7 +135,7 @@ export const FOSILI=[
 ];
 // natuknice za sve što se u ekspedicijama može upisati u dnevnik
 VRSTE.push(...VRSTE_K);FOSILI.push(...FOSILI_K);for(const k of KRAJEVI)ZNACKE[k.id]=k.znacka;
-export const NALAZI=(()=>{const o={};for(const v of VRSTE)o[v.id]={naziv:v.naziv,lat:v.lat,en:v.en,ma:v.ma.map(x=>String(x).replace('.',',')).join(' do '),slika:v.id,t:v.t[0]};for(const f of FOSILI)o[f.id]={naziv:f.naziv,lat:f.lat,en:f.en,ma:f.ma,slika:f.id,t:f.t};
+export const NALAZI=(()=>{const o={};for(const v of VRSTE)o[v.id]={naziv:v.naziv,lat:v.lat,en:v.en,ma:v.kad||v.ma.map(x=>String(x).replace('.',',')).join(' do '),slika:v.id,t:v.t[0]};for(const f of FOSILI)o[f.id]={naziv:f.naziv,lat:f.lat,en:f.en,ma:f.ma,slika:f.id,t:f.t};
  o.otisak_teropod={naziv:'Otisak stopala teropoda',lat:'Theropoda indet.',en:'theropod footprint',ma:'oko 100',slika:'otisak',t:'Otisak dug 31 cm s tri uska prsta. Fosil traga, a ne tijela: pokazuje što je životinja radila.'};
  o.bedrena_trex={naziv:'Bedrena kost tiranosaura',lat:'Tyrannosaurus rex',en:'femur',ma:'68 do 66',slika:'bedrenaD',t:'Duga 1,3 metra. Iskopana iz pješčenjaka i spremljena u gips.'};
  o.kostur_trex={naziv:'Kostur tiranosaura',lat:'Tyrannosaurus rex',en:'skeleton',ma:'68 do 66',slika:'kostur',t:'Šesnaest dijelova na svojem mjestu. Leđa su vodoravna, a rep drži ravnotežu glavi.'};

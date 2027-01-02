@@ -77,7 +77,18 @@ export const KARTICE={
  nitko:['Dno bez ikoga','Bez kisika nema rakova ni crva da raznesu kosti.','zivot'],
  uztijelo:['Pera uz samo tijelo','Otkrila ih je tek ljubičasta svjetlost.','kost'],
  crno:['Boja iz zrnaca','Duguljasta zrnca u peru znače crnu boju.','zivot'],
- nalet:['Krilo kao u fazana','Takve kosti služe za kratke i nagle letove.','kost']};
+ nalet:['Krilo kao u fazana','Takve kosti služe za kratke i nagle letove.','kost'],
+ /* Klondike */
+ otopi:['Voda umjesto čekića','Mlaz otopi smrznuto blato, a kost ostane cijela.','zemlja'],
+ navlaka:['Navlaka na rogu','Od iste je tvari kao nokti. Inače istrune, a u ledu ostane.','kost'],
+ turpija:['Zub kao turpija','Tanki grebeni melju travu. Takav zub treba stepu.','kost'],
+ kvrge:['Zub s kvrgama','Kvrge drobe grančice. Takav zub treba šumu.','kost'],
+ smocnica:['Smočnica ispod zemlje','Sjemenke iz gnijezda kažu što je nekad raslo.','zivot'],
+ datum:['Pepeo je datum','Ispod bijele crte starije je, iznad nje mlađe.','zemlja'],
+ hladno:['Hladno i cijelo','Smrznuto tijelo ne istrune. Kad se otopi, počne se kvariti.','zivot'],
+ kljovnik:['Kljova je dnevnik','Svaki dan raste nov sloj, tanak kao papir.','kost'],
+ adresa2:['Trava ima adresu','Tlo se razlikuje od kraja do kraja. Trag tla uđe u travu, pa u kljovu.','trag'],
+ zavjetrina:['Topli veliki susjed','Male uši, kratak rep i gusta vuna čuvaju toplinu.','zivot']};
 export const OTKRICA=[
  {id:'nisan',p:'Što sve možeš saznati iz jedne kosti ili jednog traga?',d:['opseg','pila','korak'],z:'Opseg daje težinu, zub jelovnik, a korak brzinu. Mjerenje je supermoć!',m:['Mirna ruka','Praćka ti pokazuje dvostruko dulju putanju.','pracka']},
  {id:'oko',p:'Kako u hrpi kamenja prepoznati kost?',d:['spuzva','nizbrdo','jezik'],z:'Pratiš komadiće uzbrdo, tražiš rupice, a na kraju pomaže i jezik.',m:['Oštro oko','Skriveni nalazi zablistaju već izdaleka.','oko']},
@@ -96,7 +107,9 @@ export const OTKRICA=[
  {id:'rodiliste',p:'Kako su titanosauri čuvali jaja?',d:['razmak','pore','cetiri'],z:'Gradili su gnijezda jedno do drugoga i vraćali se. Jesu li jaja pokrili, o tome se još raspravlja.',m:['Siguran u krdu','Uz velikog biljojeda grabežljivac te teže primijeti.','stit']},
  {id:'zametak2',p:'Kako znamo čija su jaja iz Patagonije?',d:['ljuskica','cvijet','klinovi'],z:'Ljuska nije dovoljna. Tek su koža i zubići u jajetu odali dugovratog biljojeda.',m:['Oko mikroskopa','Dalekozor ti jače približi daleka mjesta.','dalekozor']},
  {id:'knjiga',p:'Zašto su fosili iz Solnhofena tako cijeli?',d:['stranica','slano','nitko'],z:'Na slanom dnu bez kisika nitko ih nije dirao, a sitan mulj pokrio je i najtanje ticalo.',m:['Široki kist','Nalaz očistiš puno brže.','kist']},
- {id:'krilo',p:'Je li Archaeopteryx mogao letjeti?',d:['uztijelo','nalet','dvije'],z:'Najvjerojatnije jest, ali kratko i naglo, kao fazan. Kako je polijetao, još se ne zna.',m:['Sokolovo oko','Fotoaparat ti još jače približi životinju.','foto']}];
+ {id:'krilo',p:'Je li Archaeopteryx mogao letjeti?',d:['uztijelo','nalet','dvije'],z:'Najvjerojatnije jest, ali kratko i naglo, kao fazan. Kako je polijetao, još se ne zna.',m:['Sokolovo oko','Fotoaparat ti još jače približi životinju.','foto']},
+ {id:'stepa',p:'Kakav je Klondike bio u ledeno doba?',d:['turpija','smocnica','datum'],z:'Hladna i suha stepa puna trave, gotovo bez drveća. To kažu zub, sjemenke i slojevi uz isti pepeo.',m:['Krznena kapa','Na hladnoći izdržiš dvostruko dulje.','srce']},
+ {id:'ledenica',p:'Zašto su nalazi iz Klondikea tako cijeli?',d:['otopi','navlaka','hladno'],z:'Tlo se nije otopilo trideset tisuća godina. U ledu su ostali i koža, i dlaka, i navlaka roga.',m:['Jaka svjetiljka','Svjetiljka ti noću svijetli puno jače.','sunce']}];
 /** ima li igrač sposobnost iz otkrića */
 export const moc=(d,id)=>!!d.spojeno?.[id];
 export const imaKarticu=(d,id)=>!!d.kartice?.[id]||!!KARTICE[id]?.[3]?.(d);

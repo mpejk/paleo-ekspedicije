@@ -1,4 +1,5 @@
 // Putovnica istraživača: pečati iz ekspedicija, viza kroz vrijeme i stvarnih mjesta koja posjetiš.
+import {godina} from './starost.js';
 import {h,svg,ikona,dijalog,zvuk,poruka} from './ui.js';
 import {RAZINE} from './podaci.js';
 import {KRAJEVI} from './krajevi.js';
@@ -36,7 +37,7 @@ const VRIJEME=[
 {id:'v-cerrejon',n:'Paleocen, prije 58 milijuna godina',ima:d=>d.koraci.cerrejon?.uvodP,p:{oblik:'oval',boja:'ljubicasta',gore:'PALEOCEN · PRAŠUMA',dolje:'PRIJE 58 MIL. GODINA',slika:'titanoboa',kut:5}},
 {id:'v-more',n:'Miocen, prije 15 milijuna godina',ima:d=>d.koraci.more?.uvodP,p:{oblik:'sest',boja:'plava',gore:'MIOCEN',dolje:'PARATETHYS',redak:'15 MIL. GODINA',slika:'megalodon',kut:-5}}
 ];
-for(const k of KRAJEVI){IGRA.push({id:'u-'+k.id,n:k.mjesto,ima:d=>d.koraci[k.id]?.uvod,p:k.pecat});VRIJEME.push({id:'v-'+k.id,n:`${k.doba}, prije ${k.ma} milijuna godina`,ima:d=>d.koraci[k.id]?.uvodP,p:k.viza});}
+for(const k of KRAJEVI){IGRA.push({id:'u-'+k.id,n:k.mjesto,ima:d=>d.koraci[k.id]?.uvod,p:k.pecat});VRIJEME.push({id:'v-'+k.id,n:`${k.doba}, prije ${godina(k.ma)}`,ima:d=>d.koraci[k.id]?.uvodP,p:k.viza});}
 export const cekaju=d=>[...IGRA,...VRIJEME].filter(x=>x.ima(d)&&!d.pecati?.[x.id]).length;
 /* fini valoviti uzorak kao u pravim dokumentima */
 const uzorak=()=>{let s='';for(let k=0;k<26;k++){let p='';for(let i=0;i<=60;i++){const a=i/60*Math.PI*2,r=24+k*7.2+7*Math.sin(a*8+k*.42);p+=(i?'L':'M')+(200+Math.cos(a)*r*1.25).toFixed(1)+' '+(250+Math.sin(a)*r).toFixed(1);}s+=`<path d="${p}Z"/>`;}return svg(`<g fill="none" stroke="#2a98a1" stroke-width=".8">${s}</g>`,{viewBox:'0 0 400 500',class:'uzo',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'});};

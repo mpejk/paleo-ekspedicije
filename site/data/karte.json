@@ -1056,6 +1056,100 @@
     47.29,
     497
    ]
+  },
+  {
+   "id": "k_yukon",
+   "lat": 63.9,
+   "lon": -139.1,
+   "karte": [
+    {
+     "id": "kraj",
+     "n": "Aljaska i Yukon",
+     "g": [
+      -166,
+      -126,
+      57.2,
+      71.4
+     ],
+     "drzave1": 1,
+     "m": [
+      [
+       "Aljaska",
+       65.4,
+       -154.5,
+       2
+      ],
+      [
+       "Yukon",
+       65.9,
+       -136.6,
+       1
+      ],
+      [
+       "Kanada",
+       60.6,
+       -130.2,
+       2
+      ],
+      [
+       "Anchorage",
+       61.2175,
+       -149.9003,
+       4
+      ],
+      [
+       "Dawson",
+       64.0667,
+       -139.4167,
+       1
+      ]
+     ],
+     "raz": [
+      200,
+      3600,
+      3100
+     ],
+     "rijeke": 5
+    },
+    {
+     "id": "blizu",
+     "n": "Dolina Klondike",
+     "g": [
+      -140.9,
+      -137.3,
+      63.35,
+      64.5
+     ],
+     "m": [
+      [
+       "Dawson",
+       64.0667,
+       -139.4167,
+       4
+      ]
+     ],
+     "raz": [
+      280,
+      1900,
+      1900
+     ],
+     "rijeke": 9
+    }
+   ],
+   "drzava": "Yukon, Kanada",
+   "ime": "Klondike",
+   "znati": [
+    "Kosti ledenog doba ovdje leže u smrznutom blatu, a ne u kamenu.",
+    "Krajem lipnja u Dawsonu uopće nema prave noći.",
+    "Rudari moraju prijaviti svaku kost koju nađu. U zbirci ih je već više od 35 000."
+   ],
+   "globus": [
+    68.05,
+    70.89,
+    31.95,
+    29.11,
+    7621
+   ]
   }
  ]
 }

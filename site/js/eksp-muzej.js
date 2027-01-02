@@ -6,6 +6,7 @@ import {THREE,U,dijelovi,skinMat,lerp,damp,clamp,smooth,angDiff,rng,noise2} from
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {Istrazivac} from './istrazivac.js';
 import {troprsti} from './trag.js';
+import {starostN} from './starost.js';
 import {FOSILI,NALAZI,VRSTE,EKSPEDICIJE,NALAZISTA,MJESTA,napredakEksp,bio,poznate,gotovaE,alati,izazovi} from './podaci.js';
 import {bista,uzProjektor} from './bista.js';
 import {PITAJU,IMENA,KAZU} from './muzej-podaci.js';
@@ -30,7 +31,7 @@ const natpis=(d,id)=>d.natpisi?.[id]||'';
 /* ---------- platno za natpise i slike ---------- */
 function platno(w,hh,crtaj){const c=document.createElement('canvas');c.width=w;c.height=hh;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const g=c.getContext('2d');crtaj(g,w,hh);t.crtaj=f=>{g.clearRect(0,0,w,hh);f(g,w,hh);t.needsUpdate=true;};return t;}
 function prelomi(g,t,x,y,sir,red,najvise=9){let l='',n=0;for(const r of String(t).split(/\s+/)){if(g.measureText(l+r).width>sir&&l){if(++n>=najvise){g.fillText(l.trim()+'…',x,y);return y+red;}g.fillText(l.trim(),x,y);y+=red;l='';}l+=r+' ';}g.fillText(l.trim(),x,y);return y+red;}
-function crtajPlocicu(d,id,mj){const n=NALAZI[id]||FOSILI.find(f=>f.id===id)||{naziv:id};const tk=tkoJeNasao(d,id);return(g,w,hh)=>{g.fillStyle='#f5f4ee';g.fillRect(0,0,w,hh);g.fillStyle='#0f5661';g.fillRect(0,0,w,14);g.fillStyle='#132b31';g.font=`800 52px ${F1}`;let y=prelomi(g,n.naziv,34,78,w-68,54,2);if(n.lat){g.fillStyle='#0f5661';g.font=`italic 400 30px ${F2}`;g.fillText(n.lat,34,y-8);y+=34;}g.fillStyle='#132b31';g.font=`400 31px ${F2}`;const t=natpis(d,id);y=prelomi(g,t||'Ovaj izložak još čeka natpis. Priđi i složi ga.',34,y+10,w-68,40,Math.max(2,((hh-y-(tk?100:60))/40)|0));g.fillStyle='#4d666c';if(tk){g.font=`800 25px ${F2}`;g.fillText(tk,34,hh-60,w-68);}g.font=`700 25px ${F2}`;g.fillText([/\d/.test(n.ma||'')?`${n.ma} milijuna godina`:'',mj].filter(Boolean).join('   '),34,hh-26);};}
+function crtajPlocicu(d,id,mj){const n=NALAZI[id]||FOSILI.find(f=>f.id===id)||{naziv:id};const tk=tkoJeNasao(d,id);return(g,w,hh)=>{g.fillStyle='#f5f4ee';g.fillRect(0,0,w,hh);g.fillStyle='#0f5661';g.fillRect(0,0,w,14);g.fillStyle='#132b31';g.font=`800 52px ${F1}`;let y=prelomi(g,n.naziv,34,78,w-68,54,2);if(n.lat){g.fillStyle='#0f5661';g.font=`italic 400 30px ${F2}`;g.fillText(n.lat,34,y-8);y+=34;}g.fillStyle='#132b31';g.font=`400 31px ${F2}`;const t=natpis(d,id);y=prelomi(g,t||'Ovaj izložak još čeka natpis. Priđi i složi ga.',34,y+10,w-68,40,Math.max(2,((hh-y-(tk?100:60))/40)|0));g.fillStyle='#4d666c';if(tk){g.font=`800 25px ${F2}`;g.fillText(tk,34,hh-60,w-68);}g.font=`700 25px ${F2}`;g.fillText([/\d/.test(n.ma||'')?starostN(n.ma):'',mj].filter(Boolean).join('   '),34,hh-26);};}
 /* ---------- izložak kao 3D predmet, u veličini za postolje ---------- */
 async function predmet(id){let g,m,rot=0,rx=0;const f=datoteka(id),F=FOSILI.find(x=>x.id===id);
   if(f){const D=await dijelovi(f);g=D[id].geometry;m=skinMat(f==='stijene'||f.startsWith('sitno')?{scale:4,bump:.12,cell:0}:{scale:2.1,bump:.24,cell:.1});if(f==='trex-kostur')m.color.set('#d9bd92');if(naopako(id))rx=Math.PI;if(['jezinac','trilobit','numulit'].includes(id))rx=0;}
