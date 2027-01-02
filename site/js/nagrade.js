@@ -29,6 +29,8 @@ export const NAGRADE=[
  {id:'praptica',s:'prat',n:'Praptica',t:'Potrči i poletjet će za tobom.',u:['z','k_solnhofen',9]},
  {id:'mamutka',s:'glava',n:'Kapa mamut',t:'Kljove, uši i surla koja maše.',u:['z','k_yukon',3]},
  {id:'mamo',s:'prat',n:'Mali mamut',t:'Kad staneš, podigne surlu i miriše te.',u:['z','k_yukon',9]},
+ {id:'medka',s:'glava',n:'Kapa medvjed',t:'Topla je kao medvjeđe krzno.',u:['z','k_krapina',3]},
+ {id:'medo',s:'prat',n:'Mali medvjed',t:'Kad staneš, uspravi se i njuši.',u:['z','k_krapina',9]},
  {id:'ovratnik',s:'leda',n:'Ovratnik centrosaura',t:'Koštani štit sa šiljcima.',u:['m','broj',1]},
  {id:'rogovi',s:'glava',n:'Kaciga centrosaurus',t:'Lubanja s rogom na nosu.',u:['m','broj',3]},
  {id:'cijev',s:'glava',n:'Krijesta truba',t:'Duga i šuplja, kao u parasaurolofa.',u:['m','truba',1]},

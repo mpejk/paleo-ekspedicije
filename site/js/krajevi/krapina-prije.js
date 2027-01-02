@@ -9,13 +9,14 @@ import {stvori,Lutanje} from '../bica.js';
 import {stijena} from './krapina-stijena.js';
 import {stilKrp,bukva,hrast,bobicasti,listMat,busen,plamen,uMrezu,oboji,mat,pjescenjakMat} from '../krp-stil.js';
 import {Neandertalac} from '../krp-ljudi.js';
+import {ulaz} from '../zivot-alat.js';
 const V=THREE.Vector3,C=x=>new THREE.Color(x),C0=C('#fff'),TAU=Math.PI*2;
 const START=[-42,70,.95],VR=[-49,76,1.2],GP=[-43,69],VATRA=[-37,75];
 const RP=obris(0,0,112,.05,41);
 /* špilja: potok ju je upravo izdubio i teče pred njom */const SPI=stijena({cx:-6,cz:-38,R:25,H:9.6,A0:-3.0,A1:-.14,AS:-1.57,D:6.6,sir:.60,oh:.05});
 export const SPILJA=[-6,-63],OGNJ=[-6,-57.5],KAL=[8,36],BOB=[-60,8],JEZ=[60,-4],SUHO=[36,-14];
 export const potokP=x=>-30+4*Math.sin(x*.055+1)+3*noise2(x*.05,3,6);
-const uJezeru=(x,z)=>Math.hypot((x-JEZ[0])/30,(z-JEZ[1])/21)+.10*noise2(x*.07,z*.07,5);
+export const uJezeru=(x,z)=>Math.hypot((x-JEZ[0])/30,(z-JEZ[1])/21)+.10*noise2(x*.07,z*.07,5);
 export function hP(x,z){const D=Math.hypot(x,z);let y=2.1+.55*fbm2(x*.016,z*.016,3,4)+.14*noise2(x*.12,z*.12,2)+.04*noise2(x*.5,z*.5,6);
   /* brdo iznad špilje i brežuljci uokolo */const d=Math.hypot(x+6,(z+44)*1.05);y+=(10*smooth(-52,-104,z+6*noise2(x*.03,z*.03,5))+4*smooth(40,90,Math.abs(x+6))*smooth(-44,-90,z))*smooth(22,40,d)+13*smooth(98,160,D)*(1+.5*noise2(x*.02,z*.02,7))+14*smooth(140,190,D);
   y=lerp(2.35+.16*noise2(x*.15,z*.15,3),y,smooth(18,33,d));y+=SPI.dodaj(x,z);
@@ -41,8 +42,8 @@ export async function okolis(X){const{w,t,r,B,KM,pm,sm,S}=X,p=w.prikaz,lm=listMa
   /* suhe grančice po tlu */{const g=(()=>{const L=[],q=rng(5);for(let i=0;i<8;i++){const a=q()*TAU,l=.5+q()*.6;L.push([oboji(new THREE.CylinderGeometry(.014,.024,l,5).rotateZ(Math.PI/2),['#8a7355','#a08763','#6f5a40'][i%3],i),mat((q()-.5)*.5,.03+i*.008,(q()-.5)*.5,0,a,(q()-.5)*.12)]);}return uMrezu(L);})();p.polje(g.geometry,g.material,GRANE.map(([x,z,a])=>({x,z,y:t.y(x,z)+.01,s:1.15,ry:a})),{far:70,cast:false});}
   /* mrtvo stablo uz jezero: odmorište orlova */{const L=[],q=rng(8),bo='#8c8376';L.push([oboji(new THREE.CylinderGeometry(.16,.40,7.4,9),bo,1),mat(0,3.5,0,0,0,.05)],[oboji(new THREE.CylinderGeometry(.05,.15,3,7),bo,2),mat(-.50,8.3,0,0,0,.24)]);for(const[y,a,l,k]of[[3.6,.3,2.6,.9],[4.6,2.5,2.9,.8],[5.6,4.4,2.3,1.0],[6.5,1.2,2.5,1.2],[7.3,3.3,1.9,.9]]){const g=new THREE.CylinderGeometry(.03,.09,l,6).translate(0,l/2,0);L.push([oboji(g,bo,y),new THREE.Matrix4().makeTranslation(-.02*y,y,0).multiply(new THREE.Matrix4().makeRotationY(a)).multiply(new THREE.Matrix4().makeRotationZ(-k-.25))]);}void q;const m=uMrezu(L);m.position.set(SUHO[0],t.y(...SUHO)-.2,SUHO[1]);S.add(m);w.prepreka(SUHO[0],SUHO[1],.5);}
   return{cist};}
-const odTrupa=(q,x,z)=>{const c=Math.cos(q.yaw),s=-Math.sin(q.yaw),L=q.trup,u=clamp((x-q.pos.x)*c+(z-q.pos.z)*s,L[0]*q.s,L[1]*q.s);return Math.hypot(x-q.pos.x-c*u,z-q.pos.z-s*u);};
-/** riba koju orao nosi u kandžama */const riba=()=>{const L=[[oboji(new THREE.SphereGeometry(.5,14,9),'#9fb0a6',1),mat(0,0,0,0,0,0,.46,.13,.07)],[oboji(new THREE.ConeGeometry(.10,.15,4).rotateZ(-Math.PI/2),'#6f8078',2),mat(-.27,0,0,0,0,0,1,1,.2)]];return uMrezu(L);};
+export const odTrupa=(q,x,z)=>{const c=Math.cos(q.yaw),s=-Math.sin(q.yaw),L=q.trup,u=clamp((x-q.pos.x)*c+(z-q.pos.z)*s,L[0]*q.s,L[1]*q.s);return Math.hypot(x-q.pos.x-c*u,z-q.pos.z-s*u);};
+/** riba koju orao nosi u kandžama */export const riba=()=>{const L=[[oboji(new THREE.SphereGeometry(.5,14,9),'#9fb0a6',1),mat(0,0,0,0,0,0,.46,.13,.07)],[oboji(new THREE.ConeGeometry(.10,.15,4).rotateZ(-Math.PI/2),'#6f8078',2),mat(-.27,0,0,0,0,0,1,1,.2)]];return uMrezu(L);};
 /* ================= ljudi kod špilje ================= */
 async function ljudi(X){const{w,t,S,r}=X,y0=(x,z)=>t.y(x,z),G=new THREE.Group();S.add(G);const[ox,oz]=OGNJ,L=[];
   for(let i=0;i<10;i++){const a=i/10*TAU;L.push([oboji(new THREE.IcosahedronGeometry(.19+.05*(i%3),1),['#8b857b','#7a7268','#9c9488'][i%3],i),mat(ox+Math.cos(a)*.78,y0(ox,oz)+.07,oz+Math.sin(a)*.78,0,i,0,1,.72,1)]);}for(let i=0;i<5;i++)L.push([oboji(new THREE.CylinderGeometry(.05,.07,.95,7).rotateZ(Math.PI/2),'#3a2b20',i),mat(ox,y0(ox,oz)+.10+.05*(i%2),oz,0,i*1.25,.16)]);
@@ -97,7 +98,7 @@ async function gradi(X){await stilKrp;const{w,t,r,S,Z,st}=X;await okolis(X);cons
   async function zavrsetak(){await w.govor([{t:'Dijete iz špilje maše ti! Kao da te zove k vatri…',gumb:'Idem!'}]);if(w.gotovo)return;await napravi();}
   w.tocka({pos:new V(-3.4,t.y(-3.4,-47.5),-47.5),r:3.6,dy:1.7,ikona:'kopaj',naziv:()=>Z.strug?'Strugalo':'Dijete te zove',radnja:()=>Z.strug?'Napravi još jedno':'Sjedni kraj njega',vidi:60,uvjet:()=>!!Z.foto&&!cut,akcija:napravi});
   X._go={no,me,or,sj,LJ,bk,k1,puk,napravi,pljus,get cut(){return cut;}};
-  return{mete,async nova(id){if(id==='nosorog')await X.kartica('radari');},tijela:[...no,me],zivotinje:{no,me,or},sve:zavrsetak,pocetak(){},dispose(){hud.remove();w.ui.classList.remove('studio');},
+  return{mete,async nova(id){if(id==='nosorog')await X.kartica('radari');},tijela:[...no,me],zivotinje:{no,me,or},sve:zavrsetak,pocetak(){ulaz(X,{x:-54.5,z:71.5,cut:()=>cut,uvoz:()=>import('./krapina-zivot.js'),ime:'Postani medvjed',poziv:'Sad možeš postati medvjed!'});},dispose(){hud.remove();w.ui.classList.remove('studio');},
     tick(dt){dt=Math.min(dt,.05);if(X.zivi&&!X._vr){X._vr=1;X.zivi.d.spremno=()=>false;}buka(dt);nosorozi(dt);medo(dt);orlovi(dt);kapi(dt);LJ.tick(dt,P(),!!Z.foto&&!Z.strug);
       const q=k1.q,md=me.st==='gleda'||me.st==='juri',ju=q&&(q.st==='juri'||q.st==='grozi')||me.st==='juri';hb.textContent=q?.st==='juri'?'Juri! Iza debla!':q?.st==='grozi'?'Spušta glavu! Skloni se!':me.st==='juri'?'Stani! Ne trči!':q?.st==='slusa'?'Sluša te. Budi tih!':me.st==='gleda'?'Medvjed te gleda. Ne trči!':bk.pu>0?'Krc! To se čulo!':bk.v>.45?'Trčiš. Svi te čuju!':bk.v>.2?'Čuju se tvoji koraci':'Tiho hodaš';hi.style.width=(q?.st==='slusa'?Math.max(bk.v,q.bij/2.3)*100:ju?100:Math.min(1,bk.v*1.1)*100)+'%';hi.style.background=ju||md||q?'':bk.v>.45?'#f0883e':'#58b6a0';hud.classList.toggle('opasno',!!ju);hud.hidden=cut||!Z.uvodP;zvuk.napetost(cut?.1:ju?1:q||md?.55:0);}};}
 export const PRIJE={vel:400,seg:290,sjeme:41,nebo:PNEBO,h:hP,rub:RP,vrata:VR,start:START,tlo:'trava',glazba:'hellcreek_p',zvuk:{ptice:.8,vjetar:.3,voda:.3,kukci:.4,zabe:.2},naslov:'Krapina, toplo doba',mjestoF:'Krapina, prije 130 000 godina',vazna:'nosorog',mokro:.1,kamen:'#b9a986',kamp:{vatra:VATRA},
