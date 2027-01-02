@@ -27,6 +27,8 @@ export const NAGRADE=[
  {id:'titi',s:'prat',n:'Mladi titanosaur',t:'Na njušci ima sitan rog.',u:['z','k_patagonija',9]},
  {id:'crnopero',s:'glava',n:'Crno pero za šešir',t:'Uža strana reže zrak.',u:['z','k_solnhofen',3]},
  {id:'praptica',s:'prat',n:'Praptica',t:'Potrči i poletjet će za tobom.',u:['z','k_solnhofen',9]},
+ {id:'mamutka',s:'glava',n:'Kapa mamut',t:'Kljove, uši i surla koja maše.',u:['z','k_yukon',3]},
+ {id:'mamo',s:'prat',n:'Mali mamut',t:'Kad staneš, podigne surlu i miriše te.',u:['z','k_yukon',9]},
  {id:'ovratnik',s:'leda',n:'Ovratnik centrosaura',t:'Koštani štit sa šiljcima.',u:['m','broj',1]},
  {id:'rogovi',s:'glava',n:'Kaciga centrosaurus',t:'Lubanja s rogom na nosu.',u:['m','broj',3]},
  {id:'cijev',s:'glava',n:'Krijesta truba',t:'Duga i šuplja, kao u parasaurolofa.',u:['m','truba',1]},
