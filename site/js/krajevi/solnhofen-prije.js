@@ -6,6 +6,7 @@ import {mrak,ravno} from '../kraj.js';
 import {usput} from '../usput.js';
 import {stvori,Lutanje} from '../bica.js';
 import {stilSol} from '../sol-stil.js';
+import {ulaz} from '../zivot-alat.js';
 const V=THREE.Vector3,C=x=>new THREE.Color(x),C0=C('#fff');
 const RP=obris(0,0,104,.05,17),START=[-60,13,.25],VR=[-67,17,1.1],GP=[-62,14];
 /* otoci: sredina, polumjeri i visina */
@@ -131,7 +132,7 @@ async function gradi(X){await stilSol;const{w,t,r,S,Z,st,M}=X,{greb,grm}=await o
   {const[x,z]=na(-46,20,5);w.tocka({pos:new V(x,t.y(x,z),z),r:2.6,dy:1.3,ikona:'oko',naziv:'Pero na vjetru',radnja:'Slijedi pero',vidi:60,uvjet:()=>!!Z.foto&&!cut&&o1.st==='mir',akcija:pad});}
   const mete=[...ar.map(q=>({q,naziv:'Archaeopteryx',id:'archaeopteryx',pon:()=>(q._le||0)>.6})),...ko.map(q=>({q,naziv:'Compsognathus',id:'compsognathus',pon:()=>q.nosi>0})),...rh.map(q=>({q,naziv:'Rhamphorhynchus',id:'rhamphorhynchus',pon:()=>q.f.visible}))];
   X._go={grm,o1,ar,ko,rh,po,gu,pocni,poleti,bijeg,naplavi,prevrni,ugrabi,razina,pad,JA,get lvl(){return lvl;},get cut(){return cut;}};
-  return{mete,tijela:[],zivotinje:{ar,ko},sve:zavrsetak,async nova(id){if(id==='archaeopteryx')await X.kartica('nalet');},pocetak(){if(X.zivi?.d)X.zivi.d.spremno=()=>false;},dispose(){hud.remove();w.ui.classList.remove('studio');},
+  return{mete,tijela:[],zivotinje:{ar,ko},sve:zavrsetak,async nova(id){if(id==='archaeopteryx')await X.kartica('nalet');},pocetak(){if(X.zivi?.d)X.zivi.d.spremno=()=>false;ulaz(X,{x:-63.5,z:10.5,cut:()=>cut||o1.st!=='mir',uvoz:()=>import('./solnhofen-zivot.js')});},dispose(){hud.remove();w.ui.classList.remove('studio');},
     tick(dt){dt=Math.min(dt,.05);oluja(dt);rakovi(dt);ptice(dt);lovci(dt);letaci(dt);jata(dt);PL.tick(dt);const s=o1.st,op=s!=='mir'&&s!=='pada';hud.hidden=cut||s==='mir'||!Z.uvodP;if(!hud.hidden){hb.textContent=o1.sig?s==='pada'?'More se povlači':'Na stijeni si siguran':s==='mrak'?'Ide oluja! Popni se na stijenu!':s==='pada'?'More se povlači':'More raste! Brzo na stijenu!';hi.style.width=(s==='mrak'?o1.t/17*100:s==='raste'?100:s==='vrh'?50+50*o1.t/13:clamp(o1.t/12)*50)+'%';hud.classList.toggle('opasno',op&&!o1.sig);}
       zvuk.napetost(cut?0:op?o1.sig?.35:s==='mrak'?.55:.9:0);}};}
 /* čistine gdje se hrane praptice i kompsognati: tu ih se lijepo vidi */

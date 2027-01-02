@@ -74,6 +74,15 @@ export const CRT={
  kamencici:['Kamenčići u trbuhu',f('M3 26Q16 8 38 12Q58 15 61 34Q58 54 36 56Q14 56 3 26Z','m')+[[22,31,5,4],[33,26,4.4,3.6],[44,30,5,4.4],[28,40,4.6,4],[39,39,5.2,4.2],[50,39,4,3.6],[33,49,4.6,3.4],[45,48,4.2,3.4],[21,42,3.4,3]].map(q=>o(...q,'k')).join('')],
  stotine:['Stotine zuba',f('M3 47H61L57 60H10Q4 58 3 47Z')+niz(4,r=>niz(7,i=>f(`M${7.5+i*7.6+(r%2)*3.8} ${6+r*9.4}l3.5 6.4-3.5 6.6-3.5-6.6Z`,'k')))],
  srp:['Srpasta pandža',f('M34 4H44L42 30 58 52V59H26L30 32Z')+f('M31 32Q8 22 5 48Q14 36 30 44Z','k')],
- kratkirep:['Kratak srastao rep',f('M4 20H10V32H4ZM13 19H19V33H13ZM22 18H28V34H22Z')+f('M31 16Q48 12 50 22L46 40 31 36Z','k')+l('M48 20L62 12M49 27L63 27M48 34L62 42','t')]};
+ kratkirep:['Kratak srastao rep',f('M4 20H10V32H4ZM13 19H19V33H13ZM22 18H28V34H22Z')+f('M31 16Q48 12 50 22L46 40 31 36Z','k')+l('M48 20L62 12M49 27L63 27M48 34L62 42','t')],
+ /* pterosauri: isto tijelo, drukčiji rep */
+ dugrep:['Dug rep s listom',f('M2 16Q12 6 22 14Q30 20 28 30Q20 34 13 27Q8 22 2 16Z')+l('M26 27Q38 36 50 48','k d')+f('M46 44Q58 42 62 62Q44 60 46 44Z','k')],
+ kratakrep:['Kratak rep',f('M4 20Q18 6 34 16Q46 24 44 40Q32 46 20 36Q11 29 4 20Z')+f('M39 35L53 49Q46 50 36 42Z','k')],
+ /* noga: bedro gore, potkoljenica dolje */
+ kratkapotk:['Kraća potkoljenica',f('M22 2H36Q38 8 34 12L35 30Q38 34 35 36H23Q20 34 23 30L23 12Q19 8 22 2Z')+f('M23 38H35Q36 42 33 44L33 53H25L25 44Q22 42 23 38Z','k')+l('M29 56L46 60M29 56L40 62','d')],
+ dugapotk:['Dulja potkoljenica',f('M23 2H35Q37 6 33 9L33 18Q36 21 34 23H24Q22 21 25 18L25 9Q21 6 23 2Z')+f('M24 25H34Q35 29 32 31L32 53H26L26 31Q23 29 24 25Z','k')+l('M29 56L46 60M29 56L40 62','d')],
+ dvijevrste:['Glatki i nazubljeni zubi',f('M4 8H60V17H4Z')+niz(2,i=>f(`M${6+i*11} 18H${14+i*11}Q${15+i*11} 32 ${8+i*11} 44Q${5+i*11} 30 ${6+i*11} 18Z`,'k'))+niz(2,i=>f(`M${31+i*16} 18H${44+i*16}Q${46+i*16} 36 ${53+i*9} 50Q${34+i*16} 40 ${31+i*16} 18Z`,'k')+niz(4,k=>f(`M${[44.4,45.4,46.8,48.6][k]+i*[16,14.5,13,11.4][k]} ${20+k*6.4}l4 2.4-3.2 2.6Z`,'k')))],
+ krilolet:['Krilo za let',f('M5 12Q5 6 11 8L30 20 47 9Q52 6 54 11L55 16 31 29 9 17Q5 16 5 12Z')+niz(8,i=>f(`M${12+i*5.6} ${[22,26,30,32,30,26,22,18][i]}l5 ${[1,1,1,0,-1,-2,-2,-2][i]}L${[14,20,27,34,42,50,57,62][i]} ${[46,52,57,60,60,56,48,37][i]}Q${[9,15,22,29,37,45,52,57][i]} ${[44,50,55,59,59,55,47,37][i]} ${12+i*5.6} ${[22,26,30,32,30,26,22,18][i]}Z`,'k'))],
+ koscatrep:['Dug koščat rep',niz(7,i=>f(`M${2+i*8.4} ${27+i*.5}h7v${9-i*.7}h-7Z`,'k'))+niz(6,i=>l(`M${9+i*9} 25L${16+i*9} 10M${9+i*9} 38L${16+i*9} 52`,'t'))]};
 /** crtež obilježja kao svg element; isticano ostaje samo na znaku grane */
 export function crtez(k,istakni=false){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 64 64');s.setAttribute('class','stb-c'+(istakni?' ist':''));s.setAttribute('aria-hidden','true');s.innerHTML=CRT[k][1];return s;}
